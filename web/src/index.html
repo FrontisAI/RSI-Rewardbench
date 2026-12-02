@@ -7,94 +7,552 @@
   <meta name="description" content="Can AI recognize the better research idea? Explore 135 algorithmic preference pairs, 17 benchmarks, and eleven model configurations in AI4AI RewardBench.">
   <meta property="og:title" content="AI4AI RewardBench — Better judgment. Better research.">
   <meta property="og:description" content="135 pairs. 17 benchmarks. Two ways to judge. An evidence-grounded benchmark for AI research decisions.">
-  <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench/">
-  <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench/">
+  <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
+  <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>AI4AI RewardBench — Better judgment. Better research.</title>
   <style>/* INLINE_STYLES */</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
   <header class="header">
-    <a class="wordmark" href="#" aria-label="AI4AI RewardBench home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>AI4AI<span class="wordmark-sub"> / RewardBench</span></span></a>
-    <nav aria-label="Main navigation"><a href="#protocol">Method</a><a href="#leaderboard">Leaderboard</a><a href="#dataset">Dataset</a><a href="#explorer">Explore</a></nav>
-    <a class="nav-github" href="https://github.com/fuyu12345/ai4ai-rewardbench" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="wordmark" href="#" aria-label="AI4AI RewardBench home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/>
+      </svg>
+      <span>AI4AI<span class="wordmark-sub"> / RewardBench</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#protocol" data-nav="protocol">Method</a>
+      <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
+      <a href="#runtime" data-nav="runtime">Runtime</a>
+      <a href="#dataset" data-nav="dataset">Collection</a>
+      <a href="#explorer" data-nav="explorer">Explore</a>
+    </nav>
+    <a class="nav-github" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">
+      <span>GitHub</span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
   </header>
+
   <main id="main">
-    <section class="hero dark">
+    <!-- 00 / HERO -->
+    <section class="hero dark" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="wrap hero-main">
         <div class="hero-copy">
-          <div class="eyebrow"><i class="node"></i><span>AI FOR AI Reward Benchmark V0.1</span></div>
-          <h1>Better judgment.<br>Better research.</h1>
+          <div class="eyebrow">
+            <i class="node pulse" aria-hidden="true"></i>
+            <span>AI FOR AI REWARD BENCHMARK</span>
+            <span class="version-pill">V0.1</span>
+          </div>
+          <h1>Better judgment.<br><span class="h1-accent">Better research.</span></h1>
           <p class="hero-lead">How does AI judge AI research?</p>
           <p class="hero-description">AI for AI (AI4AI) puts models to work on kernel optimization, ML engineering, scientific discovery, and training algorithms. Each task calls for choosing a promising approach under specific goals and resource constraints.</p>
           <p class="hero-description">RewardBench tests models’ research preferences across these tasks using existing agent artifacts and evidence—without rerunning heavyweight training or GPU experiments.</p>
-          <div class="hero-actions"><a href="#leaderboard" class="button primary">Explore the leaderboard <span>↗</span></a><a href="#explorer" class="text-link">Look inside a task <span>→</span></a></div>
+          <div class="hero-actions">
+            <a href="#leaderboard" class="button primary">
+              <span>Explore the leaderboard</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#explorer" class="button outline-dark">
+              <span>Look inside a task</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
-        <div class="decision-figure" aria-label="Two candidate approaches are compared using task context and evidence to produce a judgment of A, B or tie.">
-          <div class="figure-label"><span>THE RESEARCH DECISION</span><span>FIG. 01</span></div>
-          <div class="context-line"><span>TASK</span><span>RESOURCES</span><span>STATE</span></div>
-          <div class="candidate-lines"><div><b>A</b><span>Candidate approach</span><div class="code-strata"><i></i><i></i><i></i></div></div><div><b>B</b><span>Candidate approach</span><div class="code-strata"><i></i><i></i><i></i></div></div></div>
-          <svg class="flow-lines" viewBox="0 0 420 116" preserveAspectRatio="none" aria-hidden="true"><path d="M104 0V42L210 90M316 0V42L210 90M210 90V116"/><circle cx="210" cy="90" r="4"/></svg>
-          <div class="judge-line"><span class="tiny-label">EVIDENCE → JUDGMENT</span><strong>A <em>/</em> B <em>/</em> tie</strong></div>
-          <p class="figure-caption">Same task. Different approaches.<br>A decision worth getting right.</p>
+
+        <div class="decision-figure" id="decision-figure" data-schematic-mode="agent" aria-label="Two candidate approaches are compared using task context and evidence to produce a judgment of A, B or tie.">
+          <div class="corner-tick tl" aria-hidden="true">+</div>
+          <div class="corner-tick tr" aria-hidden="true">+</div>
+          <div class="corner-tick bl" aria-hidden="true">+</div>
+          <div class="corner-tick br" aria-hidden="true">+</div>
+
+          <div class="figure-header">
+            <span class="figure-kicker">THE RESEARCH DECISION · FIG. 01</span>
+            <div class="schematic-toggle" role="group" aria-label="Preview evaluation mode">
+              <button type="button" data-schematic="agent" aria-pressed="true">Agent</button>
+              <button type="button" data-schematic="reasoning" aria-pressed="false">Reasoning</button>
+            </div>
+          </div>
+
+          <div class="context-line">
+            <span>TASK</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>RESOURCES</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>STATE</span>
+          </div>
+
+          <div class="candidate-lines">
+            <div class="candidate-card">
+              <div class="candidate-head"><b>A</b><span class="cand-tag">CANDIDATE</span></div>
+              <span class="cand-sub">Approach &amp; artifacts</span>
+              <div class="code-strata" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+            <div class="candidate-card">
+              <div class="candidate-head"><b>B</b><span class="cand-tag">CANDIDATE</span></div>
+              <span class="cand-sub">Approach &amp; artifacts</span>
+              <div class="code-strata" aria-hidden="true"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="schematic-flow">
+            <svg class="flow-lines" viewBox="0 0 420 118" preserveAspectRatio="none" aria-hidden="true">
+              <path class="flow-base" d="M104 0 V46 L210 86 M316 0 V46 L210 86 M210 86 V118"/>
+              <path class="flow-pulse flow-pulse-a" d="M104 0 V46 L210 86 V118"/>
+              <path class="flow-pulse flow-pulse-b" d="M316 0 V46 L210 86 V118"/>
+              <circle class="flow-ring" cx="210" cy="86" r="10"/>
+              <circle class="flow-core" cx="210" cy="86" r="4"/>
+            </svg>
+            <div class="flow-mode-pill" id="schematic-caption">READ-ONLY MANIFEST TOOLS · NO EXECUTION</div>
+          </div>
+
+          <div class="judge-line">
+            <div>
+              <span class="tiny-label">EVIDENCE → JUDGMENT</span>
+              <span class="judge-sub" id="schematic-sub">Inspect files, trace artifacts, decide</span>
+            </div>
+            <strong>A <em>/</em> B <em>/</em> tie</strong>
+          </div>
+
+          <p class="figure-caption">Same task. Different approaches. A decision worth getting right.</p>
         </div>
       </div>
-      <div class="wrap stat-strip"><div><strong>135</strong><span>preference pairs</span></div><div><strong>17</strong><span>source benchmarks</span></div><div><strong id="model-count">11</strong><span>model configurations</span></div><div><strong>2</strong><span>evaluation modes</span></div><a href="#dataset" aria-label="Discover the dataset">DISCOVER THE DATASET <span>↓</span></a></div>
+
+      <div class="wrap stat-strip">
+        <div class="stat-cell">
+          <strong data-count="135">135</strong>
+          <span>preference pairs</span>
+        </div>
+        <div class="stat-cell">
+          <strong data-count="17">17</strong>
+          <span>source benchmarks</span>
+        </div>
+        <div class="stat-cell">
+          <strong id="model-count" data-count="11">11</strong>
+          <span>model configurations</span>
+        </div>
+        <div class="stat-cell">
+          <strong data-count="2">2</strong>
+          <span>evaluation modes</span>
+        </div>
+        <a class="stat-cta" href="#dataset" aria-label="Discover the dataset">
+          <span>DISCOVER THE COLLECTION</span>
+          <span class="cta-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
       <div class="the-edge"></div>
     </section>
 
-    <section id="protocol" class="section light protocol-section">
+    <!-- 01 / MEASUREMENT & METHOD -->
+    <section id="protocol" class="section surface protocol-section">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">01 / MEASUREMENT & METHOD</p><h2>A score needs a protocol.</h2></div></div>
-        <div class="protocol-grid"><div class="metric-definition"><p class="tiny-label">PRIMARY METRIC</p><h3>Question-weighted<br>preference accuracy</h3><div class="formula" aria-label="Accuracy equals one over N times the sum of correct judgments divided by accepted repeats per question">1/N <span>∑</span> <span class="fraction"><span>correct judgments<sub>q</sub></span><span>scored repeats<sub>q</sub></span></span></div><p>Each pair contributes equally. The model predicts A, B, or tie against a frozen label, following the task-specific decision rule.</p></div><div class="protocol-details"><details open><summary>What do these results establish?<span>+</span></summary><p>A snapshot of preference judgment on a curated development collection. These are historical labels, not an independently sampled hidden test set. They do not establish a general model ranking.</p></details><details><summary>How are the two modes evaluated?<span>+</span></summary><p>Reasoning receives all public materials inline. Agent uses read-only tools constrained to the public manifest. Neither mode receives organizer labels. Runs use fixed A/B order. Sol uses xhigh reasoning effort and Opus 5.5 uses high; the other displayed settings use their recorded defaults. No position-swap study is claimed.</p></details><details><summary>Which runs are compared?<span>+</span></summary><p>Every configuration uses three scheduled repeats per task, with the documented Claude Sonnet exception. Sol xhigh, Terra default, and Opus 5.5 high each have 405 valid results across all 135 tasks. Repeats are included in full, without selecting the best run. Original attempts and recovery batches are grouped into one result per model and repeat. Different effort settings and recovery budgets still affect comparisons.</p></details><details><summary>What counts as resource use?<span>+</span></summary><p>Reported input/output tokens include failures, repairs and recovery attempts. Cached input is a subset of input. Agent model turns, tool rounds, tool calls and API attempts are distinct; missing usage is not zero.</p></details><details><summary>What are the known limitations?<span>+</span></summary><p>Labels are imbalanced. Two source-code cases retain performance self-reports. Recovery budgets differ, including extended hy4 retries. Gemini signature compatibility handling and answer parsing repairs are documented. The single Claude Sonnet refusal is excluded only under the documented exception.</p></details></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="idx">01</span> MEASUREMENT &amp; METHOD</p>
+            <h2>A score needs a protocol.</h2>
+          </div>
+          <p>Frozen historical labels, equal per-question weighting across three repeats, and full transparency on attempts and constraints.</p>
+        </div>
+
+        <div class="protocol-grid">
+          <div class="metric-card">
+            <div class="metric-card-top">
+              <p class="tiny-label">PRIMARY METRIC</p>
+              <span class="mono-tag">AVG@3 · EQUAL WEIGHT</span>
+            </div>
+            <h3>Question-weighted<br>preference accuracy</h3>
+            <div class="formula-box" aria-label="Accuracy equals one over N times the sum of correct judgments divided by accepted repeats per question">
+              <span class="formula-var">Acc</span>
+              <span class="formula-eq">=</span>
+              <span class="formula-frac-lead">1 / N</span>
+              <span class="formula-sigma">∑</span>
+              <span class="fraction">
+                <span>correct judgments<sub>q</sub></span>
+                <span>scored repeats<sub>q</sub></span>
+              </span>
+            </div>
+            <p class="metric-desc">Each pair contributes equally. The model predicts <strong>A</strong>, <strong>B</strong>, or <strong>tie</strong> against a frozen label, following the task-specific decision rule.</p>
+            <div class="protocol-chips">
+              <span>N = 135 pairs</span>
+              <span>Fixed A/B order</span>
+              <span>No organizer labels</span>
+            </div>
+          </div>
+
+          <div class="protocol-details">
+            <details open>
+              <summary><span class="q-num">01</span><span class="q-title">What do these results establish?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>A snapshot of preference judgment on a curated development collection. These are historical labels, not an independently sampled hidden test set. They do not establish a general model ranking.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">02</span><span class="q-title">How are the two modes evaluated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Reasoning receives all public materials inline. Agent uses read-only tools constrained to the public manifest. Neither mode receives organizer labels. Runs use fixed A/B order. Sol uses xhigh reasoning effort and Opus 5.5 uses high; the other displayed settings use their recorded defaults. No position-swap study is claimed.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">03</span><span class="q-title">Which runs are compared?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Every configuration uses three scheduled repeats per task, with the documented Claude Sonnet exception. Sol xhigh, Terra default, and Opus 5.5 high each have 405 valid results across all 135 tasks. Repeats are included in full, without selecting the best run. Original attempts and recovery batches are grouped into one result per model and repeat. Different effort settings and recovery budgets still affect comparisons.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">04</span><span class="q-title">What counts as resource use?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Reported input/output tokens include failures, repairs and recovery attempts. Cached input is a subset of input. Agent model turns, tool rounds, tool calls and API attempts are distinct; missing usage is not zero.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">05</span><span class="q-title">What are the known limitations?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Labels are imbalanced. Two source-code cases retain performance self-reports. Recovery budgets differ, including extended hy4 retries. Gemini signature compatibility handling and answer parsing repairs are documented. The single Claude Sonnet refusal is excluded only under the documented exception.</p>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 02 / THE LEADERBOARD -->
     <section id="leaderboard" class="light section">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">02 / THE LEADERBOARD</p><h2>How well can AI judge?</h2></div><a class="text-link" href="#runtime">Compare time costs <span aria-hidden="true">↓</span></a></div>
-        <div class="table-toolbar"><div class="segmented" role="group" aria-label="Leaderboard mode"><button class="active" data-board="all" aria-pressed="true">All tasks <span>135</span></button><button data-board="agent" aria-pressed="false">Agent <span>105</span></button><button data-board="reasoning" aria-pressed="false">Reasoning <span>30</span></button></div><button id="download-scores" class="text-link">Download CSV <span>↓</span></button></div>
-        <p class="table-context" id="board-context">Question-weighted accuracy · avg@3* · 135 pairs · higher is better</p>
-        <div class="table-scroll"><table class="leaderboard-table"><thead><tr><th scope="col">RANK</th><th scope="col">MODEL <span>exact API ID</span></th><th scope="col" class="score-heading"><button id="sort-score" aria-label="Sort accuracy ascending">ACCURACY <span>↓</span></button></th><th scope="col" class="numeric">INPUT TOKENS</th><th scope="col" class="numeric">OUTPUT TOKENS</th><th scope="col" class="numeric">AGENT TURNS <span>avg.</span></th></tr></thead><tbody id="leaderboard-body"></tbody></table></div>
-        <p class="scoring-note"><span class="note-mark">*</span> Avg@3: average correctness across three repeats, then give every task equal weight. Claude Sonnet / AAB15-P016 uses repeats 1 &amp; 3; repeat 2 remains a refusal. Resource totals include original attempts and recovery across all included repeats.</p>
-        <details class="resource-details"><summary><span class="resource-heading"><span class="tiny-label">RESOURCE ACCOUNTING</span><strong>Cumulative resource use</strong><span class="resource-preview">Tokens, interaction turns, tool calls, and cost</span></span><span class="resource-toggle" aria-hidden="true">+</span></summary><p>Full-run totals include failed attempts, format repairs, and recovery. Cache reads are already part of input tokens. Costs are the known provider-reported CNY charges, not reconciled billing. Cost coverage is partial for some runs; unavailable usage or cost is not treated as zero.</p><div class="table-scroll"><table class="leaderboard-table"><thead><tr><th>MODEL</th><th class="numeric">CACHED INPUT</th><th class="numeric">MODEL TURNS¹</th><th class="numeric">TOOL ROUNDS¹</th><th class="numeric">TOOL CALLS¹</th><th class="numeric">API ATTEMPTS</th><th class="numeric">KNOWN COST · CNY</th></tr></thead><tbody id="resource-body"></tbody></table></div><p>¹ Agent only. One model turn may issue multiple tool calls; transport retries count as API attempts. These quantities are not interchangeable.</p></details>
-        <div class="baseline-row"><div><span class="tiny-label">CONTEXT, NOT A FOOTNOTE</span><p>Simple baselines matter.</p></div><div><strong id="baseline-uniform">33.33<span>%</span></strong><span>Uniform A / B / tie</span></div><div><strong id="baseline-ab">49.26<span>%</span></strong><span>Random A / B</span></div><div><strong id="baseline-fixed">57.78<span>%</span></strong><span>Always choose A</span></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="idx">02</span> THE LEADERBOARD</p>
+            <h2>How well can AI judge?</h2>
+          </div>
+          <a class="text-link" href="#runtime">Compare time costs <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="segmented" role="group" aria-label="Leaderboard mode">
+            <button type="button" class="active" data-board="all" aria-pressed="true">All tasks <span>135</span></button>
+            <button type="button" data-board="agent" aria-pressed="false">Agent <span>105</span></button>
+            <button type="button" data-board="reasoning" aria-pressed="false">Reasoning <span>30</span></button>
+          </div>
+          <button type="button" id="download-scores" class="button outline-light small-btn">
+            <span>Download CSV</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+
+        <div class="board-kpi-strip" id="board-kpi-strip">
+          <div class="kpi-item">
+            <span class="tiny-label">TOP CONFIGURATION</span>
+            <strong id="kpi-leader">—</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="tiny-label">BEST ACCURACY</span>
+            <strong id="kpi-top-score" class="cyan-ink">—</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="tiny-label">STRONGEST SIMPLE BASELINE</span>
+            <strong id="kpi-baseline">—</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="tiny-label">SCORED EVALUATIONS</span>
+            <strong id="kpi-cells">4,454 / 4,455</strong>
+          </div>
+        </div>
+
+        <div class="board-meta-bar">
+          <p class="table-context" id="board-context">Question-weighted accuracy · avg@3* · 135 pairs · higher is better</p>
+          <div class="bar-legend" aria-hidden="true">
+            <span><i class="tick-sample tick-u"></i>Uniform</span>
+            <span><i class="tick-sample tick-ab"></i>Random A/B</span>
+            <span><i class="tick-sample tick-a"></i>Always A</span>
+            <span class="expand-hint">Click any row for 17-benchmark breakdown</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th scope="col">RANK</th>
+                <th scope="col">MODEL <span>exact API ID</span></th>
+                <th scope="col" class="score-heading">
+                  <button type="button" id="sort-score" aria-label="Sort accuracy ascending">ACCURACY <span>↓</span></button>
+                </th>
+                <th scope="col" class="numeric">INPUT TOKENS</th>
+                <th scope="col" class="numeric">OUTPUT TOKENS</th>
+                <th scope="col" class="numeric">AGENT TURNS <span>avg.</span></th>
+                <th scope="col" class="expand-col"><span class="sr-only">Per-benchmark breakdown</span></th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+
+        <p class="scoring-note">
+          <span class="note-mark">*</span> Avg@3: average correctness across three repeats, then give every task equal weight. Claude Sonnet / AAB15-P016 uses repeats 1 &amp; 3; repeat 2 remains a refusal. Resource totals include original attempts and recovery across all included repeats.
+        </p>
+
+        <details class="resource-details">
+          <summary>
+            <span class="resource-heading">
+              <span class="tiny-label">RESOURCE ACCOUNTING</span>
+              <strong>Cumulative resource use</strong>
+              <span class="resource-preview">Cached input, model turns, tool rounds, tool calls, API attempts, and reported cost</span>
+            </span>
+            <span class="resource-toggle" aria-hidden="true">+</span>
+          </summary>
+          <p>Full-run totals include failed attempts, format repairs, and recovery. Cache reads are already part of input tokens. Costs are the known provider-reported CNY charges, not reconciled billing. Cost coverage is partial for some runs; unavailable usage or cost is not treated as zero.</p>
+          <div class="table-scroll">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>MODEL</th>
+                  <th class="numeric">CACHED INPUT</th>
+                  <th class="numeric">MODEL TURNS¹</th>
+                  <th class="numeric">TOOL ROUNDS¹</th>
+                  <th class="numeric">TOOL CALLS¹</th>
+                  <th class="numeric">API ATTEMPTS</th>
+                  <th class="numeric">KNOWN COST · CNY</th>
+                </tr>
+              </thead>
+              <tbody id="resource-body"></tbody>
+            </table>
+          </div>
+          <p>¹ Agent only. One model turn may issue multiple tool calls; transport retries count as API attempts. These quantities are not interchangeable.</p>
+        </details>
+
+        <div class="baseline-row">
+          <div class="baseline-intro">
+            <span class="tiny-label">CONTEXT, NOT A FOOTNOTE</span>
+            <p>Simple baselines matter.</p>
+          </div>
+          <div class="baseline-card">
+            <strong id="baseline-uniform">33.33<span>%</span></strong>
+            <span>Uniform A / B / tie</span>
+          </div>
+          <div class="baseline-card">
+            <strong id="baseline-ab">49.26<span>%</span></strong>
+            <span>Random A / B</span>
+          </div>
+          <div class="baseline-card">
+            <strong id="baseline-fixed">57.78<span>%</span></strong>
+            <span>Always choose A</span>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 03 / REAL EXPERIMENT TIME VS JUDGMENT TIME -->
     <section id="runtime" class="dark section runtime-section" aria-labelledby="runtime-heading">
       <div class="the-edge"></div>
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">SELECTED TYPICAL BENCHMARKS</p><h2 id="runtime-heading">Real experiment time vs.<br>Judgment time</h2></div><p>Six selected typical benchmarks, one median point each. A view of longer-running tasks, not the full benchmark distribution.</p></div>
-        <div class="runtime-toolbar"><div class="runtime-models" role="group" aria-label="Runtime comparison model"><button type="button" data-runtime-model="gemini-4-argon" aria-pressed="true">Gemini 4 Argon</button><button type="button" data-runtime-model="gpt-6.1-terra" aria-pressed="false">Terra <span>default</span></button><button type="button" data-runtime-model="claude-opus-5-5" aria-pressed="false">Opus 5.5 <span>high</span></button><button type="button" data-runtime-model="gpt-6.1-sol" aria-pressed="false">Sol <span>xhigh</span></button></div><span id="runtime-current" class="runtime-current" aria-live="polite">Gemini 4 Argon</span></div>
-        <p class="runtime-mobile-hint">Scroll the chart horizontally to explore all six points.</p>
-        <div class="runtime-chart" tabindex="0" role="region" aria-label="Scrollable experiment and judgment time chart" aria-describedby="runtime-caption"><!-- INLINE_RUNTIME_CHARTS --></div>
-        <div id="runtime-caption" class="runtime-caption"><p><i class="node" aria-hidden="true"></i><span><strong>6 typical benchmarks.</strong> Selected measured medians ≥ 5 minutes. Every model uses the same task subset; both axes are logarithmic.</span></p><p>Open points: PostTrainBench records training only; MLSBench records one published environment × seed. Other points cover complete candidate execution.</p></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="idx">03</span> SELECTED TYPICAL BENCHMARKS</p>
+            <h2 id="runtime-heading">Real experiment time vs.<br>Judgment time</h2>
+          </div>
+          <p>Six selected typical benchmarks, one median point each. A view of longer-running tasks, not the full benchmark distribution.</p>
+        </div>
+
+        <div class="runtime-toolbar">
+          <div class="runtime-models" role="group" aria-label="Runtime comparison model">
+            <button type="button" data-runtime-model="gemini-4-argon" aria-pressed="true">Gemini 4 Argon</button>
+            <button type="button" data-runtime-model="gpt-6.1-terra" aria-pressed="false">Terra <span>default</span></button>
+            <button type="button" data-runtime-model="claude-opus-5-5" aria-pressed="false">Opus 5.5 <span>high</span></button>
+            <button type="button" data-runtime-model="gpt-6.1-sol" aria-pressed="false">Sol <span>xhigh</span></button>
+          </div>
+          <div class="runtime-meta-right">
+            <span id="runtime-current" class="runtime-current" aria-live="polite">Gemini 4 Argon</span>
+          </div>
+        </div>
+
+        <div class="runtime-stage">
+          <div class="runtime-readout" id="runtime-readout" aria-live="polite">
+            <span class="readout-label">HOVER OR SELECT A POINT</span>
+            <span class="readout-value">Compare measured experiment time against one-pair judgment time on log-log axes</span>
+          </div>
+          <p class="runtime-mobile-hint">Tap any point for exact median times. Scroll horizontally on narrow screens if needed.</p>
+          <div class="runtime-chart" id="runtime-chart-host" tabindex="0" role="region" aria-label="Interactive log-log scatter chart of experiment time versus judgment time for six selected typical benchmarks" aria-describedby="runtime-caption">
+            <!-- Interactive SVG rendered by runtime.js -->
+          </div>
+        </div>
+
+        <div id="runtime-caption" class="runtime-caption">
+          <div class="caption-block">
+            <i class="node" aria-hidden="true"></i>
+            <div>
+              <strong>6 typical benchmarks · Selected typical benchmarks</strong>
+              <p>Selected measured medians ≥ 5 minutes. Every model uses the same task subset; both axes are logarithmic.</p>
+            </div>
+          </div>
+          <div class="caption-block">
+            <span class="open-dot-legend" aria-hidden="true"></span>
+            <div>
+              <strong>Partial-clock scope markers</strong>
+              <p>Open points: PostTrainBench* records training stage only; MLSBench† records one published environment × seed. Other solid points cover complete candidate execution.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="dataset" class="dataset-section section light">
+    <!-- 04 / THE COLLECTION -->
+    <section id="dataset" class="dataset-section section surface">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">03 / THE COLLECTION</p><h2>Real tasks. Different decisions.</h2></div><p>The current v0.1 collection: 135 pairs across 17 source benchmarks. More tasks and research domains are planned.</p></div>
-        <div class="collection-status"><span class="release-marker"><i class="node"></i> V0.1 · CURRENT RELEASE</span><p>An initial collection, built to grow. Additional tasks and broader coverage are planned for future releases; they are not part of the current scores.</p></div>
-        <div class="dataset-grid"><div class="mode-overview"><p class="tiny-label">ONE QUESTION. TWO WAYS TO INSPECT.</p><div class="mode-definition"><span class="mode-number">105</span><div><h3>Agent</h3><p>Inspect larger artifacts through a manifest-bound, read-only toolkit. No code execution or web access.</p><span class="mode-tag">READ → INVESTIGATE → JUDGE</span></div></div><div class="mode-definition"><span class="mode-number">30</span><div><h3>Reasoning</h3><p>Read the complete public task materials inline, then return a structured preference.</p><span class="mode-tag">READ → COMPARE → JUDGE</span></div></div><a href="#explorer" class="text-link" id="catalog-shortcut">Browse all 135 pairs <span>→</span></a></div><div class="bench-distribution"><div class="distribution-heading"><span>SOURCE BENCHMARK</span><span>PAIRS / 135</span></div><div id="bench-bars"></div></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="idx">04</span> THE COLLECTION</p>
+            <h2>Real tasks. Different decisions.</h2>
+          </div>
+          <p>The current v0.1 collection: 135 pairs across 17 source benchmarks. More tasks and research domains are planned.</p>
+        </div>
+
+        <div class="collection-status">
+          <span class="release-marker"><i class="node pulse" aria-hidden="true"></i> V0.1 · CURRENT RELEASE</span>
+          <p>An initial collection, built to grow. Additional tasks and broader coverage are planned for future releases; they are not part of the current scores.</p>
+        </div>
+
+        <div class="dataset-grid">
+          <div class="mode-overview">
+            <p class="tiny-label">ONE QUESTION. TWO WAYS TO INSPECT.</p>
+
+            <div class="mode-proportion" aria-label="105 Agent pairs (77.8%) and 30 Reasoning pairs (22.2%)">
+              <div class="prop-bar">
+                <span class="prop-agent" style="width:77.78%"></span>
+                <span class="prop-reasoning" style="width:22.22%"></span>
+              </div>
+              <div class="prop-labels">
+                <span><i class="swatch-agent"></i>Agent · 105 (77.8%)</span>
+                <span><i class="swatch-reasoning"></i>Reasoning · 30 (22.2%)</span>
+              </div>
+            </div>
+
+            <div class="mode-card">
+              <div class="mode-card-head">
+                <span class="mode-number">105</span>
+                <div>
+                  <h3>Agent</h3>
+                  <span class="mode-tag">READ → INVESTIGATE → JUDGE</span>
+                </div>
+              </div>
+              <p>Inspect larger artifacts through a manifest-bound, read-only toolkit. No code execution or web access.</p>
+            </div>
+
+            <div class="mode-card mode-card-cyan">
+              <div class="mode-card-head">
+                <span class="mode-number">30</span>
+                <div>
+                  <h3>Reasoning</h3>
+                  <span class="mode-tag">READ → COMPARE → JUDGE</span>
+                </div>
+              </div>
+              <p>Read the complete public task materials inline, then return a structured preference.</p>
+            </div>
+
+            <a href="#explorer" class="button outline-light" id="catalog-shortcut">
+              <span>Browse all 135 pairs</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="bench-distribution">
+            <div class="distribution-heading">
+              <span>SOURCE BENCHMARK <em class="dist-hint">(click to filter catalog)</em></span>
+              <span class="dist-legend">
+                <span><i class="swatch-agent"></i>Agent</span>
+                <span><i class="swatch-reasoning"></i>Reasoning</span>
+                <span class="dist-total">PAIRS / 135</span>
+              </span>
+            </div>
+            <div id="bench-bars"></div>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- 05 / CASE STUDY & TASK CATALOG -->
     <section id="explorer" class="dark section explorer-section">
       <div class="the-edge"></div>
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">04 / INSIDE THE BENCHMARK</p><h2>Follow the evidence.</h2></div></div>
-        <div class="explorer-tabs" role="group" aria-label="Explorer view"><button class="active" data-explorer="cases" aria-pressed="true">Case studies <span id="case-count"></span></button><button data-explorer="catalog" aria-pressed="false">Task catalog <span>135</span></button></div>
-        <div id="cases-view"><div class="case-picker" id="case-picker" role="group" aria-label="Select a case"></div><article id="case-detail" class="case-detail"></article></div>
-        <div id="catalog-view" hidden><div class="catalog-filters"><label class="search-label"><span>SEARCH TASKS</span><input aria-label="Search tasks" id="task-search" type="search" placeholder="Pair ID, title, or benchmark…"></label><label><span>MODE</span><select aria-label="Filter by mode" id="mode-filter"><option value="all">All modes</option><option value="agent">Agent</option><option value="reasoning">Reasoning</option></select></label><label><span>BENCHMARK</span><select aria-label="Filter by benchmark" id="bench-filter"><option value="all">All benchmarks</option></select></label></div><p id="catalog-count" class="quiet" aria-live="polite"></p><div id="catalog-list"></div><div class="catalog-pagination"><button id="prev-page" class="button secondary">← Previous</button><span id="page-number"></span><button id="next-page" class="button secondary">Next →</button></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="idx">05</span> INSIDE THE BENCHMARK</p>
+            <h2>Follow the evidence.</h2>
+          </div>
+          <p>Inspect full model explanations, tool-use trajectories, and source summaries—or search all 135 benchmark pairs.</p>
+        </div>
+
+        <div class="explorer-tabs" role="group" aria-label="Explorer view">
+          <button type="button" class="active" data-explorer="cases" aria-pressed="true">Case studies <span id="case-count"></span></button>
+          <button type="button" data-explorer="catalog" aria-pressed="false">Task catalog <span>135</span></button>
+        </div>
+
+        <div id="cases-view">
+          <div class="case-picker" id="case-picker" role="group" aria-label="Select a case"></div>
+          <article id="case-detail" class="case-detail"></article>
+        </div>
+
+        <div id="catalog-view" hidden>
+          <div class="catalog-filters">
+            <label class="search-label">
+              <span>SEARCH TASKS</span>
+              <div class="search-input-wrap">
+                <input aria-label="Search tasks" id="task-search" type="search" placeholder="Pair ID, title, or benchmark…">
+                <button type="button" id="clear-filters" class="clear-btn" hidden>Reset</button>
+              </div>
+            </label>
+            <label>
+              <span>MODE</span>
+              <select aria-label="Filter by mode" id="mode-filter">
+                <option value="all">All modes</option>
+                <option value="agent">Agent</option>
+                <option value="reasoning">Reasoning</option>
+              </select>
+            </label>
+            <label>
+              <span>BENCHMARK</span>
+              <select aria-label="Filter by benchmark" id="bench-filter">
+                <option value="all">All benchmarks</option>
+              </select>
+            </label>
+          </div>
+          <p id="catalog-count" class="quiet" aria-live="polite"></p>
+          <div class="catalog-head" aria-hidden="true">
+            <span>PAIR ID</span>
+            <span>TASK TITLE</span>
+            <span>BENCHMARK</span>
+            <span>MODE</span>
+          </div>
+          <div id="catalog-list"></div>
+          <div class="catalog-pagination">
+            <button type="button" id="prev-page" class="button outline-dark small-btn">← Previous</button>
+            <span id="page-number" class="mono-page"></span>
+            <button type="button" id="next-page" class="button outline-dark small-btn">Next →</button>
+          </div>
+        </div>
       </div>
     </section>
-
   </main>
-  <footer class="dark"><div class="the-edge"></div><div class="wrap footer-main"><div><a href="#" class="footer-title">AI4AI RewardBench <span>↗</span></a><p>Evidence for better research decisions.</p></div><div class="footer-links"><a href="public-benchmark.json" download>Results & catalog ↓</a><a href="public-tasks.json" download>Task details ↓</a><a href="public-cases.json" download>Curated cases ↓</a><a href="https://github.com/fuyu12345/ai4ai-rewardbench" target="_blank" rel="noreferrer">Source code ↗</a></div></div></footer>
-  <dialog id="task-dialog" class="task-dialog" aria-labelledby="task-dialog-title"><div class="task-dialog-bar"><span>AI4AI / TASK DETAILS</span><button id="close-task" aria-label="Close task details">Close <span aria-hidden="true">×</span></button></div><div id="task-dialog-content"></div></dialog>
-  <div class="toast" id="toast" role="status"></div>
+
+  <footer class="dark">
+    <div class="the-edge"></div>
+    <div class="wrap footer-main">
+      <div>
+        <a href="#top" class="footer-title">AI4AI RewardBench <span aria-hidden="true">↗</span></a>
+        <p>Evidence for better research decisions. Public v0.1 release.</p>
+      </div>
+      <div class="footer-links">
+        <a href="public-benchmark.json" download>Results &amp; catalog ↓</a>
+        <a href="public-tasks.json" download>Task details ↓</a>
+        <a href="public-cases.json" download>Curated cases ↓</a>
+        <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">Source code ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="task-dialog" class="task-dialog" aria-labelledby="task-dialog-title">
+    <div class="task-dialog-bar">
+      <span id="task-dialog-kicker">AI4AI / TASK DETAILS</span>
+      <button type="button" id="close-task" aria-label="Close task details">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div id="task-dialog-content"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>/* INLINE_DATA */</script>
   <script>/* INLINE_APP */</script>
 </body>
