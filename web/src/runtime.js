@@ -1,319 +1,239 @@
 (() => {
   'use strict';
+
   const data = window.BENCHMARK.runtime;
-  const $ = selector => document.querySelector(selector);
-  const host = $('#runtime-chart-host');
-  const readout = $('#runtime-readout');
-  const buttons = [...document.querySelectorAll('[data-runtime-model]')];
+  const host = document.querySelector('#runtime-chart-host');
   if (!host || !data) return;
 
-  const SVG_NS = 'http://www.w3.org/2000/svg';
-  const W = 1000;
-  const H = 436;
-  const M = { left: 94, right: 42, top: 34, bottom: 78 };
-  const PW = W - M.left - M.right;
-  const PH = H - M.top - M.bottom;
-
-  const X_MIN = 230;
-  const X_MAX = 54000;
-  const Y_MIN = 8;
-  const Y_MAX = 1600;
-
-  const logX = sec => M.left + (Math.log(sec / X_MIN) / Math.log(X_MAX / X_MIN)) * PW;
-  const logY = sec => M.top + PH - (Math.log(sec / Y_MIN) / Math.log(Y_MAX / Y_MIN)) * PH;
-
-  const X_TICKS = [
-    { sec: 300, label: '5m' },
-    { sec: 600, label: '10m' },
-    { sec: 1800, label: '30m' },
-    { sec: 3600, label: '1h' },
-    { sec: 10800, label: '3h' },
-    { sec: 36000, label: '10h' }
-  ];
-  const Y_TICKS = [
-    { sec: 10, label: '10s' },
-    { sec: 60, label: '1m' },
-    { sec: 600, label: '10m' }
-  ];
-
-  const SCOPE_SUFFIX = {
-    PostTrainBench: '*',
-    MLSBench: '†'
-  };
-  const SCOPE_NOTE = {
-    complete: 'complete candidate execution',
-    training_only: 'training stage only (*)',
-    published_subtask: 'one published environment × seed (†)'
-  };
-
-  /* Hand-tuned label offsets per model for zero text collisions */
-  const LABEL_OFFSETS = {
-    'gemini-4-argon': {
-      'MLE-Bench': { dx: 0, dy: 24, anchor: 'middle' },
-      'nanoGPT': { dx: 13, dy: 5, anchor: 'start' },
-      'AABench': { dx: 13, dy: 5, anchor: 'start' },
-      'NatureBench': { dx: 13, dy: 6, anchor: 'start' },
-      'PostTrainBench': { dx: 13, dy: -12, anchor: 'start' },
-      'MLSBench': { dx: -13, dy: -12, anchor: 'end' }
-    },
-    'gpt-6.1-terra': {
-      'MLE-Bench': { dx: -12, dy: -12, anchor: 'end' },
-      'nanoGPT': { dx: 0, dy: 24, anchor: 'middle' },
-      'AABench': { dx: 13, dy: 5, anchor: 'start' },
-      'NatureBench': { dx: 13, dy: 5, anchor: 'start' },
-      'PostTrainBench': { dx: 13, dy: -12, anchor: 'start' },
-      'MLSBench': { dx: -13, dy: -12, anchor: 'end' }
-    },
-    'claude-opus-5-5': {
-      'MLE-Bench': { dx: -12, dy: -10, anchor: 'end' },
-      'nanoGPT': { dx: 13, dy: 5, anchor: 'start' },
-      'AABench': { dx: 13, dy: 5, anchor: 'start' },
-      'NatureBench': { dx: 13, dy: 5, anchor: 'start' },
-      'PostTrainBench': { dx: 13, dy: -12, anchor: 'start' },
-      'MLSBench': { dx: -13, dy: -12, anchor: 'end' }
-    },
-    'gpt-6.1-sol': {
-      'MLE-Bench': { dx: 0, dy: 24, anchor: 'middle' },
-      'nanoGPT': { dx: 13, dy: 5, anchor: 'start' },
-      'AABench': { dx: 13, dy: 5, anchor: 'start' },
-      'NatureBench': { dx: 13, dy: 5, anchor: 'start' },
-      'PostTrainBench': { dx: 13, dy: -12, anchor: 'start' },
-      'MLSBench': { dx: -13, dy: -12, anchor: 'end' }
-    }
-  };
-
-  function formatDuration(sec) {
-    if (sec >= 3600) {
-      const h = Math.floor(sec / 3600);
-      const m = Math.round((sec % 3600) / 60);
-      return m ? `${h}h ${m}m` : `${h}h`;
-    }
-    if (sec >= 60) {
-      const m = Math.floor(sec / 60);
-      const s = Math.round(sec % 60);
-      return s ? `${m}m ${String(s).padStart(2, '0')}s` : `${m}m`;
-    }
-    return `${sec.toFixed(1)}s`;
-  }
-
-  function el(tag, attrs = {}, text) {
-    const node = document.createElementNS(SVG_NS, tag);
-    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  const $ = selector => document.querySelector(selector);
+  const svgNode = (tag, attrs = {}, text) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
     if (text != null) node.textContent = text;
     return node;
-  }
-
-  const svg = el('svg', {
-    class: 'runtime-svg',
-    viewBox: `0 0 ${W} ${H}`,
-    role: 'img',
-    'aria-label': 'Real experiment time vs. Judgment time for six selected typical benchmarks'
-  });
-
-  const defs = el('defs');
-  const clip = el('clipPath', { id: 'rt-plot-clip' });
-  clip.appendChild(el('rect', { x: M.left, y: M.top, width: PW, height: PH }));
-  defs.appendChild(clip);
-  svg.appendChild(defs);
-
-  /* Gridlines & axis ticks */
-  const gridGroup = el('g', { 'aria-hidden': 'true' });
-  X_TICKS.forEach(t => {
-    const x = logX(t.sec);
-    gridGroup.appendChild(el('line', { class: 'rt-grid', x1: x, y1: M.top, x2: x, y2: M.top + PH }));
-    gridGroup.appendChild(el('line', { class: 'rt-axis', x1: x, y1: M.top + PH, x2: x, y2: M.top + PH + 6 }));
-    gridGroup.appendChild(el('text', { class: 'rt-tick-text', x, y: M.top + PH + 24, 'text-anchor': 'middle' }, t.label));
-  });
-  Y_TICKS.forEach(t => {
-    const y = logY(t.sec);
-    gridGroup.appendChild(el('line', { class: 'rt-grid', x1: M.left, y1: y, x2: M.left + PW, y2: y }));
-    gridGroup.appendChild(el('line', { class: 'rt-axis', x1: M.left - 6, y1: y, x2: M.left, y2: y }));
-    gridGroup.appendChild(el('text', { class: 'rt-tick-text', x: M.left - 14, y: y + 4, 'text-anchor': 'end' }, t.label));
-  });
-  svg.appendChild(gridGroup);
-
-  /* Reference diagonals (1x equal time, 10x faster, 100x faster) */
-  const refGroup = el('g', { 'clip-path': 'url(#rt-plot-clip)', 'aria-hidden': 'true' });
-  const drawDiagonal = (factor, cls, labelText, labelXSec) => {
-    const x1 = X_MIN;
-    const y1 = x1 / factor;
-    const x2 = X_MAX;
-    const y2 = x2 / factor;
-    refGroup.appendChild(el('line', {
-      class: cls,
-      x1: logX(x1),
-      y1: logY(y1),
-      x2: logX(x2),
-      y2: logY(y2)
-    }));
-    const lx = logX(labelXSec);
-    const ly = logY(labelXSec / factor);
-    const isEqual = factor === 1;
-    refGroup.appendChild(el('text', {
-      class: isEqual ? 'rt-ref-label rt-ref-label-equal' : 'rt-ref-label',
-      x: lx,
-      y: ly - 8,
-      'text-anchor': isEqual ? 'end' : 'start'
-    }, labelText));
   };
-  drawDiagonal(1, 'rt-ref-equal', 'Equal time (1×)', 760);
-  drawDiagonal(10, 'rt-ref-fast', '10× faster', 2350);
-  drawDiagonal(100, 'rt-ref-fast', '100× faster', 11200);
-  svg.appendChild(refGroup);
+  const html = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  };
 
-  /* Main axis lines & titles */
-  svg.appendChild(el('line', { class: 'rt-axis', x1: M.left, y1: M.top, x2: M.left, y2: M.top + PH }));
-  svg.appendChild(el('line', { class: 'rt-axis', x1: M.left, y1: M.top + PH, x2: M.left + PW, y2: M.top + PH }));
-  svg.appendChild(el('text', {
-    class: 'rt-axis-title',
-    x: M.left + PW / 2,
-    y: H - 18,
-    'text-anchor': 'middle'
-  }, 'Measured experiment / stage time'));
-  const yTitle = el('text', {
-    class: 'rt-axis-title',
-    x: 24,
-    y: M.top + PH / 2,
-    'text-anchor': 'middle',
-    transform: `rotate(-90 24 ${M.top + PH / 2})`
-  }, 'Reward judgment · one pair');
-  svg.appendChild(yTitle);
-
-  /* Interactive crosshairs */
-  const crossX = el('line', { class: 'rt-crosshair', x1: M.left, y1: M.top, x2: M.left, y2: M.top + PH });
-  const crossY = el('line', { class: 'rt-crosshair', x1: M.left, y1: M.top, x2: M.left + PW, y2: M.top });
-  svg.appendChild(crossX);
-  svg.appendChild(crossY);
-
-  /* Create 6 persistent benchmark point groups so switching models animates smoothly */
-  const benchNodes = new Map();
-  const pointsLayer = el('g');
-  let activeModelId = data.models[0].id;
-  let selectedBench = null;
-
-  function showReadout(bench, point, model) {
-    if (!readout) return;
-    const ratio = bench.experiment_seconds / point.judgment_seconds;
-    const ratioText = ratio >= 1 ? `${ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1)}× faster` : `${(1 / ratio).toFixed(1)}× slower`;
-    const suffix = SCOPE_SUFFIX[bench.name] || '';
-    const scope = SCOPE_NOTE[bench.scope] || bench.scope;
-    readout.innerHTML =
-      `<span class="readout-label">${bench.name}${suffix} · ${model.label}</span>` +
-      `<span class="readout-value">` +
-        `<span>Experiment: <b>${formatDuration(bench.experiment_seconds)}</b></span>` +
-        `<span>Judgment: <b>${formatDuration(point.judgment_seconds)}</b></span>` +
-        `<span class="readout-speedup">${ratioText}</span>` +
-        `<span>Scope: ${scope}</span>` +
-      `</span>`;
+  function duration(seconds) {
+    if (seconds < 60) return seconds.toFixed(1) + 's';
+    const total = Math.round(seconds >= 3600 ? seconds / 60 : seconds);
+    const major = Math.floor(total / 60), minor = total % 60;
+    if (seconds >= 3600) return major + 'h' + (minor ? ' ' + minor + 'm' : '');
+    return major + 'm' + (minor ? ' ' + minor + 's' : '');
   }
 
-  function resetReadout(model) {
-    if (!readout) return;
-    readout.innerHTML =
-      `<span class="readout-label">${model.label} · 6 TYPICAL BENCHMARKS</span>` +
-      `<span class="readout-value">Hover or select any point to inspect exact median experiment time, judgment time, and speedup ratio</span>`;
+  function speed(experiment, judgment) {
+    if (experiment === judgment) return 'equal time';
+    const faster = experiment > judgment;
+    return (faster ? experiment / judgment : judgment / experiment).toFixed(1) + '× ' + (faster ? 'faster' : 'slower');
   }
 
-  function setCrosshair(x, y, visible) {
-    if (visible) {
-      crossX.setAttribute('x1', x);
-      crossX.setAttribute('x2', x);
-      crossX.setAttribute('y1', y);
-      crossX.setAttribute('y2', M.top + PH);
-      crossY.setAttribute('x1', M.left);
-      crossY.setAttribute('x2', x);
-      crossY.setAttribute('y1', y);
-      crossY.setAttribute('y2', y);
+  const cohortTitles = { golden2: 'Earlier 135-pair release', release510: 'Current 510-pair release' };
+  const modelButtons = [...document.querySelectorAll('[data-runtime-model]')];
+  const readout = $('#runtime-readout');
+  const points = new Map(data.points.map(p => [p.model + '/' + p.bench, p]));
+  let model = data.models[0];
+  let pinned = data.benchmarks.find(b => b.name === 'MLAgentBench') || data.benchmarks[0];
+  let preview = null;
+  let frame;
+
+  const svg = svgNode('svg', {class: 'runtime-svg', role: 'group'});
+  const axes = svgNode('g', {'aria-hidden': 'true'});
+  const cross = svgNode('path', {class: 'rt-crosshair', 'aria-hidden': 'true'});
+  const layer = svgNode('g');
+  svg.append(axes, cross, layer);
+  host.append(svg);
+
+  const benchKeys = new Map();
+  for (const [id, title] of Object.entries(cohortTitles)) {
+    const group = html('div', 'runtime-key-group');
+    const heading = html('h3', '', title);
+    heading.id = 'runtime-key-' + id;
+    const list = html('div', 'runtime-key-list');
+    list.setAttribute('role', 'group');
+    list.setAttribute('aria-labelledby', heading.id);
+    group.append(heading, list);
+    $('#runtime-benchmark-key').append(group);
+    for (const [index, bench] of data.benchmarks.entries()) {
+      if (bench.cohort !== id) continue;
+      const button = html('button');
+      button.type = 'button';
+      button.dataset.runtimeBench = bench.name;
+      button.append(html('span', 'rt-key-number', String(index + 1)), html('span', '', bench.name));
+      list.append(button);
+      benchKeys.set(bench.name, button);
     }
-    crossX.classList.toggle('visible', visible);
-    crossY.classList.toggle('visible', visible);
   }
 
-  data.benchmarks.forEach(bench => {
-    const g = el('g', {
-      class: 'rt-point-group',
-      tabindex: '0',
-      role: 'button',
-      'aria-label': `${bench.name} timing point`
+  const chartNodes = data.benchmarks.map((bench, index) => {
+    const key = benchKeys.get(bench.name);
+    const g = svgNode('g', {class: 'rt-point-group', role: 'button', tabindex: 0, 'data-bench': bench.name});
+    const leader = svgNode('line', {class: 'rt-label-leader', x1: 0, y1: 0});
+    const hit = svgNode('circle', {class: 'rt-point-hit', r: 13});
+    const ring = svgNode('circle', {class: 'rt-point-ring', r: 10});
+    const dot = svgNode('circle', {class: bench.scope === 'complete' ? 'rt-dot-solid' : 'rt-dot-open', r: 5});
+    const label = svgNode('text', {class: 'rt-point-label', 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    const title = svgNode('title');
+    g.append(title, leader, hit, ring, dot, label);
+    layer.append(g);
+
+    function inspect() { preview = bench; showSelection(); }
+    function restore() { if (preview === bench) { preview = null; showSelection(); } }
+    function select() { pinned = bench; preview = null; showSelection(); }
+    for (const control of [g, key]) {
+      control.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') inspect(); });
+      control.addEventListener('pointerleave', restore);
+      control.addEventListener('focus', inspect);
+      control.addEventListener('blur', restore);
+      control.addEventListener('click', select);
+    }
+    g.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
     });
-    const isPartial = bench.scope !== 'complete';
-    const hit = el('circle', { class: 'rt-point-hit', cx: 0, cy: 0, r: 18 });
-    const ring = el('circle', { class: 'rt-point-ring', cx: 0, cy: 0, r: 13 });
-    const dot = el('circle', { class: isPartial ? 'rt-dot-open' : 'rt-dot-solid', cx: 0, cy: 0, r: 8 });
-    const label = el('text', { class: 'rt-point-label', x: 13, y: 5 }, `${bench.name}${SCOPE_SUFFIX[bench.name] || ''}`);
-    g.append(hit, ring, dot, label);
-    pointsLayer.appendChild(g);
-    benchNodes.set(bench.name, { g, dot, label, bench });
-
-    const activate = () => {
-      selectedBench = bench.name;
-      const model = data.models.find(m => m.id === activeModelId);
-      const pt = data.points.find(p => p.model === activeModelId && p.bench === bench.name);
-      if (!pt || !model) return;
-      const px = logX(bench.experiment_seconds);
-      const py = logY(pt.judgment_seconds);
-      setCrosshair(px, py, true);
-      benchNodes.forEach((n, name) => n.g.classList.toggle('is-selected', name === bench.name));
-      showReadout(bench, pt, model);
-    };
-
-    const deactivate = () => {
-      if (selectedBench === bench.name) {
-        selectedBench = null;
-        setCrosshair(0, 0, false);
-        benchNodes.forEach(n => n.g.classList.remove('is-selected'));
-        const model = data.models.find(m => m.id === activeModelId);
-        if (model) resetReadout(model);
-      }
-    };
-
-    g.addEventListener('mouseenter', activate);
-    g.addEventListener('focus', activate);
-    g.addEventListener('click', activate);
-    g.addEventListener('mouseleave', deactivate);
-    g.addEventListener('blur', deactivate);
+    return {bench, index, g, key, dot, label, leader, title};
   });
 
-  svg.appendChild(pointsLayer);
-  host.innerHTML = '';
-  host.appendChild(svg);
+  function showSelection() {
+    if (!frame) return;
+    const bench = preview || pinned;
+    const point = points.get(model.id + '/' + bench.name);
+    for (const n of chartNodes) {
+      n.g.classList.toggle('is-selected', n.bench === bench);
+      n.key.classList.toggle('is-inspected', n.bench === bench);
+      for (const button of [n.g, n.key]) button.setAttribute('aria-pressed', String(n.bench === pinned));
+    }
+    const x = frame.x(bench.experiment_seconds), y = frame.y(point.judgment_seconds);
+    cross.setAttribute('d', 'M ' + frame.left + ' ' + y + ' H ' + x + ' V ' + frame.bottom);
+    const title = html('div', 'rt-readout-title');
+    title.append(html('strong', '', bench.name), html('span', '', model.label));
+    const metrics = html('div', 'rt-readout-metrics');
+    for (const [k, v] of [['Experiment', duration(bench.experiment_seconds)], ['Judgment', duration(point.judgment_seconds)]]) {
+      const metric = html('span'); metric.append(k + ' ', html('b', '', v)); metrics.append(metric);
+    }
+    metrics.append(html('b', 'readout-speedup', speed(bench.experiment_seconds, point.judgment_seconds)));
+    const coverage = bench.pairs + ' of ' + bench.cohort_pairs + (bench.cohort_pairs === 1 ? ' pair' : ' pairs');
+    const sample = coverage + ' · ' + cohortTitles[bench.cohort] + ' · ' + point.judgments + (point.judgments === 1 ? ' judgment' : ' judgments');
+    readout.replaceChildren(title, metrics, html('p', 'rt-readout-scope', bench.scope_label), html('p', 'rt-readout-sample', sample));
+  }
+
+  // Try label positions near the measured point, reserving space for every marker.
+  function placeLabels(nodes, blocked, compact) {
+    const {left, right, top, bottom} = frame;
+    for (const n of nodes) {
+      n.label.textContent = compact ? n.index + 1 : n.bench.name;
+      const halfW = n.label.getComputedTextLength() / 2 + 3, halfH = 9;
+      let best, low = Infinity;
+      for (const gap of [8, 17, 30, 48, 72]) {
+        for (const [dx, dy] of [[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,-1],[1,1],[-1,1]]) {
+          const lx = Math.max(left + halfW, Math.min(right - halfW, n.x + dx * (halfW + gap)));
+          const ly = Math.max(top + halfH, Math.min(bottom - halfH, n.y + dy * (halfH + gap)));
+          const rect = [lx-halfW, ly-halfH, lx+halfW, ly+halfH];
+          const overlaps = blocked.filter(r => rect[0] < r[2] && rect[2] > r[0] && rect[1] < r[3] && rect[3] > r[1]).length;
+          const cost = overlaps * 1000 + gap;
+          if (cost < low) { low = cost; best = {lx, ly, rect}; }
+          if (!overlaps) break;
+        }
+        if (low < 1000) break;
+      }
+      const {lx, ly, rect} = best;
+      blocked.push(rect);
+      n.label.setAttribute('x', lx-n.x);
+      n.label.setAttribute('y', ly-n.y);
+      const endX = Math.max(lx-halfW, Math.min(lx+halfW, n.x));
+      const endY = Math.max(ly-halfH, Math.min(ly+halfH, n.y));
+      n.leader.setAttribute('x2', endX - n.x);
+      n.leader.setAttribute('y2', endY - n.y);
+    }
+  }
+
+  function draw() {
+    const width = Math.max(250, host.clientWidth);
+    const compact = width < 720;
+    const height = compact ? 352 : 445;
+    const left = compact ? 47 : 65, right = width - (compact ? 10 : 24), top = 19, bottom = height - 56;
+    const xMin = 230, xMax = 54000, yMin = 7, yMax = 21600;
+    const x = sec => left + Math.log(sec/xMin) / Math.log(xMax/xMin) * (right-left);
+    const y = sec => bottom - Math.log(sec/yMin) / Math.log(yMax/yMin) * (bottom-top);
+    frame = {x, y, left, right, top, bottom};
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('aria-label', model.label + ', median times for ' + data.benchmarks.length + ' benchmarks');
+    axes.replaceChildren();
+    const line = (cls,x1,y1,x2,y2) => axes.append(svgNode('line',{class:cls,x1,y1,x2,y2}));
+    const txt = (cls,cx,cy,anchor,str) => {
+      const t = svgNode('text',{class:cls,x:cx,y:cy,'text-anchor':anchor},str); axes.append(t); return t;
+    };
+    const xTicks = compact ? [[300,'5m'],[1800,'30m'],[10800,'3h'],[36000,'10h']] :
+      [[300,'5m'],[600,'10m'],[1800,'30m'],[3600,'1h'],[10800,'3h'],[36000,'10h']];
+    for (const [s,t] of xTicks) {
+      line('rt-grid',x(s),top,x(s),bottom);
+      txt('rt-tick-text',x(s),bottom+20,'middle',t);
+    }
+    for (const [s,t] of [[10,'10s'],[60,'1m'],[600,'10m'],[3600,'1h'],[10800,'3h']]) {
+      line('rt-grid',left,y(s),right,y(s));
+      txt('rt-tick-text',left-7,y(s)+4,'end',t);
+    }
+    line('rt-axis',left,top,left,bottom);
+    line('rt-axis',left,bottom,right,bottom);
+    txt('rt-axis-title',(left+right)/2,height-10,'middle','Measured experiment / stage time');
+    const axisX = compact ? 11 : 15, axisY = (top+bottom)/2;
+    txt('rt-axis-title',axisX,axisY,'middle','Judgment time per pair').setAttribute('transform','rotate(-90 '+axisX+' '+axisY+')');
+
+    const blocked = [];
+    for (const f of [1,10,100]) {
+      const start = Math.max(xMin, yMin*f), end = Math.min(xMax,yMax*f);
+      line(f===1?'rt-ref-equal':'rt-ref-fast',x(start),y(start/f),x(end),y(end/f));
+      const tag = txt('rt-ref-label',x(end)-3,y(end/f)+13,'end',f===1 ? 'Equal time' : f+'×');
+      const box = tag.getBBox();
+      blocked.push([box.x-2,box.y-2,box.x+box.width+2,box.y+box.height+2]);
+    }
+    for (const n of chartNodes) {
+      const p = points.get(model.id + '/' + n.bench.name);
+      n.x = x(n.bench.experiment_seconds); n.y = y(p.judgment_seconds);
+      blocked.push([n.x-6,n.y-6,n.x+6,n.y+6]);
+      n.g.style.transform = 'translate('+n.x+'px,'+n.y+'px)';
+      const description = n.bench.name + ', experiment ' + duration(n.bench.experiment_seconds) + ', ' + model.label + ' judgment ' + duration(p.judgment_seconds);
+      n.g.setAttribute('aria-label', description);
+      n.key.setAttribute('aria-label', description);
+      n.title.textContent = description;
+    }
+    placeLabels(chartNodes, blocked, compact);
+    showSelection();
+  }
+
+  const spotlight = data.spotlight;
+  const exampleModels = new Map();
+  if (spotlight) {
+    $('#runtime-example-time').textContent = duration(spotlight.experiment_seconds);
+    for (const m of data.models) {
+      const p = spotlight.points.find(row => row.model === m.id);
+      const item = html('div');
+      const dd = html('dd');
+      dd.append(html('strong','',duration(p.judgment_seconds)), html('span','',speed(spotlight.experiment_seconds,p.judgment_seconds)));
+      item.append(html('dt','',m.label),dd);
+      $('#runtime-example-models').append(item);
+      exampleModels.set(m.id,item);
+    }
+    $('#runtime-spotlight').hidden = false;
+  }
 
   function selectModel(id) {
-    const model = data.models.find(item => item.id === id);
-    if (!model) return;
-    activeModelId = id;
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.runtimeModel === id)));
-    const currentEl = $('#runtime-current');
-    if (currentEl) currentEl.textContent = model.label;
-    svg.setAttribute('aria-label', `${model.label}: real experiment and judgment times for six selected typical benchmarks`);
-
-    const offsets = LABEL_OFFSETS[id] || LABEL_OFFSETS['gemini-4-argon'];
-    data.benchmarks.forEach(bench => {
-      const pt = data.points.find(p => p.model === id && p.bench === bench.name);
-      const node = benchNodes.get(bench.name);
-      if (!pt || !node) return;
-      const x = logX(bench.experiment_seconds);
-      const y = logY(pt.judgment_seconds);
-      node.g.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      const off = offsets[bench.name] || { dx: 13, dy: 5, anchor: 'start' };
-      node.label.setAttribute('x', off.dx);
-      node.label.setAttribute('y', off.dy);
-      node.label.setAttribute('text-anchor', off.anchor);
-      node.g.setAttribute('aria-label', `${bench.name}: experiment median ${formatDuration(bench.experiment_seconds)}, ${model.label} judgment median ${formatDuration(pt.judgment_seconds)}`);
-    });
-
-    if (selectedBench) {
-      const bench = data.benchmarks.find(b => b.name === selectedBench);
-      const pt = data.points.find(p => p.model === id && p.bench === selectedBench);
-      if (bench && pt) {
-        setCrosshair(logX(bench.experiment_seconds), logY(pt.judgment_seconds), true);
-        showReadout(bench, pt, model);
-        return;
-      }
-    }
-    resetReadout(model);
+    model = data.models.find(m => m.id === id);
+    preview = null;
+    modelButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.runtimeModel === id)));
+    exampleModels.forEach((element,key) => element.classList.toggle('is-current', key === id));
+    $('#runtime-current').textContent = model.label;
+    draw();
   }
-
-  buttons.forEach(button => button.addEventListener('click', () => selectModel(button.dataset.runtimeModel)));
-  selectModel(data.models[0].id);
+  modelButtons.forEach(b => b.addEventListener('click', () => selectModel(b.dataset.runtimeModel)));
+  selectModel(model.id);
+  let lastWidth = host.clientWidth;
+  new ResizeObserver(() => {
+    if (host.clientWidth !== lastWidth) { lastWidth = host.clientWidth; draw(); }
+  }).observe(host);
+  if (document.fonts) document.fonts.ready.then(draw);
 })();

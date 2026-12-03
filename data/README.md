@@ -25,16 +25,11 @@ To rebuild using the organizer's source exports, run the following from the repo
 python3 scripts/prepare_release510.py /path/to/golden1-3-release-583
 ```
 
-## Golden2 archive
+## Runtime study
 
-`public-runtime.json` and `public-runtime.csv` are a separate illustrative timing
-view added on 2026-11-13: four model configurations, six selected typical
-benchmarks, and the same 31 pairs for each model. Each point summarizes a
-benchmark, not an individual trial. Selection keeps measured benchmark medians
-of at least five minutes and does not depend on judgment speed or accuracy.
-Partial-stage clocks remain explicitly labeled. These files contain only
-allowlisted aggregates, public pair IDs, and audit fingerprints. See
-[timing definitions](../docs/runtime.md) for the scope and exclusions.
+`public-runtime.json` and `public-runtime.csv` describe the experiment and judgment clocks for four model configurations. The twelve benchmark points per model use 31 pairs from the earlier 135-pair collection and 13 additional pairs from the 510-pair collection. Each model contributed 112 judgments. The benchmark median must reach five minutes of measured candidate time. The public data also identifies AP20-009, a single WMT translation pair included in AlgoPerf. [Timing definitions and sample sizes](../docs/runtime.md)
+
+## Golden2 archive
 
 `public-benchmark.json` v0.1.2 contains 135 catalog records, 17 benchmark counts,
 11 model configurations, grouped accuracies, cumulative resource totals,

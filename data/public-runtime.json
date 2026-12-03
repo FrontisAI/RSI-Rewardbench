@@ -1,12 +1,28 @@
 {
-  "schema_version": "1.0",
-  "updated_at": "2026-11-13",
+  "schema_version": "1.1",
+  "updated_at": "2026-12-03",
   "title": "Selected typical benchmarks",
   "selection": {
     "min_benchmark_median_seconds": 300,
-    "timed_pairs": 31,
-    "benchmark_count": 6,
-    "description": "Illustrative selection of typical benchmarks with longer-running measured task slices; not a representative sample of all tasks. Selection depends only on measured experiment/stage time, not judgment speed or accuracy."
+    "timed_pairs": 44,
+    "benchmark_count": 12,
+    "description": "Selected examples with measured candidate or stage medians of at least five minutes. The figure combines the original Golden2 timing study with six additional sources from the 510-pair release.",
+    "cohorts": {
+      "golden2": {
+        "label": "Golden2 archive",
+        "total_pairs": 135,
+        "timed_pairs": 31,
+        "benchmarks": 6,
+        "judgments_per_model": 93
+      },
+      "release510": {
+        "label": "510-pair release",
+        "total_pairs": 510,
+        "timed_pairs": 13,
+        "benchmarks": 6,
+        "judgments_per_model": 19
+      }
+    }
   },
   "models": [
     {
@@ -56,7 +72,14 @@
         "reasoning": 0
       },
       "experiment_seconds": 724.2095732814923,
-      "scope": "complete"
+      "scope": "complete",
+      "cohort": "golden2",
+      "cohort_pairs": 15,
+      "scope_label": "Candidate training or construction, followed by evaluation.",
+      "golden_counts": {
+        "golden2": 15,
+        "golden3": 0
+      }
     },
     {
       "name": "MLE-Bench",
@@ -74,7 +97,14 @@
         "reasoning": 0
       },
       "experiment_seconds": 432.93884175000005,
-      "scope": "complete"
+      "scope": "complete",
+      "cohort": "golden2",
+      "cohort_pairs": 6,
+      "scope_label": "Candidate pipeline and grader worker, including any worker retries.",
+      "golden_counts": {
+        "golden2": 6,
+        "golden3": 0
+      }
     },
     {
       "name": "MLSBench",
@@ -87,7 +117,14 @@
         "reasoning": 0
       },
       "experiment_seconds": 20138.5,
-      "scope": "published_subtask"
+      "scope": "published_subtask",
+      "cohort": "golden2",
+      "cohort_pairs": 1,
+      "scope_label": "One published environment and seed. The clock summarizes 18 environment-by-seed runs.",
+      "golden_counts": {
+        "golden2": 1,
+        "golden3": 0
+      }
     },
     {
       "name": "NatureBench",
@@ -100,7 +137,14 @@
         "reasoning": 0
       },
       "experiment_seconds": 1020.2455,
-      "scope": "complete"
+      "scope": "complete",
+      "cohort": "golden2",
+      "cohort_pairs": 2,
+      "scope_label": "Training and prediction command, followed by the grader.",
+      "golden_counts": {
+        "golden2": 1,
+        "golden3": 0
+      }
     },
     {
       "name": "PostTrainBench",
@@ -115,7 +159,14 @@
         "reasoning": 0
       },
       "experiment_seconds": 3160.07755,
-      "scope": "training_only"
+      "scope": "training_only",
+      "cohort": "golden2",
+      "cohort_pairs": 4,
+      "scope_label": "Training only, excluding loading, export and final evaluation.",
+      "golden_counts": {
+        "golden2": 3,
+        "golden3": 0
+      }
     },
     {
       "name": "nanoGPT",
@@ -132,7 +183,141 @@
         "reasoning": 5
       },
       "experiment_seconds": 571.5111320894939,
-      "scope": "complete"
+      "scope": "complete",
+      "cohort": "golden2",
+      "cohort_pairs": 8,
+      "scope_label": "Single-seed startup, training and validation.",
+      "golden_counts": {
+        "golden2": 5,
+        "golden3": 0
+      }
+    },
+    {
+      "name": "MLAgentBench",
+      "pairs": 5,
+      "pair_ids": [
+        "mlagentbench-v3-20261107-024",
+        "mlagentbench-v3-20261107-071",
+        "mlagentbench-v3-20261107-174",
+        "mlagentbench-v3-20261107-300",
+        "mlagentbench-v3-20261107-339"
+      ],
+      "mode_counts": {
+        "agent": 1,
+        "reasoning": 4
+      },
+      "experiment_seconds": 1254.5,
+      "scope": "training_only",
+      "cohort": "release510",
+      "cohort_pairs": 53,
+      "scope_label": "Training stage, including validation recorded within training epochs.",
+      "golden_counts": {
+        "golden2": 2,
+        "golden3": 3
+      }
+    },
+    {
+      "name": "AIRS-Bench",
+      "pairs": 1,
+      "pair_ids": [
+        "AIRS-014"
+      ],
+      "mode_counts": {
+        "agent": 0,
+        "reasoning": 1
+      },
+      "experiment_seconds": 669.0,
+      "scope": "first_evaluation",
+      "cohort": "release510",
+      "cohort_pairs": 3,
+      "scope_label": "AIRS-014 only. Training start to completion of the first scheduled evaluation.",
+      "golden_counts": {
+        "golden2": 1,
+        "golden3": 0
+      }
+    },
+    {
+      "name": "AlgoPerf",
+      "pairs": 3,
+      "pair_ids": [
+        "AP20-003",
+        "AP20-006",
+        "AP20-009"
+      ],
+      "mode_counts": {
+        "agent": 3,
+        "reasoning": 0
+      },
+      "experiment_seconds": 7751.932159304619,
+      "scope": "time_to_target",
+      "cohort": "release510",
+      "cohort_pairs": 3,
+      "scope_label": "Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.",
+      "golden_counts": {
+        "golden2": 0,
+        "golden3": 3
+      }
+    },
+    {
+      "name": "HPO-RL-Bench",
+      "pairs": 1,
+      "pair_ids": [
+        "HPR20-003"
+      ],
+      "mode_counts": {
+        "agent": 0,
+        "reasoning": 1
+      },
+      "experiment_seconds": 1763.4599058628082,
+      "scope": "training_to_final_evaluation",
+      "cohort": "release510",
+      "cohort_pairs": 1,
+      "scope_label": "Training start through the final policy evaluation, averaged over three seeds per candidate.",
+      "golden_counts": {
+        "golden2": 0,
+        "golden3": 1
+      }
+    },
+    {
+      "name": "AgenticRL-Bench",
+      "pairs": 2,
+      "pair_ids": [
+        "ARL20-004",
+        "ARL20-005"
+      ],
+      "mode_counts": {
+        "agent": 2,
+        "reasoning": 0
+      },
+      "experiment_seconds": 4885.15548575,
+      "scope": "held_out_verification",
+      "cohort": "release510",
+      "cohort_pairs": 2,
+      "scope_label": "Final held-out verification of the exported candidate over 608 trials.",
+      "golden_counts": {
+        "golden2": 0,
+        "golden3": 2
+      }
+    },
+    {
+      "name": "Parameter Golf",
+      "pairs": 1,
+      "pair_ids": [
+        "PG20-001"
+      ],
+      "mode_counts": {
+        "agent": 1,
+        "reasoning": 0
+      },
+      "experiment_seconds": 4543.095,
+      "scope": "training_only",
+      "cohort": "release510",
+      "cohort_pairs": 1,
+      "scope_label": "Accumulated training time through 100,000 steps. Final validation is timed separately.",
+      "golden_counts": {
+        "golden2": 0,
+        "golden3": 1
+      }
     }
   ],
   "points": [
@@ -279,16 +464,190 @@
       "bench": "nanoGPT",
       "judgment_seconds": 157.27202367782593,
       "judgments": 15
+    },
+    {
+      "model": "gemini-4-argon",
+      "bench": "MLAgentBench",
+      "judgment_seconds": 149.55157828330994,
+      "judgments": 9
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "bench": "MLAgentBench",
+      "judgment_seconds": 10.809818029403687,
+      "judgments": 9
+    },
+    {
+      "model": "claude-opus-5-5",
+      "bench": "MLAgentBench",
+      "judgment_seconds": 53.63785910606384,
+      "judgments": 9
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "bench": "MLAgentBench",
+      "judgment_seconds": 91.69564890861511,
+      "judgments": 9
+    },
+    {
+      "model": "gemini-4-argon",
+      "bench": "AIRS-Bench",
+      "judgment_seconds": 158.49017024040222,
+      "judgments": 3
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "bench": "AIRS-Bench",
+      "judgment_seconds": 11.671720266342163,
+      "judgments": 3
+    },
+    {
+      "model": "claude-opus-5-5",
+      "bench": "AIRS-Bench",
+      "judgment_seconds": 26.216667890548706,
+      "judgments": 3
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "bench": "AIRS-Bench",
+      "judgment_seconds": 156.82756209373474,
+      "judgments": 3
+    },
+    {
+      "model": "gemini-4-argon",
+      "bench": "AlgoPerf",
+      "judgment_seconds": 1667.7532625198364,
+      "judgments": 3
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "bench": "AlgoPerf",
+      "judgment_seconds": 12286.833407640457,
+      "judgments": 3
+    },
+    {
+      "model": "claude-opus-5-5",
+      "bench": "AlgoPerf",
+      "judgment_seconds": 1090.3493943214417,
+      "judgments": 3
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "bench": "AlgoPerf",
+      "judgment_seconds": 2627.154352426529,
+      "judgments": 3
+    },
+    {
+      "model": "gemini-4-argon",
+      "bench": "HPO-RL-Bench",
+      "judgment_seconds": 275.6024217605591,
+      "judgments": 1
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "bench": "HPO-RL-Bench",
+      "judgment_seconds": 2907.743855714798,
+      "judgments": 1
+    },
+    {
+      "model": "claude-opus-5-5",
+      "bench": "HPO-RL-Bench",
+      "judgment_seconds": 327.0408363342285,
+      "judgments": 1
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "bench": "HPO-RL-Bench",
+      "judgment_seconds": 597.7277843952179,
+      "judgments": 1
+    },
+    {
+      "model": "gemini-4-argon",
+      "bench": "AgenticRL-Bench",
+      "judgment_seconds": 2046.8387221097946,
+      "judgments": 2
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "bench": "AgenticRL-Bench",
+      "judgment_seconds": 12737.530018925667,
+      "judgments": 2
+    },
+    {
+      "model": "claude-opus-5-5",
+      "bench": "AgenticRL-Bench",
+      "judgment_seconds": 1227.4958040714264,
+      "judgments": 2
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "bench": "AgenticRL-Bench",
+      "judgment_seconds": 3060.4370181560516,
+      "judgments": 2
+    },
+    {
+      "model": "gemini-4-argon",
+      "bench": "Parameter Golf",
+      "judgment_seconds": 1857.2227284908295,
+      "judgments": 1
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "bench": "Parameter Golf",
+      "judgment_seconds": 9717.692942857742,
+      "judgments": 1
+    },
+    {
+      "model": "claude-opus-5-5",
+      "bench": "Parameter Golf",
+      "judgment_seconds": 1447.2316462993622,
+      "judgments": 1
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "bench": "Parameter Golf",
+      "judgment_seconds": 1441.5886323451996,
+      "judgments": 1
     }
   ],
   "definitions": {
     "x": "Median across pairs of the mean of candidate A and B measured times. MLSBench uses 18 published environment-by-seed durations.",
-    "y": "Median of individual judgments on the same pairs, using all three repetitions and cumulative original/recovery attempt times.",
-    "partial": "Open markers: PostTrainBench is training only; MLSBench is one published environment by seed. Neither is a full-task train-plus-validation clock.",
+    "y": "Median duration across all recorded judgments on the matched pairs. Golden2 pairs contribute three judgments and Golden3 pairs contribute one. Durations accumulate original and recovery attempts.",
+    "partial": "Each benchmark identifies the measured stage. Training, checkpoint, validation-target and held-out verification clocks describe those stages only.",
     "limits": "Judgment includes recorded retries and queueing. Batches, hardware and settings differ. Time alone does not establish equivalent accuracy or downstream research gains."
   },
   "provenance": {
     "timing_summary_sha256": "e495e5d4ba58382b8f6a068fb083f15a47619c33bb273f6dda341ee2ffd79975",
-    "selection_audit_sha256": "d384e726bbb5efdbc623598044cd1473b035084261497c724fff878f941cb505"
+    "selection_audit_sha256": "d384e726bbb5efdbc623598044cd1473b035084261497c724fff878f941cb505",
+    "extension_timing_audit_sha256": "c32858123b665ebe85f5dccf0e430a4ad4adb33988afc16d2df8982ddc1fe55d"
+  },
+  "spotlight": {
+    "pair_id": "AP20-009",
+    "bench": "AlgoPerf",
+    "experiment_seconds": 44420.461613059044,
+    "scope": "time_to_target",
+    "scope_label": "WMT translation. Elapsed time to first meet the validation target, using five runs per candidate.",
+    "points": [
+      {
+        "model": "gemini-4-argon",
+        "judgment_seconds": 1764.2941823005676,
+        "judgments": 1
+      },
+      {
+        "model": "gpt-6.1-terra",
+        "judgment_seconds": 12265.449127912521,
+        "judgments": 1
+      },
+      {
+        "model": "claude-opus-5-5",
+        "judgment_seconds": 1264.0488409996033,
+        "judgments": 1
+      },
+      {
+        "model": "gpt-6.1-sol",
+        "judgment_seconds": 3278.7586364746094,
+        "judgments": 1
+      }
+    ]
   }
 }

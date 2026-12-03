@@ -4,7 +4,7 @@ AI4AI RewardBench evaluates whether a model can judge competing algorithmic solu
 
 [Homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/) · [Repository](https://github.com/fuyu12345/ai4ai-rewardbench-v2) · [Evaluation protocol](docs/protocol.md) · [Data notes](data/README.md)
 
-The leaderboard and collection cover 510 common pairs from 30 source benchmarks. The ten displayed configurations have 6,919 scored answers. The runtime study, case explorer and task catalog preserve their earlier release scopes.
+The leaderboard and collection cover 510 common pairs from 30 source benchmarks. The ten displayed configurations have 6,919 scored answers. The timing study covers twelve selected sources across two releases. The case explorer and task catalog use the earlier 135-pair release.
 
 | Category | Pairs |
 | --- | ---: |
@@ -23,37 +23,27 @@ The frozen collection was initially evaluated on 10–11 November 2026, with the
 
 ## Time cost on selected typical benchmarks
 
-These points are **selected typical benchmarks**: six longer-running task slices,
-with one median point per benchmark. They illustrate the cost
-trend and are **not a representative sample of all 17 benchmarks or all tasks**.
-The selection keeps measured benchmark medians of at least five minutes,
-independently of judgment speed or accuracy. All four models use the same pairs.
+The chart compares running one candidate with judging its A/B pair on **12 selected typical benchmarks**. The original six points cover 31 pairs from the 135-pair release. Six additions cover 13 pairs from the 510-pair release. Each model uses the same 44 pairs. The horizontal axis measures candidate execution or the indicated stage, and the vertical axis measures one judgment including recorded waits and retries. Both axes use logarithmic scales.
 
-[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime)
-· [Timing definitions and scope](docs/runtime.md)
-· [Download the values](data/public-runtime.csv)
+MLAgentBench contributes 5 pairs with measured training times. AIRS-Bench contributes the Yelp task AIRS-014. The other additions cover every AlgoPerf, HPO-RL-Bench, AgenticRL-Bench and Parameter Golf pair in the 510-pair release. On **AlgoPerf AP20-009**, the two candidates averaged 12.34 hours to first meet the validation target, while the four judgments took 21 to 204 minutes. This example is one of the three pairs in the AlgoPerf point.
 
-Filled points cover complete candidate execution. Open points mark
-**PostTrainBench: training only** and **MLSBench: one environment × one seed**.
-Judgment time includes recorded retries and queueing; hardware and batch
-conditions differ. Timing alone does not establish equivalent accuracy or
-downstream research gains.
+[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime) · [Sample sizes, clock definitions and single-pair results](docs/runtime.md) · [Download the values](data/public-runtime.csv)
 
 ### Gemini 4 Argon
 
-![Gemini 4 Argon: measured time on six selected typical benchmarks](docs/assets/runtime/gemini-4-argon.png)
+![Gemini 4 Argon: measured time on twelve selected typical benchmarks](docs/assets/runtime/gemini-4-argon.png)
 
 ### Terra · default
 
-![Terra default: measured time on six selected typical benchmarks](docs/assets/runtime/gpt-6.1-terra.png)
+![Terra default: measured time on twelve selected typical benchmarks](docs/assets/runtime/gpt-6.1-terra.png)
 
 ### Opus 5.5 · high
 
-![Opus 5.5 high: measured time on six selected typical benchmarks](docs/assets/runtime/claude-opus-5-5.png)
+![Opus 5.5 high: measured time on twelve selected typical benchmarks](docs/assets/runtime/claude-opus-5-5.png)
 
 ### Sol · xhigh
 
-![Sol xhigh: measured time on six selected typical benchmarks](docs/assets/runtime/gpt-6.1-sol.png)
+![Sol xhigh: measured time on twelve selected typical benchmarks](docs/assets/runtime/gpt-6.1-sol.png)
 
 ## Run locally
 
@@ -80,7 +70,7 @@ Page links and downloads use relative paths so the site works under `/ai4ai-rewa
 - `data/public-benchmark.json`: 135 task metadata records, benchmark counts, model scores, mode and benchmark breakdowns, cumulative resource metrics, baseline definitions, and source fingerprints.
 - `data/public-cases.json`: three case studies with source references, 45 inspected model–repeat records, and 44 saved final explanations, including the documented refusal. Model predictions are not reference labels.
 - `data/public-tasks.json`: English presentations of all 135 tasks, including background, question, candidates, constraints, decision rule, and public input inventory.
-- `data/public-runtime.json` / `.csv`: matched median times for four models on six selected typical benchmarks; no raw trajectories or reference labels.
+- `data/public-runtime.json` and `.csv` give matched times for four models on twelve selected benchmarks. The JSON also includes the AlgoPerf single-pair example.
 - `web/src/`: the HTML template, styles, and browser interactions.
 - `scripts/build.mjs` and `scripts/serve.mjs`: dependency-free static build and local server.
 - `scripts/prepare_data.py`: allowlisted export and exact-rational aggregate scoring from an authorized frozen handoff.

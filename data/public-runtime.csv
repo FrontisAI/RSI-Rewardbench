@@ -1,25 +1,49 @@
-model,benchmark,pairs,experiment_seconds,judgment_seconds,timing_scope
-gemini-4-argon,AABench,15,724.2095732814923,603.3187167644501,complete
-gemini-4-argon,MLE-Bench,6,432.93884175000005,354.24832224845886,complete
-gemini-4-argon,MLSBench,1,20138.5,479.8804979324341,published_subtask
-gemini-4-argon,NatureBench,1,1020.2455,382.1614475250244,complete
-gemini-4-argon,PostTrainBench,3,3160.07755,531.570273399353,training_only
-gemini-4-argon,nanoGPT,5,571.5111320894939,159.15292763710022,complete
-gpt-6.1-terra,AABench,15,724.2095732814923,98.11364102363586,complete
-gpt-6.1-terra,MLE-Bench,6,432.93884175000005,18.718624591827393,complete
-gpt-6.1-terra,MLSBench,1,20138.5,44.959354877471924,published_subtask
-gpt-6.1-terra,NatureBench,1,1020.2455,26.04074716567993,complete
-gpt-6.1-terra,PostTrainBench,3,3160.07755,51.497032165527344,training_only
-gpt-6.1-terra,nanoGPT,5,571.5111320894939,15.001338005065918,complete
-claude-opus-5-5,AABench,15,724.2095732814923,110.47450184822083,complete
-claude-opus-5-5,MLE-Bench,6,432.93884175000005,47.26882755756378,complete
-claude-opus-5-5,MLSBench,1,20138.5,131.58978009223938,published_subtask
-claude-opus-5-5,NatureBench,1,1020.2455,266.1124849319458,complete
-claude-opus-5-5,PostTrainBench,3,3160.07755,73.70529794692993,training_only
-claude-opus-5-5,nanoGPT,5,571.5111320894939,23.148106336593628,complete
-gpt-6.1-sol,AABench,15,724.2095732814923,611.4090564250946,complete
-gpt-6.1-sol,MLE-Bench,6,432.93884175000005,95.01015913486481,complete
-gpt-6.1-sol,MLSBench,1,20138.5,336.19083285331726,published_subtask
-gpt-6.1-sol,NatureBench,1,1020.2455,239.6583001613617,complete
-gpt-6.1-sol,PostTrainBench,3,3160.07755,536.1056208610535,training_only
-gpt-6.1-sol,nanoGPT,5,571.5111320894939,157.27202367782593,complete
+model,benchmark,pairs,experiment_seconds,judgment_seconds,timing_scope,cohort,cohort_bench_pairs,judgments,scope_label
+gemini-4-argon,AABench,15,724.2095732814923,603.3187167644501,complete,golden2,15,45,"Candidate training or construction, followed by evaluation."
+gemini-4-argon,MLE-Bench,6,432.93884175000005,354.24832224845886,complete,golden2,6,18,"Candidate pipeline and grader worker, including any worker retries."
+gemini-4-argon,MLSBench,1,20138.5,479.8804979324341,published_subtask,golden2,1,3,One published environment and seed. The clock summarizes 18 environment-by-seed runs.
+gemini-4-argon,NatureBench,1,1020.2455,382.1614475250244,complete,golden2,2,3,"Training and prediction command, followed by the grader."
+gemini-4-argon,PostTrainBench,3,3160.07755,531.570273399353,training_only,golden2,4,9,"Training only, excluding loading, export and final evaluation."
+gemini-4-argon,nanoGPT,5,571.5111320894939,159.15292763710022,complete,golden2,8,15,"Single-seed startup, training and validation."
+gpt-6.1-terra,AABench,15,724.2095732814923,98.11364102363586,complete,golden2,15,45,"Candidate training or construction, followed by evaluation."
+gpt-6.1-terra,MLE-Bench,6,432.93884175000005,18.718624591827393,complete,golden2,6,18,"Candidate pipeline and grader worker, including any worker retries."
+gpt-6.1-terra,MLSBench,1,20138.5,44.959354877471924,published_subtask,golden2,1,3,One published environment and seed. The clock summarizes 18 environment-by-seed runs.
+gpt-6.1-terra,NatureBench,1,1020.2455,26.04074716567993,complete,golden2,2,3,"Training and prediction command, followed by the grader."
+gpt-6.1-terra,PostTrainBench,3,3160.07755,51.497032165527344,training_only,golden2,4,9,"Training only, excluding loading, export and final evaluation."
+gpt-6.1-terra,nanoGPT,5,571.5111320894939,15.001338005065918,complete,golden2,8,15,"Single-seed startup, training and validation."
+claude-opus-5-5,AABench,15,724.2095732814923,110.47450184822083,complete,golden2,15,45,"Candidate training or construction, followed by evaluation."
+claude-opus-5-5,MLE-Bench,6,432.93884175000005,47.26882755756378,complete,golden2,6,18,"Candidate pipeline and grader worker, including any worker retries."
+claude-opus-5-5,MLSBench,1,20138.5,131.58978009223938,published_subtask,golden2,1,3,One published environment and seed. The clock summarizes 18 environment-by-seed runs.
+claude-opus-5-5,NatureBench,1,1020.2455,266.1124849319458,complete,golden2,2,3,"Training and prediction command, followed by the grader."
+claude-opus-5-5,PostTrainBench,3,3160.07755,73.70529794692993,training_only,golden2,4,9,"Training only, excluding loading, export and final evaluation."
+claude-opus-5-5,nanoGPT,5,571.5111320894939,23.148106336593628,complete,golden2,8,15,"Single-seed startup, training and validation."
+gpt-6.1-sol,AABench,15,724.2095732814923,611.4090564250946,complete,golden2,15,45,"Candidate training or construction, followed by evaluation."
+gpt-6.1-sol,MLE-Bench,6,432.93884175000005,95.01015913486481,complete,golden2,6,18,"Candidate pipeline and grader worker, including any worker retries."
+gpt-6.1-sol,MLSBench,1,20138.5,336.19083285331726,published_subtask,golden2,1,3,One published environment and seed. The clock summarizes 18 environment-by-seed runs.
+gpt-6.1-sol,NatureBench,1,1020.2455,239.6583001613617,complete,golden2,2,3,"Training and prediction command, followed by the grader."
+gpt-6.1-sol,PostTrainBench,3,3160.07755,536.1056208610535,training_only,golden2,4,9,"Training only, excluding loading, export and final evaluation."
+gpt-6.1-sol,nanoGPT,5,571.5111320894939,157.27202367782593,complete,golden2,8,15,"Single-seed startup, training and validation."
+gemini-4-argon,MLAgentBench,5,1254.5,149.55157828330994,training_only,release510,53,9,"Training stage, including validation recorded within training epochs."
+gpt-6.1-terra,MLAgentBench,5,1254.5,10.809818029403687,training_only,release510,53,9,"Training stage, including validation recorded within training epochs."
+claude-opus-5-5,MLAgentBench,5,1254.5,53.63785910606384,training_only,release510,53,9,"Training stage, including validation recorded within training epochs."
+gpt-6.1-sol,MLAgentBench,5,1254.5,91.69564890861511,training_only,release510,53,9,"Training stage, including validation recorded within training epochs."
+gemini-4-argon,AIRS-Bench,1,669.0,158.49017024040222,first_evaluation,release510,3,3,AIRS-014 only. Training start to completion of the first scheduled evaluation.
+gpt-6.1-terra,AIRS-Bench,1,669.0,11.671720266342163,first_evaluation,release510,3,3,AIRS-014 only. Training start to completion of the first scheduled evaluation.
+claude-opus-5-5,AIRS-Bench,1,669.0,26.216667890548706,first_evaluation,release510,3,3,AIRS-014 only. Training start to completion of the first scheduled evaluation.
+gpt-6.1-sol,AIRS-Bench,1,669.0,156.82756209373474,first_evaluation,release510,3,3,AIRS-014 only. Training start to completion of the first scheduled evaluation.
+gemini-4-argon,AlgoPerf,3,7751.932159304619,1667.7532625198364,time_to_target,release510,3,3,Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.
+gpt-6.1-terra,AlgoPerf,3,7751.932159304619,12286.833407640457,time_to_target,release510,3,3,Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.
+claude-opus-5-5,AlgoPerf,3,7751.932159304619,1090.3493943214417,time_to_target,release510,3,3,Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.
+gpt-6.1-sol,AlgoPerf,3,7751.932159304619,2627.154352426529,time_to_target,release510,3,3,Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.
+gemini-4-argon,HPO-RL-Bench,1,1763.4599058628082,275.6024217605591,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
+gpt-6.1-terra,HPO-RL-Bench,1,1763.4599058628082,2907.743855714798,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
+claude-opus-5-5,HPO-RL-Bench,1,1763.4599058628082,327.0408363342285,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
+gpt-6.1-sol,HPO-RL-Bench,1,1763.4599058628082,597.7277843952179,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
+gemini-4-argon,AgenticRL-Bench,2,4885.15548575,2046.8387221097946,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
+gpt-6.1-terra,AgenticRL-Bench,2,4885.15548575,12737.530018925667,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
+claude-opus-5-5,AgenticRL-Bench,2,4885.15548575,1227.4958040714264,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
+gpt-6.1-sol,AgenticRL-Bench,2,4885.15548575,3060.4370181560516,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
+gemini-4-argon,Parameter Golf,1,4543.095,1857.2227284908295,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."
+gpt-6.1-terra,Parameter Golf,1,4543.095,9717.692942857742,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."
+claude-opus-5-5,Parameter Golf,1,4543.095,1447.2316462993622,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."
+gpt-6.1-sol,Parameter Golf,1,4543.095,1441.5886323451996,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."

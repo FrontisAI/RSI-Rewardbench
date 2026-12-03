@@ -314,7 +314,7 @@
             <p class="eyebrow"><span class="idx">03</span> SELECTED TYPICAL BENCHMARKS</p>
             <h2 id="runtime-heading">Real experiment time vs.<br>Judgment time</h2>
           </div>
-          <p>Timing study from the earlier 135-pair release. Each point shows the median for a selected benchmark in that study.</p>
+          <p>Compare running one candidate with judging its A/B pair. Four models made 448 judgments on 44 pairs across 12 benchmarks, six from the earlier 135-pair study and six from the 510-pair release.</p>
         </div>
 
         <div class="runtime-toolbar">
@@ -330,32 +330,27 @@
         </div>
 
         <div class="runtime-stage">
-          <div class="runtime-readout" id="runtime-readout" aria-live="polite">
-            <span class="readout-label">HOVER OR SELECT A POINT</span>
-            <span class="readout-value">Compare measured experiment time against one-pair judgment time on log-log axes</span>
+          <div class="runtime-readout" id="runtime-readout" aria-live="polite" aria-atomic="true"></div>
+          <div class="runtime-chart" id="runtime-chart-host" role="group" aria-label="Benchmark timing chart" aria-describedby="runtime-caption"></div>
+          <div class="runtime-marks" aria-label="Point legend">
+            <span><i class="rt-symbol filled" aria-hidden="true"></i>Complete candidate run</span>
+            <span><i class="rt-symbol" aria-hidden="true"></i>Measured stage or subtask</span>
           </div>
-          <p class="runtime-mobile-hint">Tap any point for exact median times. Scroll horizontally on narrow screens if needed.</p>
-          <div class="runtime-chart" id="runtime-chart-host" tabindex="0" role="region" aria-label="Interactive log-log scatter chart of experiment time versus judgment time for six selected typical benchmarks" aria-describedby="runtime-caption">
-            <!-- Interactive SVG rendered by runtime.js -->
-          </div>
+          <p id="runtime-caption" class="runtime-caption">Both axes use a logarithmic scale. Benchmarks shown have a median experiment time of at least five minutes. Below the equal-time line, judging took less time. Select a benchmark to see which stage and how many pairs were timed.</p>
+          <div class="runtime-key" id="runtime-benchmark-key" aria-label="Select a benchmark"></div>
         </div>
 
-        <div id="runtime-caption" class="runtime-caption">
-          <div class="caption-block">
-            <i class="node" aria-hidden="true"></i>
+        <aside class="runtime-example" id="runtime-spotlight" aria-labelledby="runtime-example-heading" hidden>
+          <div class="runtime-example-intro">
             <div>
-              <strong>6 typical benchmarks · Selected typical benchmarks</strong>
-              <p>Selected measured medians ≥ 5 minutes. Every model uses the same task subset; both axes are logarithmic.</p>
+              <p class="eyebrow">AlgoPerf · Single-pair example</p>
+              <h3 id="runtime-example-heading">AP20-009 · WMT translation</h3>
+              <p>One of the three AlgoPerf pairs. Each candidate ran five times to measure how long it took to reach the validation target. Each model judged the pair once.</p>
             </div>
+            <div class="example-experiment"><span>Candidate time to target</span><strong id="runtime-example-time"></strong></div>
           </div>
-          <div class="caption-block">
-            <span class="open-dot-legend" aria-hidden="true"></span>
-            <div>
-              <strong>Partial-clock scope markers</strong>
-              <p>Open points: PostTrainBench* records training stage only; MLSBench† records one published environment × seed. Other solid points cover complete candidate execution.</p>
-            </div>
-          </div>
-        </div>
+          <dl id="runtime-example-models" class="runtime-example-models" aria-label="Time each model took to judge AP20-009"></dl>
+        </aside>
       </div>
     </section>
 
