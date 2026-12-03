@@ -1,4 +1,31 @@
-# Public Golden2 snapshot
+# Public benchmark data
+
+## 510-pair release
+
+`public-release-510.json` contains aggregate scores for 10 displayed configurations
+on the frozen 510-pair intersection. Golden2 contributes 91 pairs with three
+planned repetitions per pair, and Golden3 contributes 419 with one. Each pair
+has equal weight. The board contains 6,919 valid judgments across 6,920 planned
+repetitions. Sonnet's filtered repetition is excluded when averaging its pair.
+Each of the 510 pairs had at least one observed error among the historical
+evaluation configurations. Category and mode scores describe this selected cohort.
+
+The `boards` object is indexed by scope (`all`, `ml`, `training`, `systems`,
+`solving`) and then by mode (`all`, `agent`, `reasoning`). Accuracies and
+baselines are ratios between 0 and 1. Each board includes its denominator,
+competition-ranked models, effective and planned repetition counts, and
+source-benchmark scores. Its uniform baseline samples A/B/tie with equal
+probability. Random A/B and always-A use the gold-label frequencies for
+the selected slice. Category entries include their source benchmarks and
+Agent/Reasoning counts.
+
+To rebuild using the organizer's source exports, run the following from the repository root.
+
+```sh
+python3 scripts/prepare_release510.py /path/to/golden1-3-release-583
+```
+
+## Golden2 archive
 
 `public-runtime.json` and `public-runtime.csv` are a separate illustrative timing
 view added on 2026-11-13: four model configurations, six selected typical
@@ -19,7 +46,7 @@ outputs, internal paths or credentials. Aggregate label counts are retained to
 explain the baselines. Catalog metadata does not grant redistribution rights to
 underlying candidate code or datasets.
 
-## Current results
+## Archived Golden2 results
 
 Eight original model rows are retained numerically. The complete three-model
 delivery replaces Sol and Terra and adds Opus; each is one unified model row,

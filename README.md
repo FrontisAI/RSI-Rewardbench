@@ -2,20 +2,22 @@
 
 AI4AI RewardBench evaluates whether a model can judge competing algorithmic solutions under a task's conditions, resource constraints, and comparison rule.
 
-[Homepage](https://fuyu12345.github.io/ai4ai-rewardbench/) · [Repository](https://github.com/fuyu12345/ai4ai-rewardbench) · [Evaluation protocol](docs/protocol.md) · [Data notes](data/README.md)
+[Homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/) · [Repository](https://github.com/fuyu12345/ai4ai-rewardbench-v2) · [Evaluation protocol](docs/protocol.md) · [Data notes](data/README.md)
 
-This repository is the **v0.1 homepage with a versioned results update**. It contains a lightweight, responsive website with a mode-filtered leaderboard, benchmark distribution, searchable task catalog, and curated evidence/trace explorer. The visual system follows FRONTIS VI. It has no runtime package dependencies, server database, or model API integration.
+The leaderboard and collection cover 510 common pairs from 30 source benchmarks. The ten displayed configurations have 6,919 scored answers. The runtime study, case explorer and task catalog preserve their earlier release scopes.
 
-## Snapshot
-
-| Item | Count |
+| Category | Pairs |
 | --- | ---: |
-| Preference pairs | 135 |
-| Source benchmarks | 17 |
-| Agent / Reasoning pairs | 105 / 30 |
-| Displayed model configurations | 11 |
-| Valid / planned cells in displayed rows | 4,454 / 4,455 |
-| Curated cases / displayed model–repeat trace records | 3 / 45 |
+| Machine Learning Algorithm Optimization | 208 |
+| Model Training and Weight Optimization | 123 |
+| Operator Implementation and Inference Execution | 92 |
+| Mathematical Solving and Decision Control | 87 |
+
+Golden2 contributes 91 pairs with three scheduled repeats. Golden3 contributes 419 pairs with one repeat. The 331 Agent and 179 Reasoning pairs each receive equal weight. Every pair had coverage from all eleven original configurations before the default Sol row was omitted. The release excludes pairs where all available historical answers were correct.
+
+The [aggregate release data](data/public-release-510.json) contains the overall and category leaderboards, both evaluation modes and the source benchmark breakdowns. For the preserved examples, see the [135-pair catalog](data/public-tasks.json).
+
+## Earlier 135-pair release
 
 The frozen collection was initially evaluated on 10–11 November 2026, with the displayed model configurations updated on 12 November. It is a manually selected development collection with historical labels, not an independently sampled hidden test set. The current results measure agreement with frozen preferences; preference reversal, reward-model training, and downstream research gains remain future work.
 
@@ -27,7 +29,7 @@ trend and are **not a representative sample of all 17 benchmarks or all tasks**.
 The selection keeps measured benchmark medians of at least five minutes,
 independently of judgment speed or accuracy. All four models use the same pairs.
 
-[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench/#runtime)
+[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime)
 · [Timing definitions and scope](docs/runtime.md)
 · [Download the values](data/public-runtime.csv)
 
@@ -69,9 +71,9 @@ The build creates a self-contained `dist/index.html` with inline CSS, JavaScript
 
 ## Publish to GitHub Pages
 
-The primary homepage is **https://fuyu12345.github.io/ai4ai-rewardbench/**. Every push to `main` runs the checks, builds `dist/`, and publishes that directory through [the Pages workflow](.github/workflows/pages.yml). The workflow can also be started manually from the repository's Actions tab. GitHub Pages uses **GitHub Actions** as its publishing source; no generated files need to be committed.
+The primary homepage is **https://fuyu12345.github.io/ai4ai-rewardbench-v2/**. Every push to `main` runs the checks, builds `dist/`, and publishes that directory through [the Pages workflow](.github/workflows/pages.yml). The workflow can also be started manually from the repository's Actions tab. GitHub Pages uses **GitHub Actions** as its publishing source; no generated files need to be committed.
 
-Page links and downloads use relative paths so the site works under `/ai4ai-rewardbench/`. The existing [Sites deployment](https://ai4ai-rewardbench-v01.candid-book-7348.chatgpt.site) remains available as a previous hosted copy; GitHub pushes update the Pages site.
+Page links and downloads use relative paths so the site works under `/ai4ai-rewardbench-v2/`. The existing [Sites deployment](https://ai4ai-rewardbench-v01.candid-book-7348.chatgpt.site) remains available as a previous hosted copy; GitHub pushes update the Pages site.
 
 ## What is included
 
@@ -87,9 +89,9 @@ Page links and downloads use relative paths so the site works under `/ai4ai-rewa
 
 Full candidate packages, datasets, private reference labels, organizer evidence, and the complete raw trajectory collection are **not included**. The clickable task catalog contains adapted/translated task statements and source-referenced descriptions. Case evidence distinguishes authored observations from actual final model explanations, evidence claims, uncertainties, and selected public assistant messages. Unreturned or encrypted intermediate reasoning is not reconstructed. It is not a full raw-log replay.
 
-## Read the leaderboard correctly
+## Historical scoring details for the 135-pair release
 
-Every question has equal weight. Each model is evaluated over three scheduled repeats per task. The updated cohorts are:
+Every question has equal weight. Each model is evaluated over three scheduled repeats per task. Its historical cohorts were:
 
 | Configuration | Overall avg@3 | Agent | Reasoning |
 | --- | ---: | ---: | ---: |

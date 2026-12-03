@@ -5,6 +5,7 @@ import { Script } from 'node:vm';
 const root = resolve(import.meta.dirname, '..');
 const read = p => readFileSync(resolve(root, p), 'utf8');
 const dataset = JSON.parse(read('data/public-benchmark.json'));
+const release510 = JSON.parse(read('data/public-release-510.json'));
 const cases = JSON.parse(read('data/public-cases.json'));
 const tasks = JSON.parse(read('data/public-tasks.json'));
 const runtime = JSON.parse(read('data/public-runtime.json'));
@@ -15,7 +16,7 @@ if (taskById.size !== dataset.pair_count || dataset.pairs.some(pair => !taskById
 }
 for (const pair of dataset.pairs) pair.title = taskById.get(pair.pair_id).title;
 
-const json = JSON.stringify({ dataset, cases, tasks, runtime }).replaceAll('<', '\\u003c');
+const json = JSON.stringify({ dataset, release510, cases, tasks, runtime }).replaceAll('<', '\\u003c');
 const html = read('web/src/index.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css')].join('\n'))
   .replace('/* INLINE_DATA */', () => `window.BENCHMARK = ${json};`)
@@ -26,7 +27,7 @@ for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Scr
 mkdirSync(resolve(root, 'dist'), { recursive: true });
 writeFileSync(resolve(root, 'dist/index.html'), html);
 writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(dataset, null, 2) + '\n');
-for (const name of ['public-cases.json', 'public-tasks.json', 'public-runtime.json', 'public-runtime.csv']) {
+for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-runtime.json', 'public-runtime.csv']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));
 }
 mkdirSync(resolve(root, 'dist/assets/runtime'), { recursive: true });
