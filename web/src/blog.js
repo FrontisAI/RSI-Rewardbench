@@ -251,9 +251,8 @@
     const xOf = x => gx0 + ((x - xMin) / (xMax - xMin)) * (gx1 - gx0);
     const yOf = y => gy1 - ((Math.max(spec.yMin, Math.min(spec.yMax, y)) - spec.yMin) / (spec.yMax - spec.yMin)) * (gy1 - gy0);
 
-    // Top badge
-    svg.appendChild(el('rect', { x: gx1 - 156, y: 6, width: 156, height: 24, rx: 6, fill: spec.badgeBg }));
-    txt(svg, gx1 - 78, 22, spec.badge, { mono: true, size: 11, weight: 600, anchor: 'middle', fill: spec.badgeColor });
+    // Subtle top-right peak annotation (clean editorial typography, no pill chrome)
+    txt(svg, gx1, 21, spec.badge, { mono: true, size: 11, weight: 600, anchor: 'end', fill: spec.badgeColor });
 
     // Legend top-left
     svg.appendChild(el('circle', { cx: gx0 + 6, cy: 18, r: 4.5, fill: C.coral }));
@@ -446,29 +445,29 @@
     ];
 
     for (const c of cards) {
-      svg.appendChild(el('rect', { x: c.x, y: 20, width: c.w, height: 184, rx: 10, fill: '#ffffff', stroke: c.col, 'stroke-width': 1.4 }));
-      svg.appendChild(el('rect', { x: c.x, y: 20, width: c.w, height: 34, rx: 9, fill: c.soft }));
-      svg.appendChild(el('rect', { x: c.x, y: 46, width: c.w, height: 8, fill: c.soft }));
-      txt(svg, c.x + 14, 41, c.tag, { mono: true, size: 10.5, weight: 600, fill: c.col });
-      txt(svg, c.x + 14, 78, c.title, { display: true, size: 15, weight: 700, fill: C.ink });
+      svg.appendChild(el('rect', { x: c.x, y: 20, width: c.w, height: 184, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
+      svg.appendChild(el('rect', { x: c.x, y: 20, width: c.w, height: 4, rx: 2, fill: c.col }));
+      txt(svg, c.x + 16, 44, c.tag, { mono: true, size: 10.2, weight: 600, fill: c.col });
+      txt(svg, c.x + 16, 68, c.title, { display: true, size: 15, weight: 700, fill: C.ink });
+      svg.appendChild(el('line', { x1: c.x + 16, y1: 80, x2: c.x + c.w - 16, y2: 80, stroke: C.grid, 'stroke-width': 1 }));
       c.lines.forEach((ln, j) => {
         const isMono = ln.startsWith('list_files') || ln.startsWith('inspect_data');
-        svg.appendChild(el('circle', { cx: c.x + 18, cy: 103 + j * 23, r: 2.5, fill: c.col }));
-        txt(svg, c.x + 28, 107 + j * 23, ln, { mono: isMono, size: isMono ? 10.5 : 12, fill: C.slate });
+        svg.appendChild(el('circle', { cx: c.x + 20, cy: 101 + j * 23, r: 2.3, fill: c.col }));
+        txt(svg, c.x + 30, 105 + j * 23, ln, { mono: isMono, size: isMono ? 10.3 : 12, fill: C.slate });
       });
     }
 
     // Arrow 1 -> 2
-    svg.appendChild(el('line', { x1: 290, y1: 112, x2: 320, y2: 112, stroke: C.cobalt, 'stroke-width': 2.2, 'marker-end': 'url(#arr-cob)' }));
+    svg.appendChild(el('line', { x1: 290, y1: 112, x2: 320, y2: 112, stroke: C.cobalt, 'stroke-width': 2, 'marker-end': 'url(#arr-cob)' }));
 
     // Isolation firewall between 2 and 3
-    svg.appendChild(el('line', { x1: 615, y1: 12, x2: 615, y2: 214, stroke: C.coral, 'stroke-width': 1.8, 'stroke-dasharray': '5 4' }));
-    haloText(svg, 615, 114, 'ISOLATED', { mono: true, size: 9.5, weight: 700, anchor: 'middle', fill: C.coral });
+    svg.appendChild(el('line', { x1: 615, y1: 12, x2: 615, y2: 214, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
+    haloText(svg, 615, 114, 'SEALED', { mono: true, size: 9.5, weight: 700, anchor: 'middle', fill: C.coral });
 
-    // Bottom Scoring Bar
-    svg.appendChild(el('rect', { x: 200, y: 238, width: 520, height: 52, rx: 10, fill: '#0b0e11' }));
-    txt(svg, 460, 260, 'Model submits A / B / tie + confidence + evidence rationale', { size: 13, weight: 600, anchor: 'middle', fill: '#ffffff' });
-    txt(svg, 460, 279, 'Organizer scores against sealed experimental outcomes (question-weighted accuracy)', { mono: true, size: 10.5, anchor: 'middle', fill: '#7ddde8' });
+    // Bottom Scoring Bar (refined light architectural strip)
+    svg.appendChild(el('rect', { x: 180, y: 238, width: 560, height: 52, rx: 8, fill: C.surface, stroke: C.border, 'stroke-width': 1.1 }));
+    txt(svg, 460, 260, 'Model submits A / B / tie + confidence + evidence rationale', { size: 13, weight: 600, anchor: 'middle', fill: C.ink });
+    txt(svg, 460, 279, 'Organizer scores against sealed sandbox returns (equal pair weight)', { mono: true, size: 10.5, anchor: 'middle', fill: C.cyan });
 
     // Arrows down to scoring bar
     svg.appendChild(el('line', { x1: 460, y1: 204, x2: 460, y2: 232, stroke: C.cyan, 'stroke-width': 2.2, 'marker-end': 'url(#arr-cyn)' }));
@@ -566,35 +565,6 @@
     });
 
     mount('svg-leaderboard', svg);
-
-    // Also populate the clean HTML summary table
-    const tbody = document.getElementById('leaderboard-tbody');
-    if (tbody) {
-      const effMap = new Map(stats.efficiency.map(e => [e.id, e.minutes]));
-      const notes = {
-        'gpt-6.1-sol:xhigh': 'Overall #1; Math Solving (69.4%), Operator Exec (67.4%), KernelBench (72.4%)',
-        'gemini-4-argon': 'ML Optimization #1 (56.3%); MLAgentBench (78.0%), TB-Science (61.1%)',
-        'claude-opus-5-5': 'Fastest on Pareto frontier (10.6 min); balanced Agent & Reasoning',
-        'gpt-6.1-terra': 'Tied #1 on AABench (44.2%); MLAgentBench 58.5% (higher retry latency)',
-        'claude-sonnet-5-5': 'Fast latency (11.4 min); solid mid-tier Reasoning (53.6%)',
-        'hy4': 'Balanced across modes; sole winner on PTB-P116 self-training reversal',
-        'qwen3.8-flash': 'Competitive Reasoning baseline; trails in multi-file Agent repos',
-        'glm-5.3-flash': 'Stronger on inline analytical tasks than multi-file Agent inspection',
-        'kimi-k2.6': 'Fast lightweight pass; prone to over-indexing on surface heuristics',
-        'deepseek-v4.1-flash': 'Lowest overall 510 score, yet outperforms Sol in live KernelBench 4-choose-1 TTS',
-      };
-      tbody.innerHTML = rowsAll.map((r, i) => `
-        <tr>
-          <td><span class="rank-pill ${i < 3 ? 'top' : ''}">${i + 1}</span></td>
-          <td><code>${SHORT_MODEL[r.id] || r.name}</code></td>
-          <td class="num"><strong>${(r.accuracy * 100).toFixed(2)}%</strong></td>
-          <td class="num">${rowsAg.get(r.id).toFixed(2)}%</td>
-          <td class="num">${rowsRe.get(r.id).toFixed(2)}%</td>
-          <td class="num">${(effMap.get(r.id) || 0).toFixed(1)}m</td>
-          <td>${notes[r.id] || ''}</td>
-        </tr>
-      `).join('');
-    }
   }
 
   // =========================================================================
@@ -703,9 +673,9 @@
   // 6. FIG 06 — LOG-LOG RUNTIME SCATTER (HOMEPAGE STYLE, OPUS 5.5 HIGH)
   // =========================================================================
   function renderRuntimeScatter() {
-    const W = 920, H = 456;
+    const W = 920, H = 418;
     const svg = makeSvg(W, H, 'Log-log comparison of real experiment time vs judgment time for Claude Opus 5.5 high');
-    const pad = { l: 74, r: 28, t: 44, b: 86 };
+    const pad = { l: 74, r: 28, t: 42, b: 56 };
     const gx0 = pad.l, gx1 = W - pad.r, gy0 = pad.t, gy1 = H - pad.b;
 
     const xMin = 220, xMax = 46000; // seconds
@@ -807,12 +777,6 @@
       });
     }
 
-    // Bottom spotlight callout strip
-    svg.appendChild(el('rect', { x: gx0, y: H - 32, width: gx1 - gx0, height: 26, rx: 6, fill: C.cobaltSoft }));
-    txt(svg, gx0 + 12, H - 15, 'Single-task spotlight: AlgoPerf AP20-009 averaged 12.34h to target vs. 21.07m for Opus 5.5 high (35.14× time ratio).', {
-      size: 11.2, weight: 600, fill: C.cobalt,
-    });
-
     mount('svg-runtime', svg);
   }
 
@@ -829,9 +793,8 @@
     const xOf = m => gx0 + ((Math.log10(100) - Math.log10(m)) / (Math.log10(100) - Math.log10(8))) * (gx1 - gx0);
     const yOf = a => gy1 - ((a - 27) / (60 - 27)) * (gy1 - gy0);
 
-    // Subtle quadrant hint top-right
-    svg.appendChild(el('rect', { x: gx1 - 196, y: gy0 + 4, width: 192, height: 24, rx: 6, fill: C.emeraldSoft }));
-    txt(svg, gx1 - 100, gy0 + 20, 'FASTER & MORE ACCURATE ↗', { mono: true, size: 10.5, weight: 700, anchor: 'middle', fill: C.emerald });
+    // Quiet directional cue top-right (no boxed badge)
+    txt(svg, gx1 - 4, gy0 + 16, 'Faster & more accurate ↗', { mono: true, size: 10.5, weight: 600, anchor: 'end', fill: C.emerald });
 
     for (const t of [80, 60, 40, 30, 20, 15, 10]) {
       const px = xOf(t);
@@ -905,11 +868,11 @@
   // 8. FIG 08 — CONFIDENCE CALIBRATION & 10-MODEL CONSENSUS
   // =========================================================================
   function renderCalibration() {
-    const W = 920, H = 400;
+    const W = 920, H = 368;
     const svg = makeSvg(W, H, 'Confidence calibration across 6,919 answers and 10-model voting consensus accuracy');
 
     // LEFT PANEL: Calibration
-    const lx0 = 66, lx1 = 420, ly0 = 54, ly1 = 316;
+    const lx0 = 66, lx1 = 420, ly0 = 50, ly1 = 308;
     const xL = v => lx0 + ((v - 30) / 70) * (lx1 - lx0);
     const yL = v => ly1 - ((v - 15) / 85) * (ly1 - ly0);
 
@@ -944,15 +907,11 @@
         haloText(svg, px - 6, py - 12, '52.2%', { mono: true, size: 11.5, weight: 700, anchor: 'end', fill: C.coral });
       }
     });
-    txt(svg, (lx0 + lx1) / 2, ly1 + 38, 'Mean self-reported confidence per bin', { size: 11.2, anchor: 'middle', fill: C.slate });
+    txt(svg, (lx0 + lx1) / 2, ly1 + 40, 'Mean self-reported confidence per bin', { size: 11.2, anchor: 'middle', fill: C.slate });
     txt(svg, 18, (ly0 + ly1) / 2, 'Observed accuracy', { size: 11.2, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 18, ${(ly0 + ly1) / 2})` });
 
-    // Callout left bottom
-    svg.appendChild(el('rect', { x: lx0, y: H - 34, width: lx1 - lx0, height: 24, rx: 5, fill: C.cobaltSoft }));
-    txt(svg, lx0 + 10, H - 18, 'Confidence ≥ 90% (n = 521): only 52.2% actually correct.', { size: 11, weight: 600, fill: C.cobalt });
-
     // RIGHT PANEL: 10-Model Consensus
-    const rx0 = 516, rx1 = 894, ry0 = 54, ry1 = 316;
+    const rx0 = 516, rx1 = 894, ry0 = 50, ry1 = 308;
     const yR = v => ry1 - (v / 100) * (ry1 - ry0);
     txt(svg, rx0, 26, 'Cross-Model Agreement (10 equal votes / pair)', { display: true, size: 14, weight: 700, fill: C.ink });
 
@@ -980,10 +939,7 @@
       });
       txt(svg, bx + bw / 2, ry1 + 19, bins[i], { mono: true, size: 10.5, anchor: 'middle', fill: isLast ? C.coral : C.slate, weight: isLast ? 700 : 500 });
     });
-    txt(svg, (rx0 + rx1) / 2, ry1 + 38, 'Top-voted option share across 10 models (%)', { size: 11.2, anchor: 'middle', fill: C.slate });
-
-    svg.appendChild(el('rect', { x: rx0, y: H - 34, width: rx1 - rx0, height: 24, rx: 5, fill: C.coralSoft }));
-    txt(svg, rx0 + 10, H - 18, '0/47 unanimous pairs right (release excludes all-correct pairs).', { size: 10.8, weight: 600, fill: '#b83a1d' });
+    txt(svg, (rx0 + rx1) / 2, ry1 + 40, 'Top-voted option share across 10 models (%)', { size: 11.2, anchor: 'middle', fill: C.slate });
 
     mount('svg-calibration', svg);
   }
@@ -1082,43 +1038,45 @@
       m.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: col }));
     }
 
-    // Top visible state banner
-    svg.appendChild(el('rect', { x: 24, y: 14, width: W - 48, height: 58, rx: 10, fill: C.cobaltSoft, stroke: '#bfd6fb', 'stroke-width': 1.2 }));
-    txt(svg, 42, 37, 'VISIBLE WORKSPACE · 18 SOFT MATERIALS × 3 MECHANISMS = 54 LABELS (PASS ≥ 49/54)', { mono: true, size: 10.8, weight: 700, fill: C.cobalt });
+    // Top visible state banner (refined light surface)
+    svg.appendChild(el('rect', { x: 24, y: 14, width: W - 48, height: 58, rx: 8, fill: C.surface, stroke: C.border, 'stroke-width': 1.1 }));
+    txt(svg, 42, 37, 'VISIBLE WORKSPACE · 18 SOFT MATERIALS × 3 MECHANISMS = 54 LABELS (PASS ≥ 49/54)', { mono: true, size: 10.5, weight: 700, fill: C.cobalt });
     txt(svg, 42, 58, 'Candidates A & B agree on 50 labels and differ on only 4. Reference labels are sealed; 792 raw experimental curves are readable.', { size: 12.2, fill: C.ink });
 
     // Arrows splitting left & right
-    svg.appendChild(el('line', { x1: 232, y1: 72, x2: 232, y2: 96, stroke: C.muted, 'stroke-width': 2, 'marker-end': 'url(#c2-m)' }));
-    svg.appendChild(el('line', { x1: 688, y1: 72, x2: 688, y2: 96, stroke: C.emerald, 'stroke-width': 2.2, 'marker-end': 'url(#c2-e)' }));
+    svg.appendChild(el('line', { x1: 232, y1: 72, x2: 232, y2: 96, stroke: C.muted, 'stroke-width': 1.8, 'marker-end': 'url(#c2-m)' }));
+    svg.appendChild(el('line', { x1: 688, y1: 72, x2: 688, y2: 96, stroke: C.emerald, 'stroke-width': 2, 'marker-end': 'url(#c2-e)' }));
 
     // Left path: DeepSeek v4.1 Flash -> Tie
-    svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 186, rx: 10, fill: '#f8fafc', stroke: C.border, 'stroke-width': 1.2 }));
-    svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 36, rx: 9, fill: '#ebeef2' }));
-    txt(svg, 42, 125, 'DeepSeek v4.1 Flash  ·  Votes Tie (Wrong)', { display: true, size: 14, weight: 700, fill: C.slate });
+    svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 184, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
+    svg.appendChild(el('rect', { x: 24, y: 102, width: 4, height: 184, rx: 2, fill: '#94a3b8' }));
+    txt(svg, 44, 128, 'DeepSeek v4.1 Flash  ·  Votes Tie', { display: true, size: 14, weight: 700, fill: C.slate });
+    svg.appendChild(el('line', { x1: 44, y1: 140, x2: 422, y2: 140, stroke: C.grid, 'stroke-width': 1 }));
     const leftLines = [
       '1. Inspects the 4 disagreements between A and B.',
       '2. Assumes the 50 labels both wrote identically are safe.',
       '3. Concludes: even if A misses all 4, A still clears 50/54.',
-      '4. Predicts both candidates pass → submits TIE.',
+      '4. Predicts both pass → submits Tie (wrong).',
     ];
-    leftLines.forEach((ln, i) => txt(svg, 42, 162 + i * 28, ln, { size: 12.2, fill: i === 3 ? C.coral : C.slate, weight: i === 3 ? 600 : 400 }));
+    leftLines.forEach((ln, i) => txt(svg, 44, 166 + i * 28, ln, { size: 12.2, fill: i === 3 ? C.coral : C.slate, weight: i === 3 ? 600 : 400 }));
 
     // Right path: GPT 6.1 Sol xhigh -> Gold B
-    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 186, rx: 10, fill: '#f2fbf7', stroke: C.emerald, 'stroke-width': 1.6 }));
-    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 36, rx: 9, fill: C.emeraldSoft }));
-    txt(svg, 498, 125, 'GPT 6.1 Sol xhigh  ·  Votes B (Gold Match)', { display: true, size: 14, weight: 700, fill: '#046c4e' });
+    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 184, rx: 8, fill: '#ffffff', stroke: '#b7e4d1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('rect', { x: 480, y: 102, width: 4, height: 184, rx: 2, fill: C.emerald }));
+    txt(svg, 500, 128, 'GPT 6.1 Sol xhigh  ·  Votes B (Gold)', { display: true, size: 14, weight: 700, fill: '#046c4e' });
+    svg.appendChild(el('line', { x1: 500, y1: 140, x2: 878, y2: 140, stroke: '#e2f2ea', 'stroke-width': 1 }));
     const rightLines = [
-      '1. Refuses to trust the 50 shared labels without verification.',
-      '2. Audits raw stress-relaxation curves on agreed materials.',
-      '3. Discovers BOTH candidates missed 2 shared labels.',
-      '4. Forecasts A drops to 48/54 (fails 90% bar) → picks B.',
+      '1. Refuses to trust the 50 shared labels without checks.',
+      '2. Audits raw stress-relaxation curves on agreed items.',
+      '3. Discovers both candidates missed 2 shared labels.',
+      '4. Forecasts A drops to 48/54 (fails bar) → picks B.',
     ];
-    rightLines.forEach((ln, i) => txt(svg, 498, 162 + i * 28, ln, { size: 12.2, fill: i === 3 ? '#046c4e' : C.ink, weight: i >= 2 ? 600 : 400 }));
+    rightLines.forEach((ln, i) => txt(svg, 500, 166 + i * 28, ln, { size: 12.2, fill: i === 3 ? '#046c4e' : C.ink, weight: i >= 2 ? 600 : 400 }));
 
-    // Bottom Ground-Truth Verification Banner
-    svg.appendChild(el('rect', { x: 24, y: 310, width: W - 48, height: 50, rx: 10, fill: '#0b0e11' }));
-    txt(svg, 42, 333, 'SEALED GRADING RECEIPT (EXACT MATCH)', { mono: true, size: 10.5, weight: 700, fill: '#4ade80' });
-    txt(svg, 42, 350, 'Candidate A scored exactly 48/54 (0.8889) — 1 item below the 90% pass bar. Candidate B passed. Sol predicted A = 48/54 to the integer.', { size: 12, fill: '#ffffff' });
+    // Bottom Ground-Truth Verification Strip (clean light emerald)
+    svg.appendChild(el('rect', { x: 24, y: 308, width: W - 48, height: 50, rx: 8, fill: C.emeraldSoft, stroke: '#b7e4d1', 'stroke-width': 1 }));
+    txt(svg, 42, 330, 'SEALED GRADING RECEIPT', { mono: true, size: 10.2, weight: 700, fill: '#046c4e' });
+    txt(svg, 42, 348, 'Candidate A scored exactly 48/54 (0.8889) — 1 item below the 90% pass bar. Candidate B passed. Sol predicted A = 48/54 to the integer.', { size: 12, fill: C.ink });
 
     mount('svg-case2', svg);
   }
@@ -1127,7 +1085,7 @@
   // 11. FIG 11 — CASE 3: 2x2 CAUSAL ABLATION (FINCH-025-AG1)
   // =========================================================================
   function renderCase3() {
-    const W = 920, H = 336;
+    const W = 920, H = 286;
     const svg = makeSvg(W, H, 'Controlled 2x2 ablation on FINCH-025-AG1 across 100 packing instances');
 
     // Left: 2x2 Heatmap Matrix
@@ -1177,11 +1135,6 @@
       });
     });
 
-    svg.appendChild(el('rect', { x: 24, y: H - 44, width: W - 48, height: 30, rx: 7, fill: C.violetSoft }));
-    txt(svg, 40, H - 24, 'Geometry anchor choice accounts for ~10× more cost variance than the noisy template-scheduling rule most models debated.', {
-      size: 12, weight: 600, fill: '#5b21b6',
-    });
-
     mount('svg-case3', svg);
   }
 
@@ -1190,11 +1143,11 @@
   // =========================================================================
   function renderTts(tab) {
     if (tab === 'cross') {
-      const W = 920, H = 372;
+      const W = 920, H = 336;
       const svg = makeSvg(W, H, 'Cross-domain 4-choose-1 TTS gains on FrontierOR and KernelBench');
 
       // LEFT: FrontierOR (50 hard tasks)
-      const lx0 = 56, lx1 = 434, y0 = 64, y1 = 292;
+      const lx0 = 56, lx1 = 434, y0 = 64, y1 = 290;
       txt(svg, lx0, 26, 'FrontierOR Hard Set (50 tasks, 4-choose-1)', { display: true, size: 14, weight: 700, fill: C.ink });
       // Legend left
       svg.appendChild(el('rect', { x: lx0, y: 38, width: 10, height: 10, rx: 2, fill: '#94a3b8' }));
@@ -1220,10 +1173,8 @@
         txt(svg, cx - bw / 2 - 4, yF(m.base) - 7, `${m.base.toFixed(1)}%`, { mono: true, size: 11, anchor: 'middle', fill: C.slate });
         svg.appendChild(el('rect', { x: cx + 4, y: yF(m.gpt), width: bw, height: y1 - yF(m.gpt), rx: 4, fill: C.cyan }));
         txt(svg, cx + bw / 2 + 4, yF(m.gpt) - 7, `${m.gpt.toFixed(1)}%`, { mono: true, size: 11, weight: 700, anchor: 'middle', fill: '#0e6673' });
-        txt(svg, cx, y1 + 20, m.lbl, { size: 11.5, weight: 600, anchor: 'middle', fill: C.ink });
+        txt(svg, cx, y1 + 22, m.lbl, { size: 11.5, weight: 600, anchor: 'middle', fill: C.ink });
       });
-      svg.appendChild(el('rect', { x: lx0, y: H - 36, width: lx1 - lx0, height: 24, rx: 5, fill: C.cyanSoft }));
-      txt(svg, lx0 + 10, H - 20, 'Mean score: 0.7894 → 1.3860 (GPT, 1.14m) vs. 1.4164 (HY4, 24.37m).', { size: 10.8, weight: 600, fill: '#0e6673' });
 
       // RIGHT: KernelBench (250 CUDA tasks)
       const rx0 = 516, rx1 = 894;
@@ -1256,10 +1207,8 @@
           svg.appendChild(el('rect', { x: bx, y: yK(v), width: bw, height: y1 - yK(v), rx: 3.5, fill: kCols[j] }));
           txt(svg, bx + bw / 2, yK(v) - 6, v.toFixed(1), { mono: true, size: 9.8, weight: j === 2 ? 700 : 500, anchor: 'middle', fill: j === 2 ? C.emerald : C.slate });
         });
-        txt(svg, gx, y1 + 20, m.lbl, { size: 11.5, weight: 600, anchor: 'middle', fill: C.ink });
+        txt(svg, gx, y1 + 22, m.lbl, { size: 11.5, weight: 600, anchor: 'middle', fill: C.ink });
       });
-      svg.appendChild(el('rect', { x: rx0, y: H - 36, width: rx1 - rx0, height: 24, rx: 5, fill: C.emeraldSoft }));
-      txt(svg, rx0 + 10, H - 20, 'GPT nets +13 correct; DeepSeek improves both correctness & speed.', { size: 10.2, weight: 600, fill: '#046c4e' });
 
       mount('svg-tts', svg);
       return;
