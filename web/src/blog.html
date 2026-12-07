@@ -52,11 +52,6 @@
           </div>
           <h1>AI4AI RewardBench:<br>How Strong Is Frontier AI's <span class="h1-accent">Research Intuition</span>?</h1>
           <p class="blog-hero-sub">Scientific progress depends on replacing expensive physical trial-and-error with cheap, accurate hypothesis filtering. Across 510 expert-verified pairs drawn from 30 public AI-for-AI benchmarks, we ask a simple question: before spending a single GPU hour, can frontier models tell which candidate algorithm is actually worth running?</p>
-          <div class="blog-meta-strip">
-            <span><strong>Published</strong> Dec 2026</span>
-            <span><strong>Data</strong> 510 pairs · 30 benchmarks · 10 configurations</span>
-            <span><strong>Live TTS</strong> MLE Lite · FrontierOR · KernelBench</span>
-          </div>
         </div>
       </div>
     </section>
@@ -107,11 +102,7 @@
             </div>
 
             <figure class="blog-fig" id="fig-trends">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Escalating cost of AI4AI / RSI evaluation (2023–2026)</div>
-                  <div class="fig-sub">21 execution benchmarks plotted on linear vertical axes</div>
-                </div>
+              <div class="fig-controls">
                 <div class="fig-tabs" role="tablist" aria-label="Cost dimension selector">
                   <button type="button" class="fig-tab is-active" data-trend-tab="time" role="tab" aria-selected="true">Time Horizon</button>
                   <button type="button" class="fig-tab" data-trend-tab="compute" role="tab" aria-selected="false">H100-Eq Compute</button>
@@ -119,11 +110,11 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-trends"></div>
-              <figcaption><strong>Figure 1.</strong> Three-year escalation across wall-clock time horizon (including <code>NatureBench</code> at 4h vs. ~15m pre-execution judgment on AI4AI RewardBench), H100-equivalent GPU-hours (normalized via A10 &approx; 0.15, V100 &approx; 0.12, A100 &approx; 0.35, H200 &approx; 1.2, B300 &approx; 2.5), and required dataset / container storage.</figcaption>
+              <figcaption><strong>Figure 1. Escalating cost of AI4AI / RSI evaluation (2023–2026).</strong> Twenty-one execution benchmarks plotted on linear vertical axes across per-task time horizon (including <code>NatureBench</code> at 4h vs. ~15m pre-execution judgment on AI4AI RewardBench), H100-equivalent GPU-hours (normalized via A10 &approx; 0.15, V100 &approx; 0.12, A100 &approx; 0.35, H200 &approx; 1.2, B300 &approx; 2.5), and required dataset / container storage.</figcaption>
             </figure>
 
             <div class="prose">
-              <p class="editorial-note">When running one candidate experiment takes hours to days and hundreds of H100-hours, the bottleneck of automated discovery is no longer generating ideas—it is <strong>research intuition</strong>: deciding which idea actually deserves compute before launching the job.</p>
+              <p>When running one candidate experiment takes hours to days and hundreds of H100-hours, the bottleneck of automated discovery is no longer generating ideas—it is research intuition: deciding which idea actually deserves compute before launching the job.</p>
             </div>
 
             <div class="prose" id="why-gap">
@@ -143,30 +134,13 @@
             </div>
 
             <figure class="blog-fig" id="fig-taxonomy">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Coverage of the 510-pair release across four research domains</div>
-                  <div class="fig-sub">30 source benchmarks split across 331 Agent-mode and 179 Reasoning-mode pairs</div>
-                </div>
-              </div>
               <div class="fig-frame" id="svg-taxonomy"></div>
-              <figcaption><strong>Figure 2.</strong> Distribution of the 510 expert-verified pairs across Machine Learning Algorithm Optimization (208), Model Training &amp; Weight Optimization (123), Operator Implementation &amp; Inference Execution (92), and Mathematical Solving &amp; Decision Control (87), together with their primary source benchmarks and Agent/Reasoning splits.</figcaption>
+              <figcaption><strong>Figure 2. Coverage of the 510-pair release across four research domains and 30 source benchmarks.</strong> Pairs span Machine Learning Algorithm Optimization (208), Model Training &amp; Weight Optimization (123), Operator Implementation &amp; Inference Execution (92), and Mathematical Solving &amp; Decision Control (87), split across 331 Agent-mode repository tasks and 179 Reasoning-mode inline tasks.</figcaption>
             </figure>
 
             <div class="prose">
               <p>Every pair is evaluated strictly without code execution or web access, conditioned on the real task specification, resource budget, and intermediate research state observed prior to running the candidates. On 179 <strong>Reasoning</strong> pairs, all public materials and source diffs are provided inline; on 331 <strong>Agent</strong> pairs, candidates live in realistic multi-file repositories that models inspect actively through six read-only manifest tools (<code>list_files</code>, <code>read_file</code>, <code>search</code>, <code>inspect_data</code>, <code>read_array</code>, and <code>read_table</code>). Experimental returns, hidden gradings, and ablations stay sealed with the organizer until a choice is submitted.</p>
             </div>
-
-            <figure class="blog-fig" id="fig-isolation">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Information isolation during execution-free evaluation</div>
-                  <div class="fig-sub">Public task pack and read-only inspection remain strictly separated from sealed ground truth</div>
-                </div>
-              </div>
-              <div class="fig-frame" id="svg-isolation"></div>
-              <figcaption><strong>Figure 3.</strong> Evaluation boundary. Models see only the public task specification, candidate implementations, and recorded pre-execution observations. Scoring happens strictly downstream against sealed sandbox outcomes using equal pair weight.</figcaption>
-            </figure>
           </section>
 
           <!-- SECTION 3 -->
@@ -178,14 +152,8 @@
             </div>
 
             <figure class="blog-fig" id="fig-leaderboard">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Official 510-pair accuracy and Agent vs. Reasoning gap</div>
-                  <div class="fig-sub">Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals</div>
-                </div>
-              </div>
               <div class="fig-frame" id="svg-leaderboard"></div>
-              <figcaption><strong>Figure 4.</strong> Left: Overall 510-pair accuracy for all ten configurations relative to the 43.73% A/B random baseline. Right: Paired accuracy on Agent (331 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and underlying task composition.</figcaption>
+              <figcaption><strong>Figure 3. Official 510-pair accuracy and Agent vs. Reasoning gap.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals relative to the 43.73% A/B random baseline. Right: Paired accuracy on Agent (331 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
             </figure>
 
             <div class="prose" id="finding-1">
@@ -199,18 +167,14 @@
             </div>
 
             <figure class="blog-fig" id="fig-heatmaps">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Performance across domains and top source benchmarks</div>
-                  <div class="fig-sub">Diverging color scale centered at the 43.7% A/B random baseline</div>
-                </div>
+              <div class="fig-controls">
                 <div class="fig-tabs" role="tablist" aria-label="Heatmap view selector">
                   <button type="button" class="fig-tab is-active" data-heat-tab="domains" role="tab" aria-selected="true">4 Research Domains</button>
                   <button type="button" class="fig-tab" data-heat-tab="benchmarks" role="tab" aria-selected="false">Top 10 Benchmarks</button>
                 </div>
               </div>
               <div class="fig-frame" id="svg-heatmaps"></div>
-              <figcaption><strong>Figure 5.</strong> Question-weighted accuracy (%) ordered by overall leaderboard rank. Teal cells sit above the 510-pair A/B random baseline (43.7%); coral cells fall below it. Model rankings flip substantially across benchmarks, favoring specialist routing over relying on a single generalist.</figcaption>
+              <figcaption><strong>Figure 4. Performance across four research domains and top ten source benchmarks.</strong> Question-weighted accuracy (%) ordered by overall leaderboard rank on a diverging scale centered at the 510-pair A/B random baseline (43.7%). Teal cells sit above random guessing; coral cells fall below it. Model rankings flip substantially across benchmarks, favoring specialist routing over relying on a single generalist.</figcaption>
             </figure>
 
             <div class="prose" id="finding-3">
@@ -219,14 +183,8 @@
             </div>
 
             <figure class="blog-fig" id="fig-runtime">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Measured experiment duration vs. per-pair judgment time</div>
-                  <div class="fig-sub">12 source benchmarks on log-log axes for Claude Opus 5.5 high (fastest frontier model)</div>
-                </div>
-              </div>
               <div class="fig-frame" id="svg-runtime"></div>
-              <figcaption><strong>Figure 6.</strong> Median experiment / stage duration vs. per-pair judgment duration (including recorded retries) for <code>Claude Opus 5.5 high</code>. Solid dots denote complete candidate runs (4 benchmarks); open circles denote measured training, validation, or published subtask clocks (8 benchmarks). Every benchmark lies below the 1× line (3.1× to 153×), though stage clocks differ by source and do not equate to end-to-end research speedup. Single-task highlight: <code>AlgoPerf AP20-009</code> averages 12.34h vs. 21.07m for Opus (35.14×).</figcaption>
+              <figcaption><strong>Figure 5. Measured experiment duration vs. per-pair judgment time across 12 source benchmarks (Claude Opus 5.5 high).</strong> Log-log comparison of median experiment / stage duration against per-pair judgment time (including retries). Solid dots denote complete candidate runs (4 benchmarks); open circles denote measured training, validation, or published subtask clocks (8 benchmarks). Every benchmark lies below the 1× line (3.1× to 153×), though stage clocks differ by source and do not equate to end-to-end research speedup. Single-task highlight: <code>AlgoPerf AP20-009</code> averages 12.34h vs. 21.07m for Opus (35.14×).</figcaption>
             </figure>
 
             <div class="prose">
@@ -234,14 +192,8 @@
             </div>
 
             <figure class="blog-fig" id="fig-pareto">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Accuracy vs. judgment latency Pareto frontier across 510 pairs</div>
-                  <div class="fig-sub">Reversed logarithmic x-axis: farther right is faster, higher is more accurate</div>
-                </div>
-              </div>
               <div class="fig-frame" id="svg-pareto"></div>
-              <figcaption><strong>Figure 7.</strong> Mean wall-clock judgment time per pair (including archive retries and waiting) vs. 510-pair accuracy across all ten configurations. The green curve connects the three non-dominated models.</figcaption>
+              <figcaption><strong>Figure 6. Accuracy vs. judgment latency Pareto frontier across all 510 pairs.</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated configurations.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">
@@ -250,14 +202,8 @@
             </div>
 
             <figure class="blog-fig" id="fig-calibration">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">Confidence calibration and cross-model consensus accuracy</div>
-                  <div class="fig-sub">Left: 6,919 individual scored answers · Right: 10 equal-weight model votes per pair (465 non-tied pairs)</div>
-                </div>
-              </div>
               <div class="fig-frame" id="svg-calibration"></div>
-              <figcaption><strong>Figure 8.</strong> Left: Observed accuracy vs. mean self-reported confidence per bin (bubble size scales with sample count; &ge;90% bin achieves 52.2% across 521 answers). Right: Accuracy of the top-voted option binned by vote share across the 10 models (45 tied pairs excluded). All 47 unanimous-agreement pairs were wrong; note that filtering out historically all-correct pairs during benchmark curation directly impacts the rightmost bin.</figcaption>
+              <figcaption><strong>Figure 7. Confidence calibration (6,919 answers) and 10-model voting consensus accuracy (465 non-tied pairs).</strong> Left: Observed accuracy vs. mean self-reported confidence per bin (bubble size scales with sample count; &ge;90% bin achieves 52.2% across 521 answers). Right: Accuracy of the top-voted option binned by vote share across the 10 models (45 tied pairs excluded). All 47 unanimous-agreement pairs were wrong; note that filtering out historically all-correct pairs during curation directly impacts the rightmost bin.</figcaption>
             </figure>
           </section>
 
@@ -280,14 +226,8 @@
               </div>
 
               <figure class="blog-fig" id="fig-case1">
-                <div class="fig-head">
-                  <div>
-                    <div class="fig-heading">Local improvements reversed by end-to-end costs (Candidate B relative to A)</div>
-                    <div class="fig-sub">Four tasks where accurate local reasoning still produced unanimous or near-unanimous wrong verdicts</div>
-                  </div>
-                </div>
                 <div class="fig-frame" id="svg-case1"></div>
-                <figcaption><strong>Figure 9.</strong> Each panel uses its native unit and shows Candidate B relative to A (emerald favors B; coral penalizes B). Across GPU kernels, continual code SFT, agentic RL, and reward modeling, models accurately identified the green local improvement while underestimating the larger coral penalty.</figcaption>
+                <figcaption><strong>Figure 8. Local improvements reversed by end-to-end costs (Candidate B relative to A).</strong> Four tasks using their native units (emerald favors B; coral penalizes B). Across GPU kernels, continual code SFT, agentic RL, and reward modeling, models accurately identified the green local improvement while underestimating the larger coral penalty.</figcaption>
               </figure>
             </div>
 
@@ -301,14 +241,8 @@
               </div>
 
               <figure class="blog-fig" id="fig-case2">
-                <div class="fig-head">
-                  <div>
-                    <div class="fig-heading">Trace comparison on soft-material mechanics (tbsci6-mechanisms-03)</div>
-                    <div class="fig-sub">Assuming shared labels are safe vs. actively auditing raw experimental data</div>
-                  </div>
-                </div>
                 <div class="fig-frame" id="svg-case2"></div>
-                <figcaption><strong>Figure 10.</strong> Contrasting Agent trajectories on <code>tbsci6-mechanisms-03</code>. By challenging the 50 labels both candidates agreed on against the 792 public stress-relaxation curves, <code>GPT 6.1 Sol xhigh</code> predicted Candidate A's exact 48/54 failure score without executing any code. (The sealed receipt confirms B passed without reporting B's exact item count.)</figcaption>
+                <figcaption><strong>Figure 9. Trace comparison on soft-material mechanics (tbsci6-mechanisms-03).</strong> By challenging the 50 labels both candidates agreed on against the 792 public stress-relaxation curves, <code>GPT 6.1 Sol xhigh</code> predicted Candidate A's exact 48/54 failure score without executing any code. (The sealed receipt confirms B passed without reporting B's exact item count.)</figcaption>
               </figure>
             </div>
 
@@ -322,14 +256,8 @@
               </div>
 
               <figure class="blog-fig" id="fig-case3">
-                <div class="fig-head">
-                  <div>
-                    <div class="fig-heading">Controlled 2×2 ablation across 100 packing instances (FINCH-025-AG1)</div>
-                    <div class="fig-sub">Mean packing cost (lower is better) isolating geometric anchor reference vs. template scheduling</div>
-                  </div>
-                </div>
                 <div class="fig-frame" id="svg-case3"></div>
-                <figcaption><strong>Figure 11.</strong> Full 2×2 factorial evaluation on the same 100 instances. Holding scheduling fixed and switching geometry from <code>i&minus;1</code> to partial <code>i&minus;2/i&minus;3</code> adds 228.4k–237.9k in cost—roughly 10× the 20.0k–29.5k effect of template scheduling.</figcaption>
+                <figcaption><strong>Figure 10. Controlled 2×2 causal ablation across 100 packing instances (FINCH-025-AG1).</strong> Mean packing cost (lower is better) isolating geometric anchor reference vs. template scheduling. Holding scheduling fixed and switching geometry from <code>i&minus;1</code> to partial <code>i&minus;2/i&minus;3</code> adds 228.4k–237.9k in cost—roughly 10× the 20.0k–29.5k effect of template scheduling.</figcaption>
               </figure>
             </div>
           </section>
@@ -349,18 +277,14 @@
             </div>
 
             <figure class="blog-fig" id="fig-tts">
-              <div class="fig-head">
-                <div>
-                  <div class="fig-heading">End-to-end Test-Time Search gains across MLE Lite, FrontierOR, and KernelBench</div>
-                  <div class="fig-sub">Switch tabs to inspect 12-hour online trajectories vs. single-round 4-choose-1 selection</div>
-                </div>
+              <div class="fig-controls">
                 <div class="fig-tabs" role="tablist" aria-label="Downstream TTS view selector">
                   <button type="button" class="fig-tab is-active" data-tts-tab="mle" role="tab" aria-selected="true">MLE Lite (12h)</button>
                   <button type="button" class="fig-tab" data-tts-tab="cross" role="tab" aria-selected="false">FrontierOR &amp; KernelBench</button>
                 </div>
               </div>
               <div class="fig-frame" id="svg-tts"></div>
-              <figcaption><strong>Figure 12.</strong> <em>MLE Lite (12h):</em> Cumulative valid evaluation rate (51.0% &rarr; 83.0%) and 22-task equal-weighted best validation percentile (75.9 &rarr; 82.2) across 66 trajectories under identical 12-hour sandbox budgets. <em>FrontierOR &amp; KernelBench:</em> Single-round 4-choose-1 selection gains on 50 hard operations research tasks and 250 CUDA kernel tasks.</figcaption>
+              <figcaption><strong>Figure 11. End-to-end Test-Time Search gains across MLE Lite, FrontierOR, and KernelBench.</strong> <em>MLE Lite (12h):</em> Cumulative valid evaluation rate (51.0% &rarr; 83.0%) and 22-task equal-weighted best validation percentile (75.9 &rarr; 82.2) across 66 trajectories under identical 12-hour sandbox budgets. <em>FrontierOR &amp; KernelBench:</em> Single-round 4-choose-1 selection gains on 50 hard operations research tasks and 250 CUDA kernel tasks.</figcaption>
             </figure>
 
             <div class="prose" id="tts-or-kb">

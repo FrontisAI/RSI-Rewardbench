@@ -57,7 +57,7 @@
     const base = {
       x, y,
       'font-family': attrs.mono ? FONT_MONO : FONT_UI,
-      'font-size': attrs.size || 11.5,
+      'font-size': attrs.size || 12.8,
       'font-weight': attrs.weight || 500,
       'text-anchor': attrs.anchor || 'start',
       'dominant-baseline': attrs.baseline || 'auto',
@@ -79,7 +79,7 @@
     return svg.appendChild(el('text', {
       x, y,
       'font-family': attrs.display ? FONT_DISP : attrs.mono ? FONT_MONO : FONT_UI,
-      'font-size': attrs.size || 11.5,
+      'font-size': attrs.size || 12.8,
       'font-weight': attrs.weight || 500,
       'text-anchor': attrs.anchor || 'start',
       'dominant-baseline': attrs.baseline || 'auto',
@@ -252,28 +252,28 @@
     const yOf = y => gy1 - ((Math.max(spec.yMin, Math.min(spec.yMax, y)) - spec.yMin) / (spec.yMax - spec.yMin)) * (gy1 - gy0);
 
     // Subtle top-right peak annotation (clean editorial typography, no pill chrome)
-    txt(svg, gx1, 21, spec.badge, { mono: true, size: 11, weight: 600, anchor: 'end', fill: spec.badgeColor });
+    txt(svg, gx1, 21, spec.badge, { mono: true, size: 12.3, weight: 600, anchor: 'end', fill: spec.badgeColor });
 
     // Legend top-left
     svg.appendChild(el('circle', { cx: gx0 + 6, cy: 18, r: 4.5, fill: C.coral }));
-    txt(svg, gx0 + 16, 22, 'H100 / H200 / B300 class', { size: 11.5, fill: C.muted });
+    txt(svg, gx0 + 16, 22, 'H100 / H200 / B300 class', { size: 12.8, fill: C.muted });
     svg.appendChild(el('circle', { cx: gx0 + 188, cy: 18, r: 4.5, fill: C.cyan }));
-    txt(svg, gx0 + 198, 22, 'CPU / A10 / 4090 / A100 sandbox', { size: 11.5, fill: C.muted });
+    txt(svg, gx0 + 198, 22, 'CPU / A10 / 4090 / A100 sandbox', { size: 12.8, fill: C.muted });
     svg.appendChild(el('line', { x1: gx0 + 408, y1: 18, x2: gx0 + 428, y2: 18, stroke: C.coral, 'stroke-width': 2.2 }));
-    txt(svg, gx0 + 436, 22, 'Exponential J-curve fit', { size: 11.5, fill: C.muted });
+    txt(svg, gx0 + 436, 22, 'Exponential J-curve fit', { size: 12.8, fill: C.muted });
 
     // Y grid
     for (const tv of spec.ticks) {
       const py = yOf(tv);
       svg.appendChild(el('line', { x1: gx0, y1: py, x2: gx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, gx0 - 10, py + 4, spec.fmt(tv), { mono: true, size: 11.5, anchor: 'end', fill: C.muted });
+      txt(svg, gx0 - 10, py + 4, spec.fmt(tv), { mono: true, size: 12.8, anchor: 'end', fill: C.muted });
     }
     // X grid
     for (const yr of [2023.5, 2024, 2024.5, 2025, 2025.5, 2026, 2026.5, 2027]) {
       const px = xOf(yr);
       const isWhole = Number.isInteger(yr);
       svg.appendChild(el('line', { x1: px, y1: gy0, x2: px, y2: gy1, stroke: isWhole ? C.grid : C.gridSoft, 'stroke-width': 1 }));
-      if (isWhole) txt(svg, px, gy1 + 22, String(yr), { mono: true, size: 12, anchor: 'middle', fill: C.slate });
+      if (isWhole) txt(svg, px, gy1 + 22, String(yr), { mono: true, size: 13.2, anchor: 'middle', fill: C.slate });
     }
 
     // J-curve area + line
@@ -286,7 +286,7 @@
     if (spec.refY) {
       const ry = yOf(spec.refY);
       svg.appendChild(el('line', { x1: gx0, y1: ry, x2: gx1, y2: ry, stroke: C.emerald, 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }));
-      haloText(svg, xOf(2025.98), ry - 7, spec.refText, { size: 11.5, weight: 700, anchor: 'middle', fill: C.emerald });
+      haloText(svg, xOf(2025.98), ry - 7, spec.refText, { size: 12.8, weight: 700, anchor: 'middle', fill: C.emerald });
     }
 
     // Axes frame
@@ -325,7 +325,7 @@
       const lx = cx + cfg.dx;
       const ly = Math.max(gy0 + 12, Math.min(gy1 - 4, cy + cfg.dy));
       haloText(svg, lx, ly, cfg.txt, {
-        size: 11.5,
+        size: 12.8,
         weight: isHero ? 700 : 500,
         anchor: cfg.a,
         fill: isHero && p.tier === 'h100' ? '#b83a1d' : isHero ? '#0e6673' : C.ink,
@@ -333,7 +333,7 @@
     }
 
     // Footer note
-    txt(svg, gx0, H - 10, 'H100-eq conversion: A10 ≈ 0.15, V100 ≈ 0.12, A100 ≈ 0.35, H200 ≈ 1.2, B300 ≈ 2.5 H100. Linear vertical scales.', { size: 10.8, fill: C.muted });
+    txt(svg, gx0, H - 10, 'H100-eq conversion: A10 ≈ 0.15, V100 ≈ 0.12, A100 ≈ 0.35, H200 ≈ 1.2, B300 ≈ 2.5 H100. Linear vertical scales.', { size: 12.1, fill: C.muted });
     mount('svg-trends', svg);
   }
 
@@ -366,7 +366,7 @@
         fill: col,
       }));
       txt(svg, curX + segW / 2, by + 23, `${c.pairs} (${Math.round((c.pairs / 510) * 100)}%)`, {
-        mono: true, size: 12, weight: 600, anchor: 'middle', fill: '#ffffff',
+        mono: true, size: 13.2, weight: 600, anchor: 'middle', fill: '#ffffff',
       });
       curX += segW;
     });
@@ -383,31 +383,31 @@
 
       // Pair count badge
       svg.appendChild(el('rect', { x: x + 14, y: cy + 16, width: 72, height: 22, rx: 5, fill: pal.soft }));
-      txt(svg, x + 50, cy + 31, `${c.pairs} pairs`, { mono: true, size: 11, weight: 600, anchor: 'middle', fill: pal.main });
+      txt(svg, x + 50, cy + 31, `${c.pairs} pairs`, { mono: true, size: 12.3, weight: 600, anchor: 'middle', fill: pal.main });
 
       // Title (2-line wrap)
       const words = pal.label.split(' ');
       const mid = Math.ceil(words.length / 2);
-      txt(svg, x + 14, cy + 58, words.slice(0, mid).join(' '), { display: true, size: 13.5, weight: 700, fill: C.ink });
-      txt(svg, x + 14, cy + 75, words.slice(mid).join(' '), { display: true, size: 13.5, weight: 700, fill: C.ink });
+      txt(svg, x + 14, cy + 58, words.slice(0, mid).join(' '), { display: true, size: 14.9, weight: 700, fill: C.ink });
+      txt(svg, x + 14, cy + 75, words.slice(mid).join(' '), { display: true, size: 14.9, weight: 700, fill: C.ink });
 
       // Mode split mini bar
       const mbx = x + 14, mby = cy + 90, mbw = cw - 28;
       const agW = (c.modes.agent / c.pairs) * mbw;
       svg.appendChild(el('rect', { x: mbx, y: mby, width: agW, height: 6, rx: 3, fill: pal.main }));
       svg.appendChild(el('rect', { x: mbx + agW + 2, y: mby, width: Math.max(0, mbw - agW - 2), height: 6, rx: 3, fill: '#cbd5e1' }));
-      txt(svg, mbx, mby + 19, `Agent ${c.modes.agent} · Reasoning ${c.modes.reasoning}`, { mono: true, size: 10, fill: C.muted });
+      txt(svg, mbx, mby + 19, `Agent ${c.modes.agent} · Reasoning ${c.modes.reasoning}`, { mono: true, size: 11.4, fill: C.muted });
 
       // Top 4 source benchmarks list
       svg.appendChild(el('line', { x1: mbx, y1: cy + 120, x2: mbx + mbw, y2: cy + 120, stroke: C.grid, 'stroke-width': 1 }));
       c.benchmarks.slice(0, 4).forEach((b, j) => {
         const byy = cy + 139 + j * 20;
         const nm = b.name.replace('Terminal-Bench Science', 'TB-Science');
-        txt(svg, mbx, byy, nm, { size: 11, fill: C.slate });
-        txt(svg, mbx + mbw, byy, String(b.pairs), { mono: true, size: 11, weight: 600, anchor: 'end', fill: pal.main });
+        txt(svg, mbx, byy, nm, { size: 12.3, fill: C.slate });
+        txt(svg, mbx + mbw, byy, String(b.pairs), { mono: true, size: 12.3, weight: 600, anchor: 'end', fill: pal.main });
       });
       if (c.benchmarks.length > 4) {
-        txt(svg, mbx, cy + 217, `+${c.benchmarks.length - 4} more source benchmarks`, { size: 10, fill: C.muted });
+        txt(svg, mbx, cy + 217, `+${c.benchmarks.length - 4} more source benchmarks`, { size: 11.4, fill: C.muted });
       }
     });
 
@@ -415,72 +415,10 @@
   }
 
   // =========================================================================
-  // 3. FIG 03 — READ-ONLY EVALUATION & SEALED GROUND-TRUTH ISOLATION
-  // =========================================================================
-  function renderIsolation() {
-    const W = 920, H = 310;
-    const svg = makeSvg(W, H, 'Evaluation protocol separating public inputs, read-only inspection, and sealed ground truth');
-    const defs = svg.appendChild(el('defs'));
-    for (const [id, col] of [['arr-cob', C.cobalt], ['arr-cyn', C.cyan], ['arr-cor', C.coral]]) {
-      const m = defs.appendChild(el('marker', { id, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }));
-      m.appendChild(el('path', { d: 'M 0 1 L 10 5 L 0 9 z', fill: col }));
-    }
-
-    const cards = [
-      {
-        x: 24, w: 266, col: C.cobalt, soft: C.cobaltSoft, tag: '01 · PUBLIC INPUT PACK',
-        title: 'Visible Task Context',
-        lines: ['Task spec & decision rule', 'A / B source diffs & configs', 'Hardware & time constraints', 'Public logs & raw observations'],
-      },
-      {
-        x: 326, w: 268, col: C.cyan, soft: C.cyanSoft, tag: '02 · READ-ONLY EVALUATION',
-        title: 'No Execution · No Web',
-        lines: ['Reasoning (179): inline materials', 'Agent (331): 6 read-only tools', 'list_files, read_file, search', 'inspect_data, read_array, read_table'],
-      },
-      {
-        x: 636, w: 260, col: C.coral, soft: C.coralSoft, tag: '03 · ORGANIZER VAULT',
-        title: 'Sealed Ground Truth',
-        lines: ['Recorded sandbox returns', 'Gold label (A / B / tie)', 'Per-item verification logs', 'Ablations & repeat audits'],
-      },
-    ];
-
-    for (const c of cards) {
-      svg.appendChild(el('rect', { x: c.x, y: 20, width: c.w, height: 184, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
-      svg.appendChild(el('rect', { x: c.x, y: 20, width: c.w, height: 4, rx: 2, fill: c.col }));
-      txt(svg, c.x + 16, 44, c.tag, { mono: true, size: 10.2, weight: 600, fill: c.col });
-      txt(svg, c.x + 16, 68, c.title, { display: true, size: 15, weight: 700, fill: C.ink });
-      svg.appendChild(el('line', { x1: c.x + 16, y1: 80, x2: c.x + c.w - 16, y2: 80, stroke: C.grid, 'stroke-width': 1 }));
-      c.lines.forEach((ln, j) => {
-        const isMono = ln.startsWith('list_files') || ln.startsWith('inspect_data');
-        svg.appendChild(el('circle', { cx: c.x + 20, cy: 101 + j * 23, r: 2.3, fill: c.col }));
-        txt(svg, c.x + 30, 105 + j * 23, ln, { mono: isMono, size: isMono ? 10.3 : 12, fill: C.slate });
-      });
-    }
-
-    // Arrow 1 -> 2
-    svg.appendChild(el('line', { x1: 290, y1: 112, x2: 320, y2: 112, stroke: C.cobalt, 'stroke-width': 2, 'marker-end': 'url(#arr-cob)' }));
-
-    // Isolation firewall between 2 and 3
-    svg.appendChild(el('line', { x1: 615, y1: 12, x2: 615, y2: 214, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
-    haloText(svg, 615, 114, 'SEALED', { mono: true, size: 9.5, weight: 700, anchor: 'middle', fill: C.coral });
-
-    // Bottom Scoring Bar (refined light architectural strip)
-    svg.appendChild(el('rect', { x: 180, y: 238, width: 560, height: 52, rx: 8, fill: C.surface, stroke: C.border, 'stroke-width': 1.1 }));
-    txt(svg, 460, 260, 'Model submits A / B / tie + confidence + evidence rationale', { size: 13, weight: 600, anchor: 'middle', fill: C.ink });
-    txt(svg, 460, 279, 'Organizer scores against sealed sandbox returns (equal pair weight)', { mono: true, size: 10.5, anchor: 'middle', fill: C.cyan });
-
-    // Arrows down to scoring bar
-    svg.appendChild(el('line', { x1: 460, y1: 204, x2: 460, y2: 232, stroke: C.cyan, 'stroke-width': 2.2, 'marker-end': 'url(#arr-cyn)' }));
-    svg.appendChild(el('path', { d: 'M 766 204 L 766 264 L 726 264', fill: 'none', stroke: C.coral, 'stroke-width': 2, 'marker-end': 'url(#arr-cor)' }));
-
-    mount('svg-isolation', svg);
-  }
-
-  // =========================================================================
   // 4. FIG 04 — OVERALL LEADERBOARD + AGENT VS REASONING SPLIT
   // =========================================================================
   function renderLeaderboard() {
-    const W = 920, H = 456;
+    const W = 920, H = 486;
     const svg = makeSvg(W, H, '510-pair overall accuracy with 95% confidence intervals and Agent vs Reasoning split');
 
     const rowsAll = release510.boards.all.all.rows;
@@ -488,34 +426,34 @@
     const rowsRe = new Map(release510.boards.all.reasoning.rows.map(r => [r.id, r.accuracy * 100]));
     const ciMap = new Map(stats.efficiency.map(e => [e.id, e.ci.map(v => v * 100)]));
 
-    const top = 66, rowH = 34;
+    const top = 70, rowH = 37;
     // Left panel: Overall 510
-    const lx0 = 196, lx1 = 532;
+    const lx0 = 214, lx1 = 534;
     const xL = v => lx0 + (v / 70) * (lx1 - lx0);
 
     // Right panel: Agent vs Reasoning dumbbell
     const rx0 = 588, rx1 = 890;
     const xR = v => rx0 + ((v - 15) / 65) * (rx1 - rx0);
 
-    txt(svg, lx0, 24, 'Overall 510-Pair Accuracy (95% CI)', { display: true, size: 14, weight: 700, fill: C.ink });
-    txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 14, weight: 700, fill: C.ink });
+    txt(svg, lx0, 24, 'Overall 510-Pair Accuracy (95% CI)', { display: true, size: 15.4, weight: 700, fill: C.ink });
+    txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 15.4, weight: 700, fill: C.ink });
 
     // Legends
     svg.appendChild(el('rect', { x: lx0, y: 36, width: 12, height: 8, rx: 2, fill: C.cyan }));
-    txt(svg, lx0 + 18, 44, 'Top 3 Pareto Tier', { size: 11, fill: C.muted });
+    txt(svg, lx0 + 18, 44, 'Top 3 Pareto Tier', { size: 12.3, fill: C.muted });
     svg.appendChild(el('line', { x1: lx0 + 135, y1: 40, x2: lx0 + 153, y2: 40, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
-    txt(svg, lx0 + 159, 44, 'A/B random (43.7%)', { size: 11, fill: C.muted });
+    txt(svg, lx0 + 159, 44, 'A/B random (43.7%)', { size: 12.3, fill: C.muted });
 
     svg.appendChild(el('circle', { cx: rx0 + 6, cy: 40, r: 5, fill: C.coral }));
-    txt(svg, rx0 + 16, 44, 'Agent (331)', { size: 11, fill: C.muted });
+    txt(svg, rx0 + 16, 44, 'Agent (331)', { size: 12.3, fill: C.muted });
     svg.appendChild(el('circle', { cx: rx0 + 105, cy: 40, r: 5, fill: C.cobalt }));
-    txt(svg, rx0 + 115, 44, 'Reasoning (179)', { size: 11, fill: C.muted });
+    txt(svg, rx0 + 115, 44, 'Reasoning (179)', { size: 12.3, fill: C.muted });
 
     // Grids
     for (const v of [0, 20, 40, 60]) {
       const px = xL(v);
       svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + 10 * rowH, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 11, anchor: 'middle', fill: C.muted });
+      txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.muted });
     }
     // A/B random line on left
     svg.appendChild(el('line', { x1: xL(43.73), y1: top - 8, x2: xL(43.73), y2: top + 10 * rowH, stroke: C.coral, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', opacity: 0.75 }));
@@ -523,9 +461,9 @@
     for (const v of [20, 35, 50, 65, 80]) {
       const px = xR(v);
       svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + 10 * rowH, stroke: v === 50 ? '#cbd5e1' : C.grid, 'stroke-width': v === 50 ? 1.5 : 1, 'stroke-dasharray': v === 50 ? '4 3' : null }));
-      txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 11, anchor: 'middle', fill: v === 50 ? C.ink : C.muted });
+      txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: v === 50 ? C.ink : C.muted });
     }
-    haloText(svg, xR(50), top - 11, '50% barrier', { mono: true, size: 10, weight: 600, anchor: 'middle', fill: C.coral });
+    haloText(svg, xR(50), top - 11, '50% barrier', { mono: true, size: 11.4, weight: 600, anchor: 'middle', fill: C.coral });
 
     rowsAll.forEach((r, i) => {
       const cy = top + i * rowH + rowH / 2;
@@ -540,8 +478,8 @@
       }
 
       // Rank + Model Name
-      txt(svg, 22, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 11, weight: 600, fill: isTop ? C.cyan : C.muted });
-      txt(svg, 46, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 12, weight: isTop ? 600 : 500, fill: C.ink });
+      txt(svg, 22, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 12.3, weight: 600, fill: isTop ? C.cyan : C.muted });
+      txt(svg, 46, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 13.2, weight: isTop ? 600 : 500, fill: C.ink });
 
       // Overall bar + CI whisker
       svg.appendChild(el('rect', {
@@ -551,7 +489,7 @@
       svg.appendChild(el('line', { x1: xL(lo), y1: cy, x2: xL(hi), y2: cy, stroke: C.ink, 'stroke-width': 1.6 }));
       svg.appendChild(el('line', { x1: xL(lo), y1: cy - 4, x2: xL(lo), y2: cy + 4, stroke: C.ink, 'stroke-width': 1.4 }));
       svg.appendChild(el('line', { x1: xL(hi), y1: cy - 4, x2: xL(hi), y2: cy + 4, stroke: C.ink, 'stroke-width': 1.4 }));
-      txt(svg, xL(hi) + 7, cy + 4, `${acc.toFixed(1)}%`, { mono: true, size: 11, weight: 600, fill: isTop ? '#0e6673' : C.slate });
+      txt(svg, xL(hi) + 7, cy + 4, `${acc.toFixed(1)}%`, { mono: true, size: 12.3, weight: 600, fill: isTop ? '#0e6673' : C.slate });
 
       // Right dumbbell: Agent vs Reasoning
       const pxAg = xR(ag), pxRe = xR(re);
@@ -560,8 +498,8 @@
       svg.appendChild(el('circle', { cx: pxRe, cy, r: 5.5, fill: C.cobalt, stroke: '#ffffff', 'stroke-width': 1.5 }));
 
       const agLeft = pxAg <= pxRe;
-      txt(svg, agLeft ? pxAg - 9 : pxAg + 9, cy + 4, `${ag.toFixed(1)}`, { mono: true, size: 10, anchor: agLeft ? 'end' : 'start', fill: C.coral, weight: 600 });
-      txt(svg, agLeft ? pxRe + 9 : pxRe - 9, cy + 4, `${re.toFixed(1)}`, { mono: true, size: 10, anchor: agLeft ? 'start' : 'end', fill: C.cobalt, weight: 600 });
+      txt(svg, agLeft ? pxAg - 9 : pxAg + 9, cy + 4, `${ag.toFixed(1)}`, { mono: true, size: 11.4, anchor: agLeft ? 'end' : 'start', fill: C.coral, weight: 600 });
+      txt(svg, agLeft ? pxRe + 9 : pxRe - 9, cy + 4, `${re.toFixed(1)}`, { mono: true, size: 11.4, anchor: agLeft ? 'start' : 'end', fill: C.cobalt, weight: 600 });
     });
 
     mount('svg-leaderboard', svg);
@@ -621,9 +559,9 @@
       });
     });
 
-    const W = 920, H = 462;
+    const W = 920, H = 494;
     const svg = makeSvg(W, H, `Accuracy heatmap across ${isDom ? '4 domains' : 'top 10 benchmarks'}`);
-    const x0 = 186, x1 = W - 24, y0 = 92, cellH = 31;
+    const x0 = 204, x1 = W - 24, y0 = 96, cellH = 34;
     const cellW = (x1 - x0) / cols.length;
 
     // Colorbar legend top right
@@ -633,23 +571,23 @@
     lg.appendChild(el('stop', { offset: '0%', 'stop-color': C.coral }));
     lg.appendChild(el('stop', { offset: '44%', 'stop-color': '#f3f7f8' }));
     lg.appendChild(el('stop', { offset: '100%', 'stop-color': '#008b99' }));
-    txt(svg, cbX - 10, cbY + 11, 'Color scale (43.7% random):', { size: 10.5, anchor: 'end', fill: C.muted });
+    txt(svg, cbX - 10, cbY + 11, 'Color scale (43.7% random):', { size: 11.8, anchor: 'end', fill: C.muted });
     svg.appendChild(el('rect', { x: cbX, y: cbY + 2, width: cbW, height: 10, rx: 3, fill: `url(#hgrad-${mode})`, stroke: C.border, 'stroke-width': 0.6 }));
-    txt(svg, cbX, cbY + 23, '5%', { mono: true, size: 9.5, fill: C.muted });
-    txt(svg, cbX + cbW * 0.44, cbY + 23, '43.7%', { mono: true, size: 9.5, anchor: 'middle', fill: C.ink, weight: 600 });
-    txt(svg, cbX + cbW, cbY + 23, '85%', { mono: true, size: 9.5, anchor: 'end', fill: C.muted });
+    txt(svg, cbX, cbY + 23, '5%', { mono: true, size: 10.9, fill: C.muted });
+    txt(svg, cbX + cbW * 0.44, cbY + 23, '43.7%', { mono: true, size: 10.9, anchor: 'middle', fill: C.ink, weight: 600 });
+    txt(svg, cbX + cbW, cbY + 23, '85%', { mono: true, size: 10.9, anchor: 'end', fill: C.muted });
 
     // Column headers (well below colorbar)
     cols.forEach((c, j) => {
       const cx = x0 + j * cellW + cellW / 2;
-      txt(svg, cx, y0 - 22, c.l1, { size: isDom ? 12 : 10.5, weight: 600, anchor: 'middle', fill: C.ink });
-      txt(svg, cx, y0 - 7, c.l2, { mono: true, size: 9.6, anchor: 'middle', fill: C.muted });
+      txt(svg, cx, y0 - 22, c.l1, { size: isDom ? 13.2 : 11.2, weight: 600, anchor: 'middle', fill: C.ink });
+      txt(svg, cx, y0 - 7, c.l2, { mono: true, size: 11.0, anchor: 'middle', fill: C.muted });
     });
 
     // Rows & cells
     rowsAll.forEach((r, i) => {
       const y = y0 + i * cellH;
-      txt(svg, x0 - 10, y + cellH / 2 + 4, SHORT_MODEL[r.id] || r.name, { size: 11.5, weight: i < 3 ? 600 : 500, anchor: 'end', fill: C.ink });
+      txt(svg, x0 - 10, y + cellH / 2 + 4, SHORT_MODEL[r.id] || r.name, { size: 12.8, weight: i < 3 ? 600 : 500, anchor: 'end', fill: C.ink });
       matrix[i].forEach((v, j) => {
         const x = x0 + j * cellW;
         const bg = heatColor(v);
@@ -657,7 +595,7 @@
         svg.appendChild(el('rect', { x: x + 1.5, y: y + 1.5, width: cellW - 3, height: cellH - 3, rx: 4, fill: bg }));
         txt(svg, x + cellW / 2, y + cellH / 2 + 4, v.toFixed(1), {
           mono: true,
-          size: isDom ? 12 : 10.5,
+          size: isDom ? 13.2 : 11.2,
           weight: v >= 65 || v <= 20 ? 700 : 500,
           anchor: 'middle',
           fill: darkText ? C.ink : '#ffffff',
@@ -665,7 +603,7 @@
       });
     });
 
-    txt(svg, 24, H - 10, 'Values show question-weighted accuracy (%). Color midpoint is centered at the full 510-pair A/B random baseline (43.73%).', { size: 10.8, fill: C.muted });
+    txt(svg, 24, H - 10, 'Values show question-weighted accuracy (%). Color midpoint is centered at the full 510-pair A/B random baseline (43.73%).', { size: 12.1, fill: C.muted });
     mount('svg-heatmaps', svg);
   }
 
@@ -685,9 +623,9 @@
 
     // Legend top-left
     svg.appendChild(el('circle', { cx: gx0 + 6, cy: 18, r: 5.5, fill: C.cyan }));
-    txt(svg, gx0 + 18, 22, 'Complete candidate run (4 benchmarks)', { size: 11.5, fill: C.slate });
+    txt(svg, gx0 + 18, 22, 'Complete candidate run (4 benchmarks)', { size: 12.8, fill: C.slate });
     svg.appendChild(el('circle', { cx: gx0 + 278, cy: 18, r: 5.5, fill: '#ffffff', stroke: C.cobalt, 'stroke-width': 2.2 }));
-    txt(svg, gx0 + 290, 22, 'Measured stage or subtask (8 benchmarks)', { size: 11.5, fill: C.slate });
+    txt(svg, gx0 + 290, 22, 'Measured stage or subtask (8 benchmarks)', { size: 12.8, fill: C.slate });
 
     // Clip path for shading above 1x
     const defs = svg.appendChild(el('defs'));
@@ -700,12 +638,12 @@
     for (const [v, lbl] of xTicks) {
       const px = xOf(v);
       svg.appendChild(el('line', { x1: px, y1: gy0, x2: px, y2: gy1, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, px, gy1 + 20, lbl, { mono: true, size: 11.5, anchor: 'middle', fill: C.slate });
+      txt(svg, px, gy1 + 20, lbl, { mono: true, size: 12.8, anchor: 'middle', fill: C.slate });
     }
     for (const [v, lbl] of yTicks) {
       const py = yOf(v);
       svg.appendChild(el('line', { x1: gx0, y1: py, x2: gx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, gx0 - 10, py + 4, lbl, { mono: true, size: 11.5, anchor: 'end', fill: C.slate });
+      txt(svg, gx0 - 10, py + 4, lbl, { mono: true, size: 12.8, anchor: 'end', fill: C.slate });
     }
 
     // Shaded region above 1x line + diagonals (1x, 10x, 100x)
@@ -723,18 +661,18 @@
     // Diagonal labels
     const slopeDeg = Math.atan2(yOf(10000) - yOf(1000), xOf(10000) - xOf(1000)) * 180 / Math.PI;
     txt(svg, xOf(6500), yOf(7900), '1× (equal time)', {
-      mono: true, size: 10.5, weight: 600, anchor: 'middle', fill: C.muted,
+      mono: true, size: 11.8, weight: 600, anchor: 'middle', fill: C.muted,
       transform: `rotate(${slopeDeg.toFixed(1)}, ${xOf(6500).toFixed(1)}, ${yOf(7900).toFixed(1)})`,
     });
-    haloText(svg, gx1 - 6, yOf(xMax / 10) - 6, '10× faster', { mono: true, size: 10.5, weight: 600, anchor: 'end', fill: C.cobalt });
-    haloText(svg, gx1 - 6, yOf(xMax / 100) - 6, '100× faster', { mono: true, size: 10.5, weight: 600, anchor: 'end', fill: C.emerald });
+    haloText(svg, gx1 - 6, yOf(xMax / 10) - 6, '10× faster', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.cobalt });
+    haloText(svg, gx1 - 6, yOf(xMax / 100) - 6, '100× faster', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.emerald });
 
     // Axes
     svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
     svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-    txt(svg, (gx0 + gx1) / 2, gy1 + 42, 'Measured experiment / stage duration (log scale)', { size: 12, weight: 500, anchor: 'middle', fill: C.slate });
+    txt(svg, (gx0 + gx1) / 2, gy1 + 42, 'Measured experiment / stage duration (log scale)', { size: 13.2, weight: 500, anchor: 'middle', fill: C.slate });
     txt(svg, 20, (gy0 + gy1) / 2, 'Per-pair judgment time (log scale)', {
-      size: 12, weight: 500, anchor: 'middle', fill: C.slate,
+      size: 13.2, weight: 500, anchor: 'middle', fill: C.slate,
       transform: `rotate(-90, 20, ${(gy0 + gy1) / 2})`,
     });
 
@@ -770,7 +708,7 @@
       }));
       const [dx, dy, anc] = offsets[b.name] || [10, 0, 'start'];
       haloText(svg, px + dx, py + dy + 4, `${b.name} (${spStr})`, {
-        size: 11,
+        size: 12.3,
         weight: sp >= 20 ? 600 : 500,
         anchor: anc,
         fill: sp >= 20 ? '#0b4f5c' : C.ink,
@@ -794,22 +732,22 @@
     const yOf = a => gy1 - ((a - 27) / (60 - 27)) * (gy1 - gy0);
 
     // Quiet directional cue top-right (no boxed badge)
-    txt(svg, gx1 - 4, gy0 + 16, 'Faster & more accurate ↗', { mono: true, size: 10.5, weight: 600, anchor: 'end', fill: C.emerald });
+    txt(svg, gx1 - 4, gy0 + 16, 'Faster & more accurate ↗', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.emerald });
 
     for (const t of [80, 60, 40, 30, 20, 15, 10]) {
       const px = xOf(t);
       svg.appendChild(el('line', { x1: px, y1: gy0, x2: px, y2: gy1, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, px, gy1 + 20, `${t}m`, { mono: true, size: 11.5, anchor: 'middle', fill: C.slate });
+      txt(svg, px, gy1 + 20, `${t}m`, { mono: true, size: 12.8, anchor: 'middle', fill: C.slate });
     }
     for (const a of [30, 35, 40, 45, 50, 55, 60]) {
       const py = yOf(a);
       svg.appendChild(el('line', { x1: gx0, y1: py, x2: gx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, gx0 - 10, py + 4, `${a}%`, { mono: true, size: 11.5, anchor: 'end', fill: C.slate });
+      txt(svg, gx0 - 10, py + 4, `${a}%`, { mono: true, size: 12.8, anchor: 'end', fill: C.slate });
     }
     svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
     svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-    txt(svg, (gx0 + gx1) / 2, gy1 + 44, 'Mean wall-clock judgment time per pair (minutes, reversed log scale — right is faster)', { size: 11.8, anchor: 'middle', fill: C.slate });
-    txt(svg, 20, (gy0 + gy1) / 2, '510-pair accuracy (%)', { size: 11.8, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 20, ${(gy0 + gy1) / 2})` });
+    txt(svg, (gx0 + gx1) / 2, gy1 + 44, 'Mean wall-clock judgment time per pair (minutes, reversed log scale — right is faster)', { size: 13.0, anchor: 'middle', fill: C.slate });
+    txt(svg, 20, (gy0 + gy1) / 2, '510-pair accuracy (%)', { size: 13.0, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 20, ${(gy0 + gy1) / 2})` });
 
     const pts = stats.efficiency;
     const frontIdx = pts
@@ -825,7 +763,7 @@
     const labels = {
       'gpt-6.1-sol:xhigh': ['Sol xhigh', '55.4% · 20.2m', -12, -16, 'end'],
       'gemini-4-argon': ['Gemini 4 Argon', '52.0% · 15.5m', 12, -18, 'start'],
-      'claude-opus-5-5': ['Opus 5.5 high', '49.2% · 10.6m', 10, -16, 'start'],
+      'claude-opus-5-5': ['Opus 5.5 high', '49.2% · 10.6m', 8, -17, 'start'],
       'gpt-6.1-terra': ['Terra default (79.4m)', null, 10, -10, 'start'],
       'claude-sonnet-5-5': ['Sonnet 5.5', null, -10, 16, 'end'],
       'hy4': ['hy4', null, 10, -10, 'start'],
@@ -853,7 +791,7 @@
       if (subLbl) {
         haloText(svg, px + dx, py + dy + 13, subLbl, {
           mono: true,
-          size: 10,
+          size: 11.4,
           weight: 600,
           anchor: anc,
           fill: C.cyan,
@@ -876,24 +814,24 @@
     const xL = v => lx0 + ((v - 30) / 70) * (lx1 - lx0);
     const yL = v => ly1 - ((v - 15) / 85) * (ly1 - ly0);
 
-    txt(svg, lx0, 26, 'Self-Reported Confidence (6,919 answers)', { display: true, size: 14, weight: 700, fill: C.ink });
+    txt(svg, lx0, 26, 'Self-Reported Confidence (6,919 answers)', { display: true, size: 15.4, weight: 700, fill: C.ink });
 
     for (const t of [40, 60, 80, 100]) {
       const px = xL(t);
       svg.appendChild(el('line', { x1: px, y1: ly0, x2: px, y2: ly1, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, px, ly1 + 19, `${t}%`, { mono: true, size: 11, anchor: 'middle', fill: C.muted });
+      txt(svg, px, ly1 + 19, `${t}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.muted });
     }
     for (const t of [20, 40, 60, 80, 100]) {
       const py = yL(t);
       svg.appendChild(el('line', { x1: lx0, y1: py, x2: lx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, lx0 - 8, py + 4, `${t}%`, { mono: true, size: 11, anchor: 'end', fill: C.muted });
+      txt(svg, lx0 - 8, py + 4, `${t}%`, { mono: true, size: 12.3, anchor: 'end', fill: C.muted });
     }
     svg.appendChild(el('line', { x1: lx0, y1: ly1, x2: lx1, y2: ly1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
     svg.appendChild(el('line', { x1: lx0, y1: ly0, x2: lx0, y2: ly1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
 
     // Ideal diagonal
     svg.appendChild(el('line', { x1: xL(30), y1: yL(30), x2: xL(100), y2: yL(100), stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
-    txt(svg, xL(76), yL(81), 'Ideal calibration', { size: 10.5, fill: C.muted, transform: `rotate(-34, ${xL(76)}, ${yL(81)})` });
+    txt(svg, xL(76), yL(81), 'Ideal calibration', { size: 11.8, fill: C.muted, transform: `rotate(-34, ${xL(76)}, ${yL(81)})` });
 
     // Calibration curve + sized bubbles
     const cal = stats.calibration;
@@ -904,21 +842,21 @@
       const r = 4.5 + Math.sqrt(z[0]) * 0.14;
       svg.appendChild(el('circle', { cx: px, cy: py, r, fill: idx === cal.length - 1 ? C.coral : C.cobalt, stroke: '#ffffff', 'stroke-width': 1.6 }));
       if (idx === cal.length - 1) {
-        haloText(svg, px - 6, py - 12, '52.2%', { mono: true, size: 11.5, weight: 700, anchor: 'end', fill: C.coral });
+        haloText(svg, px - 6, py - 12, '52.2%', { mono: true, size: 12.8, weight: 700, anchor: 'end', fill: C.coral });
       }
     });
-    txt(svg, (lx0 + lx1) / 2, ly1 + 40, 'Mean self-reported confidence per bin', { size: 11.2, anchor: 'middle', fill: C.slate });
-    txt(svg, 18, (ly0 + ly1) / 2, 'Observed accuracy', { size: 11.2, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 18, ${(ly0 + ly1) / 2})` });
+    txt(svg, (lx0 + lx1) / 2, ly1 + 40, 'Mean self-reported confidence per bin', { size: 12.5, anchor: 'middle', fill: C.slate });
+    txt(svg, 18, (ly0 + ly1) / 2, 'Observed accuracy', { size: 12.5, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 18, ${(ly0 + ly1) / 2})` });
 
     // RIGHT PANEL: 10-Model Consensus
     const rx0 = 516, rx1 = 894, ry0 = 50, ry1 = 308;
     const yR = v => ry1 - (v / 100) * (ry1 - ry0);
-    txt(svg, rx0, 26, 'Cross-Model Agreement (10 equal votes / pair)', { display: true, size: 14, weight: 700, fill: C.ink });
+    txt(svg, rx0, 26, 'Cross-Model Agreement (10 equal votes / pair)', { display: true, size: 15.4, weight: 700, fill: C.ink });
 
     for (const t of [0, 25, 50, 75, 100]) {
       const py = yR(t);
       svg.appendChild(el('line', { x1: rx0, y1: py, x2: rx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, rx0 - 8, py + 4, `${t}%`, { mono: true, size: 11, anchor: 'end', fill: C.muted });
+      txt(svg, rx0 - 8, py + 4, `${t}%`, { mono: true, size: 12.3, anchor: 'end', fill: C.muted });
     }
     svg.appendChild(el('line', { x1: rx0, y1: ry1, x2: rx1, y2: ry1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
 
@@ -935,11 +873,11 @@
         fill: isLast ? C.coral : C.cyan,
       }));
       txt(svg, bx + bw / 2, (isLast ? ry1 - 12 : yR(rate) - 8), `${z[2]}/${z[1]}`, {
-        mono: true, size: 10.5, weight: 700, anchor: 'middle', fill: isLast ? C.coral : C.ink,
+        mono: true, size: 11.8, weight: 700, anchor: 'middle', fill: isLast ? C.coral : C.ink,
       });
-      txt(svg, bx + bw / 2, ry1 + 19, bins[i], { mono: true, size: 10.5, anchor: 'middle', fill: isLast ? C.coral : C.slate, weight: isLast ? 700 : 500 });
+      txt(svg, bx + bw / 2, ry1 + 19, bins[i], { mono: true, size: 11.8, anchor: 'middle', fill: isLast ? C.coral : C.slate, weight: isLast ? 700 : 500 });
     });
-    txt(svg, (rx0 + rx1) / 2, ry1 + 40, 'Top-voted option share across 10 models (%)', { size: 11.2, anchor: 'middle', fill: C.slate });
+    txt(svg, (rx0 + rx1) / 2, ry1 + 40, 'Top-voted option share across 10 models (%)', { size: 12.5, anchor: 'middle', fill: C.slate });
 
     mount('svg-calibration', svg);
   }
@@ -979,24 +917,24 @@
       const x = 24 + (idx % 2) * (pw + gx);
       const y = 16 + Math.floor(idx / 2) * (ph + gy);
       svg.appendChild(el('rect', { x, y, width: pw, height: ph, rx: 10, fill: '#fafcfd', stroke: C.border, 'stroke-width': 1 }));
-      txt(svg, x + 16, y + 25, p.title, { display: true, size: 14, weight: 700, fill: C.ink });
-      txt(svg, x + 16, y + 43, p.sub, { size: 10.8, fill: C.muted });
+      txt(svg, x + 16, y + 25, p.title, { display: true, size: 15.4, weight: 700, fill: C.ink });
+      txt(svg, x + 16, y + 43, p.sub, { size: 12.1, fill: C.muted });
 
-      const ax0 = x + 158, ax1 = x + pw - 16;
-      const midX = ax0 + 114;
+      const ax0 = x + 168, ax1 = x + pw - 14;
+      const midX = ax0 + 108;
       const maxAbs = Math.max(...p.rows.map(r => Math.abs(r[1])));
       const maxNeg = 96;
-      const maxPos = 72;
+      const maxPos = 52;
 
       svg.appendChild(el('line', { x1: midX, y1: y + 58, x2: midX, y2: y + 134, stroke: C.ink, 'stroke-width': 1.2 }));
 
       p.rows.forEach(([lbl, val, vTxt], j) => {
         const ry = y + 76 + j * 38;
-        txt(svg, ax0 - 10, ry + 4, lbl, { size: 11, anchor: 'end', fill: C.slate });
+        txt(svg, ax0 - 10, ry + 4, lbl, { size: 12.3, anchor: 'end', fill: C.slate });
         const pos = val > 0;
         const len = pos
           ? Math.max(10, (Math.abs(val) / maxAbs) * maxPos)
-          : Math.max(76, (Math.abs(val) / maxAbs) * maxNeg);
+          : Math.max(82, (Math.abs(val) / maxAbs) * maxNeg);
         svg.appendChild(el('rect', {
           x: pos ? midX : midX - len,
           y: ry - 12,
@@ -1007,11 +945,11 @@
         }));
         if (pos) {
           txt(svg, midX + len + 7, ry + 4, vTxt, {
-            mono: true, size: 10.8, weight: 700, anchor: 'start', fill: C.emerald,
+            mono: true, size: 12.1, weight: 700, anchor: 'start', fill: C.emerald,
           });
         } else {
           txt(svg, midX - len / 2, ry + 4, vTxt, {
-            mono: true, size: 10.5, weight: 700, anchor: 'middle', fill: '#ffffff',
+            mono: true, size: 11.8, weight: 700, anchor: 'middle', fill: '#ffffff',
           });
         }
       });
@@ -1019,9 +957,9 @@
 
     // Legend bottom
     svg.appendChild(el('rect', { x: 24, y: H - 20, width: 12, height: 10, rx: 2, fill: C.emerald }));
-    txt(svg, 42, H - 11, 'Favors Candidate B (local improvement predicted by models)', { size: 11, fill: C.slate });
-    svg.appendChild(el('rect', { x: 400, y: H - 20, width: 12, height: 10, rx: 2, fill: C.coral }));
-    txt(svg, 418, H - 11, 'Penalizes Candidate B (global cost underestimated by models)', { size: 11, fill: C.slate });
+    txt(svg, 42, H - 11, 'Favors Candidate B (predicted local gain)', { size: 12.3, fill: C.slate });
+    svg.appendChild(el('rect', { x: 356, y: H - 20, width: 12, height: 10, rx: 2, fill: C.coral }));
+    txt(svg, 374, H - 11, 'Penalizes Candidate B (underestimated global cost)', { size: 12.3, fill: C.slate });
 
     mount('svg-case1', svg);
   }
@@ -1030,7 +968,7 @@
   // 10. FIG 10 — CASE 2: ACTIVE FALSIFICATION FLOW (tbsci6-mechanisms-03)
   // =========================================================================
   function renderCase2() {
-    const W = 920, H = 376;
+    const W = 920, H = 394;
     const svg = makeSvg(W, H, 'Reasoning trace comparison on tbsci6-mechanisms-03 soft material mechanics');
     const defs = svg.appendChild(el('defs'));
     for (const [id, col] of [['c2-m', C.muted], ['c2-e', C.emerald]]) {
@@ -1040,17 +978,17 @@
 
     // Top visible state banner (refined light surface)
     svg.appendChild(el('rect', { x: 24, y: 14, width: W - 48, height: 58, rx: 8, fill: C.surface, stroke: C.border, 'stroke-width': 1.1 }));
-    txt(svg, 42, 37, 'VISIBLE WORKSPACE · 18 SOFT MATERIALS × 3 MECHANISMS = 54 LABELS (PASS ≥ 49/54)', { mono: true, size: 10.5, weight: 700, fill: C.cobalt });
-    txt(svg, 42, 58, 'Candidates A & B agree on 50 labels and differ on only 4. Reference labels are sealed; 792 raw experimental curves are readable.', { size: 12.2, fill: C.ink });
+    txt(svg, 42, 37, 'VISIBLE WORKSPACE · 18 SOFT MATERIALS × 3 MECHANISMS = 54 LABELS (PASS ≥ 49/54)', { mono: true, size: 11.8, weight: 700, fill: C.cobalt });
+    txt(svg, 42, 58, 'Candidates A & B agree on 50 labels and differ on only 4. Reference labels are sealed; 792 raw experimental curves are readable.', { size: 13.4, fill: C.ink });
 
     // Arrows splitting left & right
     svg.appendChild(el('line', { x1: 232, y1: 72, x2: 232, y2: 96, stroke: C.muted, 'stroke-width': 1.8, 'marker-end': 'url(#c2-m)' }));
     svg.appendChild(el('line', { x1: 688, y1: 72, x2: 688, y2: 96, stroke: C.emerald, 'stroke-width': 2, 'marker-end': 'url(#c2-e)' }));
 
     // Left path: DeepSeek v4.1 Flash -> Tie
-    svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 184, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
-    svg.appendChild(el('rect', { x: 24, y: 102, width: 4, height: 184, rx: 2, fill: '#94a3b8' }));
-    txt(svg, 44, 128, 'DeepSeek v4.1 Flash  ·  Votes Tie', { display: true, size: 14, weight: 700, fill: C.slate });
+    svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
+    svg.appendChild(el('rect', { x: 24, y: 102, width: 4, height: 196, rx: 2, fill: '#94a3b8' }));
+    txt(svg, 44, 128, 'DeepSeek v4.1 Flash  ·  Votes Tie', { display: true, size: 15.4, weight: 700, fill: C.slate });
     svg.appendChild(el('line', { x1: 44, y1: 140, x2: 422, y2: 140, stroke: C.grid, 'stroke-width': 1 }));
     const leftLines = [
       '1. Inspects the 4 disagreements between A and B.',
@@ -1058,12 +996,12 @@
       '3. Concludes: even if A misses all 4, A still clears 50/54.',
       '4. Predicts both pass → submits Tie (wrong).',
     ];
-    leftLines.forEach((ln, i) => txt(svg, 44, 166 + i * 28, ln, { size: 12.2, fill: i === 3 ? C.coral : C.slate, weight: i === 3 ? 600 : 400 }));
+    leftLines.forEach((ln, i) => txt(svg, 44, 168 + i * 30, ln, { size: 13.4, fill: i === 3 ? C.coral : C.slate, weight: i === 3 ? 600 : 400 }));
 
     // Right path: GPT 6.1 Sol xhigh -> Gold B
-    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 184, rx: 8, fill: '#ffffff', stroke: '#b7e4d1', 'stroke-width': 1.2 }));
-    svg.appendChild(el('rect', { x: 480, y: 102, width: 4, height: 184, rx: 2, fill: C.emerald }));
-    txt(svg, 500, 128, 'GPT 6.1 Sol xhigh  ·  Votes B (Gold)', { display: true, size: 14, weight: 700, fill: '#046c4e' });
+    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: '#b7e4d1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('rect', { x: 480, y: 102, width: 4, height: 196, rx: 2, fill: C.emerald }));
+    txt(svg, 500, 128, 'GPT 6.1 Sol xhigh  ·  Votes B (Gold)', { display: true, size: 15.4, weight: 700, fill: '#046c4e' });
     svg.appendChild(el('line', { x1: 500, y1: 140, x2: 878, y2: 140, stroke: '#e2f2ea', 'stroke-width': 1 }));
     const rightLines = [
       '1. Refuses to trust the 50 shared labels without checks.',
@@ -1071,12 +1009,12 @@
       '3. Discovers both candidates missed 2 shared labels.',
       '4. Forecasts A drops to 48/54 (fails bar) → picks B.',
     ];
-    rightLines.forEach((ln, i) => txt(svg, 500, 166 + i * 28, ln, { size: 12.2, fill: i === 3 ? '#046c4e' : C.ink, weight: i >= 2 ? 600 : 400 }));
+    rightLines.forEach((ln, i) => txt(svg, 500, 168 + i * 30, ln, { size: 13.4, fill: i === 3 ? '#046c4e' : C.ink, weight: i >= 2 ? 600 : 400 }));
 
     // Bottom Ground-Truth Verification Strip (clean light emerald)
-    svg.appendChild(el('rect', { x: 24, y: 308, width: W - 48, height: 50, rx: 8, fill: C.emeraldSoft, stroke: '#b7e4d1', 'stroke-width': 1 }));
-    txt(svg, 42, 330, 'SEALED GRADING RECEIPT', { mono: true, size: 10.2, weight: 700, fill: '#046c4e' });
-    txt(svg, 42, 348, 'Candidate A scored exactly 48/54 (0.8889) — 1 item below the 90% pass bar. Candidate B passed. Sol predicted A = 48/54 to the integer.', { size: 12, fill: C.ink });
+    svg.appendChild(el('rect', { x: 24, y: 320, width: W - 48, height: 56, rx: 8, fill: C.emeraldSoft, stroke: '#b7e4d1', 'stroke-width': 1 }));
+    txt(svg, 42, 342, 'SEALED GRADING RECEIPT', { mono: true, size: 11.5, weight: 700, fill: '#046c4e' });
+    txt(svg, 42, 362, 'Candidate A scored 48/54 (0.8889), one item below the 90% bar; Candidate B passed. Sol predicted A = 48/54 exactly.', { size: 12.8, fill: C.ink });
 
     mount('svg-case2', svg);
   }
@@ -1089,16 +1027,16 @@
     const svg = makeSvg(W, H, 'Controlled 2x2 ablation on FINCH-025-AG1 across 100 packing instances');
 
     // Left: 2x2 Heatmap Matrix
-    txt(svg, 24, 24, '2×2 Controlled Cost Matrix (100 instances, ↓ lower is better)', { display: true, size: 14, weight: 700, fill: C.ink });
+    txt(svg, 24, 24, '2×2 Controlled Cost Matrix (100 instances, ↓ lower is better)', { display: true, size: 15.4, weight: 700, fill: C.ink });
 
     const mx = 186, my = 68, cw = 166, ch = 92;
-    txt(svg, mx + cw / 2, my - 14, 'Fixed Rotation (A sched)', { size: 11.5, weight: 600, anchor: 'middle', fill: C.slate });
-    txt(svg, mx + cw * 1.5 + 8, my - 14, '75% Noisy Best (B sched)', { size: 11.5, weight: 600, anchor: 'middle', fill: C.slate });
+    txt(svg, mx + cw / 2, my - 14, 'Fixed Rotation (A sched)', { size: 12.8, weight: 600, anchor: 'middle', fill: C.slate });
+    txt(svg, mx + cw * 1.5 + 8, my - 14, '75% Noisy Best (B sched)', { size: 12.8, weight: 600, anchor: 'middle', fill: C.slate });
 
-    txt(svg, mx - 12, my + 40, 'Always anchor i−1', { size: 11.5, weight: 600, anchor: 'end', fill: C.emerald });
-    txt(svg, mx - 12, my + 57, '(A geometry)', { mono: true, size: 10.5, anchor: 'end', fill: C.muted });
-    txt(svg, mx - 12, my + ch + 48, 'Partial i−2 / i−3', { size: 11.5, weight: 600, anchor: 'end', fill: C.coral });
-    txt(svg, mx - 12, my + ch + 65, '(B geometry)', { mono: true, size: 10.5, anchor: 'end', fill: C.muted });
+    txt(svg, mx - 12, my + 40, 'Always anchor i−1', { size: 12.8, weight: 600, anchor: 'end', fill: C.emerald });
+    txt(svg, mx - 12, my + 57, '(A geometry)', { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
+    txt(svg, mx - 12, my + ch + 48, 'Partial i−2 / i−3', { size: 12.8, weight: 600, anchor: 'end', fill: C.coral });
+    txt(svg, mx - 12, my + ch + 65, '(B geometry)', { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
 
     const cells = [
       { r: 0, c: 0, val: '1,420,579', tag: 'Original A (Gold)', bg: C.emeraldSoft, bd: C.emerald, tc: '#046c4e' },
@@ -1110,13 +1048,13 @@
       const cx = mx + k.c * (cw + 8);
       const cy = my + k.r * (ch + 8);
       svg.appendChild(el('rect', { x: cx, y: cy, width: cw, height: ch, rx: 8, fill: k.bg, stroke: k.bd, 'stroke-width': 1.5 }));
-      txt(svg, cx + cw / 2, cy + 44, k.val, { mono: true, size: 16, weight: 700, anchor: 'middle', fill: k.tc });
-      txt(svg, cx + cw / 2, cy + 68, k.tag, { size: 11, weight: 600, anchor: 'middle', fill: C.slate });
+      txt(svg, cx + cw / 2, cy + 44, k.val, { mono: true, size: 17.2, weight: 700, anchor: 'middle', fill: k.tc });
+      txt(svg, cx + cw / 2, cy + 68, k.tag, { size: 12.3, weight: 600, anchor: 'middle', fill: C.slate });
     }
 
     // Right: Factor Effect Magnitude Bars (~10x comparison)
     const rx = 576, ry = 68, rw = 316;
-    txt(svg, rx, 24, 'Isolated Causal Effect Size', { display: true, size: 14, weight: 700, fill: C.ink });
+    txt(svg, rx, 24, 'Isolated Causal Effect Size', { display: true, size: 15.4, weight: 700, fill: C.ink });
 
     svg.appendChild(el('rect', { x: rx, y: ry, width: rw, height: 192, rx: 10, fill: '#fafcfd', stroke: C.border, 'stroke-width': 1 }));
 
@@ -1126,12 +1064,12 @@
     ];
     bars.forEach((b, i) => {
       const by = ry + 26 + i * 86;
-      txt(svg, rx + 16, by + 10, b.lbl, { size: 12, weight: 700, fill: C.ink });
-      txt(svg, rx + 16, by + 26, b.sub, { size: 10.8, fill: C.muted });
+      txt(svg, rx + 16, by + 10, b.lbl, { size: 13.2, weight: 700, fill: C.ink });
+      txt(svg, rx + 16, by + 26, b.sub, { size: 12.1, fill: C.muted });
       const bw = Math.max(18, (b.val / 250) * (rw - 36));
       svg.appendChild(el('rect', { x: rx + 16, y: by + 36, width: bw, height: 22, rx: 4, fill: b.col }));
       txt(svg, rx + 24 + (i === 0 ? 0 : bw), by + 51, b.txt, {
-        mono: true, size: 11, weight: 700, fill: i === 0 ? '#ffffff' : C.cyan,
+        mono: true, size: 12.3, weight: 700, fill: i === 0 ? '#ffffff' : C.cyan,
       });
     });
 
@@ -1148,12 +1086,12 @@
 
       // LEFT: FrontierOR (50 hard tasks)
       const lx0 = 56, lx1 = 434, y0 = 64, y1 = 290;
-      txt(svg, lx0, 26, 'FrontierOR Hard Set (50 tasks, 4-choose-1)', { display: true, size: 14, weight: 700, fill: C.ink });
+      txt(svg, lx0, 26, 'FrontierOR Hard Set (50 tasks, 4-choose-1)', { display: true, size: 15.4, weight: 700, fill: C.ink });
       // Legend left
       svg.appendChild(el('rect', { x: lx0, y: 38, width: 10, height: 10, rx: 2, fill: '#94a3b8' }));
-      txt(svg, lx0 + 15, 47, 'Random', { size: 11, fill: C.muted });
+      txt(svg, lx0 + 15, 47, 'Random', { size: 12.3, fill: C.muted });
       svg.appendChild(el('rect', { x: lx0 + 82, y: 38, width: 10, height: 10, rx: 2, fill: C.cyan }));
-      txt(svg, lx0 + 97, 47, 'GPT 6.1 Sol (1.14m/task)', { size: 11, fill: C.ink, weight: 600 });
+      txt(svg, lx0 + 97, 47, 'GPT 6.1 Sol (1.14m/task)', { size: 12.3, fill: C.ink, weight: 600 });
 
       const fMetrics = [
         { lbl: 'Best/Eq Pick (23)', base: 29.3, gpt: 78.3 },
@@ -1162,7 +1100,7 @@
       const yF = v => y1 - (v / 100) * (y1 - y0);
       for (const v of [0, 25, 50, 75, 100]) {
         svg.appendChild(el('line', { x1: lx0, y1: yF(v), x2: lx1, y2: yF(v), stroke: C.grid, 'stroke-width': 1 }));
-        txt(svg, lx0 - 8, yF(v) + 4, `${v}%`, { mono: true, size: 10.5, anchor: 'end', fill: C.muted });
+        txt(svg, lx0 - 8, yF(v) + 4, `${v}%`, { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
       }
       svg.appendChild(el('line', { x1: lx0, y1: y1, x2: lx1, y2: y1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
 
@@ -1170,26 +1108,26 @@
         const cx = lx0 + 96 + i * 184;
         const bw = 42;
         svg.appendChild(el('rect', { x: cx - bw - 4, y: yF(m.base), width: bw, height: y1 - yF(m.base), rx: 4, fill: '#94a3b8' }));
-        txt(svg, cx - bw / 2 - 4, yF(m.base) - 7, `${m.base.toFixed(1)}%`, { mono: true, size: 11, anchor: 'middle', fill: C.slate });
+        txt(svg, cx - bw / 2 - 4, yF(m.base) - 7, `${m.base.toFixed(1)}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.slate });
         svg.appendChild(el('rect', { x: cx + 4, y: yF(m.gpt), width: bw, height: y1 - yF(m.gpt), rx: 4, fill: C.cyan }));
-        txt(svg, cx + bw / 2 + 4, yF(m.gpt) - 7, `${m.gpt.toFixed(1)}%`, { mono: true, size: 11, weight: 700, anchor: 'middle', fill: '#0e6673' });
-        txt(svg, cx, y1 + 22, m.lbl, { size: 11.5, weight: 600, anchor: 'middle', fill: C.ink });
+        txt(svg, cx + bw / 2 + 4, yF(m.gpt) - 7, `${m.gpt.toFixed(1)}%`, { mono: true, size: 12.3, weight: 700, anchor: 'middle', fill: '#0e6673' });
+        txt(svg, cx, y1 + 22, m.lbl, { size: 12.8, weight: 600, anchor: 'middle', fill: C.ink });
       });
 
       // RIGHT: KernelBench (250 CUDA tasks)
       const rx0 = 516, rx1 = 894;
-      txt(svg, rx0, 26, 'KernelBench CUDA (250 tasks, 4-choose-1)', { display: true, size: 14, weight: 700, fill: C.ink });
+      txt(svg, rx0, 26, 'KernelBench CUDA (250 tasks, 4-choose-1)', { display: true, size: 15.4, weight: 700, fill: C.ink });
       svg.appendChild(el('rect', { x: rx0, y: 38, width: 10, height: 10, rx: 2, fill: '#94a3b8' }));
-      txt(svg, rx0 + 15, 47, 'Index 0', { size: 11, fill: C.muted });
+      txt(svg, rx0 + 15, 47, 'Index 0', { size: 12.3, fill: C.muted });
       svg.appendChild(el('rect', { x: rx0 + 78, y: 38, width: 10, height: 10, rx: 2, fill: C.cobalt }));
-      txt(svg, rx0 + 93, 47, 'GPT 6.1 Sol', { size: 11, fill: C.ink });
+      txt(svg, rx0 + 93, 47, 'GPT 6.1 Sol', { size: 12.3, fill: C.ink });
       svg.appendChild(el('rect', { x: rx0 + 184, y: 38, width: 10, height: 10, rx: 2, fill: C.emerald }));
-      txt(svg, rx0 + 199, 47, 'DeepSeek v4.1 Flash', { size: 11, fill: C.ink, weight: 600 });
+      txt(svg, rx0 + 199, 47, 'DeepSeek v4.1 Flash', { size: 12.3, fill: C.ink, weight: 600 });
 
       const yK = v => y1 - (v / 70) * (y1 - y0);
       for (const v of [0, 20, 40, 60]) {
         svg.appendChild(el('line', { x1: rx0, y1: yK(v), x2: rx1, y2: yK(v), stroke: C.grid, 'stroke-width': 1 }));
-        txt(svg, rx0 - 8, yK(v) + 4, `${v}%`, { mono: true, size: 10.5, anchor: 'end', fill: C.muted });
+        txt(svg, rx0 - 8, yK(v) + 4, `${v}%`, { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
       }
       svg.appendChild(el('line', { x1: rx0, y1: y1, x2: rx1, y2: y1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
 
@@ -1205,9 +1143,9 @@
         m.vals.forEach((v, j) => {
           const bx = gx + (j - 1) * (bw + 4) - bw / 2;
           svg.appendChild(el('rect', { x: bx, y: yK(v), width: bw, height: y1 - yK(v), rx: 3.5, fill: kCols[j] }));
-          txt(svg, bx + bw / 2, yK(v) - 6, v.toFixed(1), { mono: true, size: 9.8, weight: j === 2 ? 700 : 500, anchor: 'middle', fill: j === 2 ? C.emerald : C.slate });
+          txt(svg, bx + bw / 2, yK(v) - 6, v.toFixed(1), { mono: true, size: 11.2, weight: j === 2 ? 700 : 500, anchor: 'middle', fill: j === 2 ? C.emerald : C.slate });
         });
-        txt(svg, gx, y1 + 22, m.lbl, { size: 11.5, weight: 600, anchor: 'middle', fill: C.ink });
+        txt(svg, gx, y1 + 22, m.lbl, { size: 12.8, weight: 600, anchor: 'middle', fill: C.ink });
       });
 
       mount('svg-tts', svg);
@@ -1220,28 +1158,28 @@
 
     // Top shared legend
     svg.appendChild(el('line', { x1: 58, y1: 18, x2: 88, y2: 18, stroke: C.cyan, 'stroke-width': 3 }));
-    txt(svg, 96, 22, 'MA1 generates 4, GPT 6.1 Sol selects 1', { size: 12, weight: 600, fill: C.ink });
+    txt(svg, 96, 22, 'MA1 generates 4, GPT 6.1 Sol selects 1', { size: 13.2, weight: 600, fill: C.ink });
     svg.appendChild(el('line', { x1: 378, y1: 18, x2: 408, y2: 18, stroke: C.coral, 'stroke-width': 2.6, 'stroke-dasharray': '7 4' }));
-    txt(svg, 416, 22, 'MA1 generates 1, evaluated directly (Baseline)', { size: 12, fill: C.slate });
+    txt(svg, 416, 22, 'MA1 generates 1, evaluated directly (Baseline)', { size: 13.2, fill: C.slate });
 
     function drawCurvePanel(ox0, ox1, title, yLabel, gptPts, basePts, fmtEnd) {
       const y0 = 66, y1 = 296;
       const xOf = h => ox0 + (h / 12) * (ox1 - ox0);
       const yOf = v => y1 - (v / 100) * (y1 - y0);
 
-      txt(svg, ox0, 48, title, { display: true, size: 13.8, weight: 700, fill: C.ink });
+      txt(svg, ox0, 48, title, { display: true, size: 15.2, weight: 700, fill: C.ink });
 
       for (const v of [0, 20, 40, 60, 80, 100]) {
         const py = yOf(v);
         svg.appendChild(el('line', { x1: ox0, y1: py, x2: ox1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-        txt(svg, ox0 - 8, py + 4, fmtEnd === '%' ? `${v}%` : String(v), { mono: true, size: 10.5, anchor: 'end', fill: C.muted });
+        txt(svg, ox0 - 8, py + 4, fmtEnd === '%' ? `${v}%` : String(v), { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
       }
       for (const h of [0, 2, 4, 6, 8, 10, 12]) {
         const px = xOf(h);
-        txt(svg, px, y1 + 19, `${h}h`, { mono: true, size: 10.5, anchor: 'middle', fill: C.muted });
+        txt(svg, px, y1 + 19, `${h}h`, { mono: true, size: 11.8, anchor: 'middle', fill: C.muted });
       }
       svg.appendChild(el('line', { x1: ox0, y1: y1, x2: ox1, y2: y1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-      txt(svg, (ox0 + ox1) / 2, y1 + 38, 'Cumulative sandbox time per trajectory (hours)', { size: 11, anchor: 'middle', fill: C.slate });
+      txt(svg, (ox0 + ox1) / 2, y1 + 38, 'Cumulative sandbox time per trajectory (hours)', { size: 12.3, anchor: 'middle', fill: C.slate });
 
       // Shaded gain area between curves
       const polyUp = gptPts.map(([h, v]) => `${xOf(h).toFixed(1)},${yOf(v).toFixed(1)}`);
@@ -1263,14 +1201,14 @@
       const bEnd = basePts[basePts.length - 1];
       svg.appendChild(el('circle', { cx: xOf(gEnd[0]), cy: yOf(gEnd[1]), r: 5, fill: C.cyan, stroke: '#ffffff', 'stroke-width': 1.5 }));
       svg.appendChild(el('circle', { cx: xOf(bEnd[0]), cy: yOf(bEnd[1]), r: 4.5, fill: C.coral, stroke: '#ffffff', 'stroke-width': 1.5 }));
-      haloText(svg, xOf(gEnd[0]) - 6, yOf(gEnd[1]) - 11, `${gEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 12.5, weight: 700, anchor: 'end', fill: '#0e6673' });
-      haloText(svg, xOf(bEnd[0]) - 6, yOf(bEnd[1]) + (fmtEnd === '%' ? -11 : 18), `${bEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 12.5, weight: 700, anchor: 'end', fill: C.coral });
+      haloText(svg, xOf(gEnd[0]) - 6, yOf(gEnd[1]) - 11, `${gEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 13.7, weight: 700, anchor: 'end', fill: '#0e6673' });
+      haloText(svg, xOf(bEnd[0]) - 6, yOf(bEnd[1]) + (fmtEnd === '%' ? -11 : 18), `${bEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 13.7, weight: 700, anchor: 'end', fill: C.coral });
     }
 
     drawCurvePanel(58, 434, 'Cumulative Valid Evaluation Rate', '%', stats.mle_lite_tts.valid_rate.gpt, stats.mle_lite_tts.valid_rate.baseline, '%');
     drawCurvePanel(510, 892, 'Best Validation Score Percentile (22 tasks)', 'pct', stats.mle_lite_tts.best_percentile.gpt, stats.mle_lite_tts.best_percentile.baseline, '');
 
-    txt(svg, 58, H - 10, '22 tasks × 3 trajectories (66 total) under identical 12h sandbox budgets. Valid nodes return a finite validation score; missing scores count as 0.', { size: 10.6, fill: C.muted });
+    txt(svg, 58, H - 10, '22 tasks × 3 trajectories (66 total) under identical 12h sandbox budgets. Valid nodes return a finite validation score; missing scores count as 0.', { size: 11.9, fill: C.muted });
     mount('svg-tts', svg);
   }
 
@@ -1316,7 +1254,6 @@
   // Render all 12 figures on load
   renderTrends('time');
   renderTaxonomy();
-  renderIsolation();
   renderLeaderboard();
   renderHeatmap('domains');
   renderRuntimeScatter();
