@@ -188,7 +188,8 @@
             </figure>
 
             <div class="prose">
-              <p>Zooming out to all 510 pairs, three configurations form the empirical accuracy–latency Pareto frontier: Claude Opus 5.5 high (10.63 min, 49.15%), Gemini 4 Argon (15.48 min, 52.03%), and GPT 6.1 Sol xhigh (20.21 min, 55.42%). By comparison, GPT 6.1 Terra averages 79.4 minutes across the full release once archive retries and queueing are included.</p>
+              <p>This asymmetry is the core reason AI4AI RewardBench exists. When a real experiment consumes hours or days of GPU time while pre-execution screening takes minutes, an automated research loop does not need a perfect oracle to see real leverage: every point of accuracy gained in those few minutes preempts dead-end runs and multiplies how many promising ideas a fixed compute budget can test.</p>
+              <p>At the same time, accuracy without speed misses half the equation—a model that deliberates longer than the sandbox takes to run the candidate defeats the purpose of screening. Zooming out to all 510 pairs, three configurations form the empirical accuracy–latency Pareto frontier: Claude Opus 5.5 high (10.63 min, 49.15%), Gemini 4 Argon (15.48 min, 52.03%), and GPT 6.1 Sol xhigh (20.21 min, 55.42%), whereas GPT 6.1 Terra averages 79.4 minutes once archive retries and queueing are included. Measuring accuracy and latency side by side turns the benchmark into a direct test of how reliably—and how fast—a model can anticipate expensive real-world outcomes before committing compute.</p>
             </div>
 
             <figure class="blog-fig" id="fig-pareto">
