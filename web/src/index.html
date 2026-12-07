@@ -3,16 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Can AI recognize the better research idea? Explore 510 algorithmic preference pairs, four task categories, 30 source benchmarks, and ten model configurations in AI4AI RewardBench.">
-  <meta property="og:title" content="AI4AI RewardBench — Better judgment. Better research.">
-  <meta property="og:description" content="510 pairs. Four task categories. Two ways to judge. An evidence-grounded benchmark for AI research decisions.">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="AI4AI RewardBench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 510 pairs from 30 benchmarks, ten model configurations.">
+  <meta property="og:title" content="AI4AI RewardBench">
+  <meta property="og:description" content="Can a model tell which candidate solution will win before it runs? 510 pairs from 30 AI-for-AI benchmarks, ten model configurations, scored against measured results.">
   <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
   <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/og-image.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <title>AI4AI RewardBench — Better judgment. Better research.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+  <title>AI4AI RewardBench</title>
   <style>/* INLINE_STYLES */</style>
 </head>
 <body>
@@ -26,42 +34,45 @@
       </svg>
       <span>AI4AI<span class="wordmark-sub"> / RewardBench</span></span>
     </a>
-    <nav aria-label="Main navigation">
-      <a href="#protocol" data-nav="protocol">Method</a>
+    <nav id="site-nav" aria-label="Main navigation">
       <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
+      <a href="#findings" data-nav="findings">Findings</a>
+      <a href="#protocol" data-nav="protocol">Method</a>
       <a href="#runtime" data-nav="runtime">Runtime</a>
       <a href="#dataset" data-nav="dataset">Collection</a>
-      <a href="#explorer" data-nav="explorer">Explore</a>
+      <a href="#explorer" data-nav="explorer">Cases</a>
       <a href="blog/">Blog</a>
     </nav>
     <a class="nav-github" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">
       <span>GitHub</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main id="main">
     <!-- 00 / HERO -->
-    <section class="hero dark" id="top">
+    <section class="hero" id="top">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="wrap hero-main">
         <div class="hero-copy">
           <div class="eyebrow">
             <i class="node pulse" aria-hidden="true"></i>
-            <span>AI FOR AI REWARD BENCHMARK</span>
+            <span>AI4AI REWARDBENCH</span>
             <span class="version-pill">510-PAIR RELEASE</span>
           </div>
-          <h1>Better judgment.<br><span class="h1-accent">Better research.</span></h1>
-          <p class="hero-lead">How does AI judge AI research?</p>
-          <p class="hero-description">AI for AI (AI4AI) puts models to work on kernel optimization, ML engineering, scientific discovery, and training algorithms. Each task calls for choosing a promising approach under specific goals and resource constraints.</p>
-          <p class="hero-description">RewardBench tests models’ research preferences across these tasks using existing agent artifacts and evidence—without rerunning heavyweight training or GPU experiments.</p>
+          <h1>Can a model judge AI research before it runs?</h1>
+          <p class="hero-lead">AI4AI RewardBench gives a model two candidate solutions to the same research task and asks which will perform better. It cannot run either one. Its answer is scored against the result measured in the sandbox.</p>
+          <p class="hero-description">The 510 pairs come from real agent runs on 30 public AI-for-AI benchmarks, covering kernel optimization, ML engineering, model training and mathematical optimization. Each pair includes the task, its resource budget and the research state at the time.</p>
           <div class="hero-actions">
             <a href="#leaderboard" class="button primary">
-              <span>Explore the leaderboard</span>
+              <span>Leaderboard</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a href="blog/" class="button outline-dark">
-              <span>Read the technical blog</span>
+              <span>Read the blog post</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -121,7 +132,7 @@
             <strong>A <em>/</em> B <em>/</em> tie</strong>
           </div>
 
-          <p class="figure-caption">Same task. Different approaches. A decision worth getting right.</p>
+          <p class="figure-caption">The judge sees the task context and both candidates, but no execution results.</p>
         </div>
       </div>
 
@@ -142,85 +153,23 @@
           <strong data-count="2">2</strong>
           <span>evaluation modes</span>
         </div>
-        <a class="stat-cta" href="#dataset" aria-label="Discover the dataset">
-          <span>DISCOVER THE COLLECTION</span>
-          <span class="cta-arrow" aria-hidden="true">↓</span>
-        </a>
-      </div>
-      <div class="the-edge"></div>
-    </section>
-
-    <!-- 01 / MEASUREMENT & METHOD -->
-    <section id="protocol" class="section surface protocol-section">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow"><span class="idx">01</span> MEASUREMENT &amp; METHOD</p>
-            <h2>A score needs a protocol.</h2>
-          </div>
-          <p>Each pair has a reference label from a recorded experiment. Accuracy measures how often a judge agrees with that label.</p>
-        </div>
-
-        <div class="protocol-grid">
-          <div class="metric-card">
-            <div class="metric-card-top">
-              <p class="tiny-label">PRIMARY METRIC</p>
-              <span class="mono-tag">EQUAL PAIR WEIGHT</span>
-            </div>
-            <h3>Question-weighted<br>preference accuracy</h3>
-            <div class="formula-box" aria-label="Accuracy equals one over N times the sum of correct judgments divided by accepted repeats per question">
-              <span class="formula-var">Acc</span>
-              <span class="formula-eq">=</span>
-              <span class="formula-frac-lead">1 / N</span>
-              <span class="formula-sigma">∑</span>
-              <span class="fraction">
-                <span>correct judgments<sub>q</sub></span>
-                <span>scored repeats<sub>q</sub></span>
-              </span>
-            </div>
-            <p class="metric-desc">The judge compares two candidates under the task’s decision rule. Each pair contributes the fraction of its scored answers that match the reference label.</p>
-            <div class="protocol-chips">
-              <span>N = 510 pairs</span>
-              <span>Fixed A/B order</span>
-              <span>Reference labels withheld</span>
-            </div>
-          </div>
-
-          <div class="protocol-details">
-            <details open>
-              <summary><span class="q-num">01</span><span class="q-title">What do these results establish?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>The 510 pairs come from 30 source benchmarks. Each pair passed review and has scored answers from all 11 historical configurations. This release displays ten of those configurations, including Sol at xhigh effort.</p>
-            </details>
-            <details>
-              <summary><span class="q-num">02</span><span class="q-title">How are the two modes evaluated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>On 179 Reasoning pairs, the judge receives the public materials inline. On 331 Agent pairs, it can inspect files with read-only tools. Both modes use fixed A/B order and withhold the reference label. Sol uses xhigh reasoning effort and Opus 5.5 uses high.</p>
-            </details>
-            <details>
-              <summary><span class="q-num">03</span><span class="q-title">Which runs are compared?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>Golden2 contributes 91 pairs with three scheduled answers each. Golden3 contributes 419 pairs with one answer each. For Claude Sonnet 5.5 on AAB15-P016, repeat 2 was filtered and the other two answers are scored. The ten configurations have 6,919 scored answers across 6,920 scheduled answers.</p>
-            </details>
-            <details>
-              <summary><span class="q-num">04</span><span class="q-title">How are the category scores calculated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>Each pair belongs to one of four categories. Select a category to average the pair scores within it. The Agent and Reasoning filters narrow that same set. Overall accuracy weights each pair equally across all categories.</p>
-            </details>
-            <details>
-              <summary><span class="q-num">05</span><span class="q-title">What are the known limitations?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>Pair selection used historical model results. Pairs for which every recorded answer was correct were removed before selecting the common set. Read the ranking in that context. Effort settings, recovery budgets and the distribution of reference labels also affect interpretation.</p>
-            </details>
-          </div>
+        <div class="stat-cell">
+          <strong data-count="6919">6,919</strong>
+          <span>scored answers</span>
         </div>
       </div>
     </section>
+
 
     <!-- 02 / THE LEADERBOARD -->
-    <section id="leaderboard" class="light section">
+    <section id="leaderboard" class="section board-section">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="idx">02</span> THE LEADERBOARD</p>
-            <h2>How well can AI judge?</h2>
+            <p class="eyebrow">LEADERBOARD</p>
+            <h2>Accuracy by model configuration</h2>
           </div>
-          <a class="text-link" href="#runtime">Compare time costs <span aria-hidden="true">↓</span></a>
+          <p>Ten configurations on 510 pairs. Select a category or mode to filter, or a row to see scores by source benchmark.</p>
         </div>
 
         <div class="board-categories" id="board-categories" role="group" aria-label="Leaderboard category"></div>
@@ -306,16 +255,143 @@
       </div>
     </section>
 
-    <!-- 03 / REAL EXPERIMENT TIME VS JUDGMENT TIME -->
-    <section id="runtime" class="dark section runtime-section" aria-labelledby="runtime-heading">
-      <div class="the-edge"></div>
+    <!-- MAIN RESULTS -->
+    <section class="section results-strip" id="findings" aria-labelledby="findings-heading">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="idx">03</span> SELECTED TYPICAL BENCHMARKS</p>
-            <h2 id="runtime-heading">Real experiment time vs.<br>Judgment time</h2>
+            <p class="eyebrow">FINDINGS</p>
+            <h2 id="findings-heading">What the results show</h2>
           </div>
-          <p>Compare running one candidate with judging its A/B pair. Four models made 448 judgments on 44 pairs across 12 benchmarks, six from the earlier 135-pair study and six from the 510-pair release.</p>
+          <p>Four results from 6,919 scored answers. The blog post covers each one in detail, with traces and ablations.</p>
+        </div>
+        <div class="results-grid">
+          <div class="result-item">
+            <span class="result-value">55.4%</span>
+            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Best model</span><span class="rv-t"><i style="width:55.4%"></i></span><span class="rv-v">55.4</span></div><div class="rv-row"><span class="rv-l">Random A/B</span><span class="rv-t"><i style="width:43.7%"></i></span><span class="rv-v">43.7</span></div></div>
+            <p><strong>Highest accuracy</strong>, GPT 6.1 Sol (xhigh). Picking A or B at random gives 43.7%.</p>
+          </div>
+          <div class="result-item">
+            <span class="result-value">49.1%</span>
+            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Agent best</span><span class="rv-t"><i style="width:49.1%"></i></span><span class="rv-v">49.1</span></div><div class="rv-row"><span class="rv-l">Reasoning best</span><span class="rv-t"><i style="width:67.0%"></i></span><span class="rv-v">67.0</span></div></div>
+            <p><strong>Best score on Agent-mode pairs</strong>, where the model reads a repository with read-only tools. All ten configurations are below 50%.</p>
+          </div>
+          <div class="result-item">
+            <span class="result-value">52.2%</span>
+            <div class="rviz" aria-hidden="true"><div class="rv-row"><span class="rv-l">Stated conf.</span><span class="rv-t"><i style="width:90%"></i></span><span class="rv-v">90</span></div><div class="rv-row on"><span class="rv-l">Actual</span><span class="rv-t"><i style="width:52.2%"></i></span><span class="rv-v">52.2</span></div></div>
+            <p><strong>Accuracy of answers given with ≥90% confidence</strong> (521 answers).</p>
+          </div>
+          <div class="result-item">
+            <span class="result-value">3.1–153×</span>
+            <div class="rviz rv-log" aria-hidden="true"><div class="rv-axis"><span class="rv-range" style="left:16.4%;width:56.4%"></span><i style="left:0"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100%"></i></div><div class="rv-ticks"><span style="left:0">1×</span><span style="left:33.33%">10×</span><span style="left:66.67%">100×</span><span style="left:100%">1000×</span></div></div>
+            <p><strong>Judgment speed relative to running one candidate</strong>, on 12 long-running benchmarks (Claude Opus 5.5 high).</p>
+          </div>
+        </div>
+        <p class="results-note">Pairs that every model had answered correctly in earlier runs were removed during curation, which lowers scores overall. See the <a href="#protocol">method notes</a> and the limitations section of the <a href="blog/#limitations">blog post</a>.</p>
+      </div>
+    </section>
+
+    <!-- HOW A PAIR IS BUILT -->
+    <section class="section build-section" id="construction" aria-labelledby="construction-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CONSTRUCTION</p>
+            <h2 id="construction-heading">How a pair is built</h2>
+          </div>
+          <p>Every pair is taken from a real agent run, judged without execution, and scored against a result that was measured before the model saw it.</p>
+        </div>
+        <div class="build-grid">
+          <article class="build-panel">
+            <div class="build-figure"><svg class="ill" viewBox="0 0 360 260" role="img" aria-label="Agent runs stored as bench, task, run and unit layers, each linked to a measured score" xmlns="http://www.w3.org/2000/svg"><polygon class="ill-strong ill-face" points="142.0,52.0 231.2,103.5 142.0,155.0 52.8,103.5"/><line class="ill-faint" x1="164.3" y1="64.9" x2="75.1" y2="116.4"/><line class="ill-faint" x1="119.7" y1="64.9" x2="208.9" y2="116.4"/><line class="ill-faint" x1="186.6" y1="77.8" x2="97.4" y2="129.3"/><line class="ill-faint" x1="97.4" y1="77.8" x2="186.6" y2="129.3"/><line class="ill-faint" x1="208.9" y1="90.6" x2="119.7" y2="142.2"/><line class="ill-faint" x1="75.1" y1="90.6" x2="164.3" y2="142.2"/><line class="ill-faint" x1="235.2" y1="103.5" x2="290" y2="103.5"/><circle class="ill-dot" cx="231.2" cy="103.5" r="2"/><text class="ill-label" x="296" y="107.0">BENCH</text><polygon class="ill-line ill-face" points="142.0,94.6 215.7,137.1 142.0,179.7 68.3,137.1"/><line class="ill-faint" x1="219.7" y1="137.1" x2="290" y2="137.1"/><circle class="ill-dot" cx="215.7" cy="137.1" r="2"/><text class="ill-label" x="296" y="140.6">TASK</text><polygon class="ill-line ill-face" points="142.0,137.1 200.2,170.7 142.0,204.3 83.8,170.7"/><line class="ill-faint" x1="204.2" y1="170.7" x2="290" y2="170.7"/><circle class="ill-dot" cx="200.2" cy="170.7" r="2"/><text class="ill-label" x="296" y="174.2">RUN</text><polygon class="ill-accent ill-face" points="142.0,179.7 184.7,204.3 142.0,229.0 99.3,204.3"/><line class="ill-faint" x1="188.7" y1="204.3" x2="290" y2="204.3"/><circle class="ill-dot" cx="184.7" cy="204.3" r="2"/><text class="ill-label" x="296" y="207.8">UNIT</text><line class="ill-faint ill-dash" x1="142.0" y1="52.0" x2="142.0" y2="152.8"/><line class="ill-faint ill-dash" x1="142.0" y1="155.0" x2="142.0" y2="255.8"/><line class="ill-accent" x1="142.0" y1="204.3" x2="142.0" y2="236"/><circle class="ill-accent-fill" cx="142.0" cy="238" r="3"/><text class="ill-label" x="152.0" y="241">MEASURED SCORE</text></svg></div>
+            <span class="build-step">01</span>
+            <h3>Real agent runs</h3>
+            <p>Candidates come from agent trajectories on 30 public AI-for-AI benchmarks. Each is stored as Bench → Task → Run → Unit and linked to the score it received in its sandbox.</p>
+          </article>
+          <article class="build-panel">
+            <div class="build-figure"><svg class="ill" viewBox="0 0 360 260" role="img" aria-label="Two candidates converge on a judge that inspects evidence with read-only tools and answers A, B or tie" xmlns="http://www.w3.org/2000/svg"><line class="ill-grid" x1="30" y1="14" x2="30" y2="222"/><line class="ill-grid" x1="60" y1="14" x2="60" y2="222"/><line class="ill-grid" x1="90" y1="14" x2="90" y2="222"/><line class="ill-grid" x1="120" y1="14" x2="120" y2="222"/><line class="ill-grid" x1="150" y1="14" x2="150" y2="222"/><line class="ill-grid" x1="180" y1="14" x2="180" y2="222"/><line class="ill-grid" x1="210" y1="14" x2="210" y2="222"/><line class="ill-grid" x1="240" y1="14" x2="240" y2="222"/><line class="ill-grid" x1="270" y1="14" x2="270" y2="222"/><line class="ill-grid" x1="300" y1="14" x2="300" y2="222"/><line class="ill-grid" x1="330" y1="14" x2="330" y2="222"/><line class="ill-grid" x1="20" y1="28" x2="340" y2="28"/><line class="ill-grid" x1="20" y1="58" x2="340" y2="58"/><line class="ill-grid" x1="20" y1="88" x2="340" y2="88"/><line class="ill-grid" x1="20" y1="118" x2="340" y2="118"/><line class="ill-grid" x1="20" y1="148" x2="340" y2="148"/><line class="ill-grid" x1="20" y1="178" x2="340" y2="178"/><line class="ill-grid" x1="20" y1="208" x2="340" y2="208"/><circle class="ill-line ill-face" cx="180" cy="118" r="26"/><circle class="ill-faint ill-face" cx="180" cy="118" r="52"/><circle class="ill-faint ill-dash ill-face" cx="180" cy="118" r="80"/><circle class="ill-faint ill-face" cx="180" cy="118" r="108"/><line class="ill-strong" x1="64" y1="178" x2="180" y2="118"/><circle class="ill-node" cx="64" cy="178" r="7"/><circle class="ill-dot" cx="64" cy="178" r="2.2"/><text class="ill-label ill-mid" x="64" y="200">A</text><line class="ill-strong" x1="296" y1="178" x2="180" y2="118"/><circle class="ill-node" cx="296" cy="178" r="7"/><circle class="ill-dot" cx="296" cy="178" r="2.2"/><text class="ill-label ill-mid" x="296" y="200">B</text><circle class="ill-node" cx="140.2" cy="84.6" r="4"/><circle class="ill-node" cx="180.0" cy="66.0" r="4"/><circle class="ill-node" cx="219.8" cy="84.6" r="4"/><circle class="ill-accent ill-face ill-pulse" cx="180" cy="118" r="12"/><line class="ill-accent" x1="160" y1="118" x2="200" y2="118"/><line class="ill-accent" x1="180" y1="98" x2="180" y2="138"/><circle class="ill-accent-fill" cx="180" cy="118" r="3.2"/><text class="ill-label ill-mid" x="180" y="54">READ-ONLY TOOLS</text><text class="ill-label ill-mid ill-accent-text" x="180" y="246">A / B / TIE</text><line class="ill-accent ill-dash" x1="180" y1="138" x2="180" y2="232"/></svg></div>
+            <span class="build-step">02</span>
+            <h3>Judged without execution</h3>
+            <p>The model sees the task, the budget, the research state and both candidates, and cannot run code. In Agent mode it explores the repository with six read-only tools.</p>
+          </article>
+          <article class="build-panel">
+            <div class="build-figure"><svg class="ill" viewBox="0 0 360 260" role="img" aria-label="Measured results kept in a sealed box until the answer is submitted, then used to score it" xmlns="http://www.w3.org/2000/svg"><line class="ill-line" x1="132.0" y1="86.0" x2="225.5" y2="140.0"/><line class="ill-strong" x1="132.0" y1="30.0" x2="225.5" y2="84.0"/><line class="ill-faint" x1="132.0" y1="86.0" x2="132.0" y2="30.0"/><line class="ill-line" x1="225.5" y1="140.0" x2="132.0" y2="194.0"/><line class="ill-strong" x1="225.5" y1="84.0" x2="132.0" y2="138.0"/><line class="ill-line" x1="225.5" y1="140.0" x2="225.5" y2="84.0"/><line class="ill-line" x1="132.0" y1="194.0" x2="38.5" y2="140.0"/><line class="ill-strong" x1="132.0" y1="138.0" x2="38.5" y2="84.0"/><line class="ill-line" x1="132.0" y1="194.0" x2="132.0" y2="138.0"/><line class="ill-line" x1="38.5" y1="140.0" x2="132.0" y2="86.0"/><line class="ill-strong" x1="38.5" y1="84.0" x2="132.0" y2="30.0"/><line class="ill-line" x1="38.5" y1="140.0" x2="38.5" y2="84.0"/><line class="ill-accent ill-dash" x1="132.0" y1="22.0" x2="225.5" y2="76.0"/><line class="ill-accent ill-dash" x1="225.5" y1="76.0" x2="132.0" y2="130.0"/><circle class="ill-dot ill-dot-soft" cx="132.0" cy="96.0" r="1.8"/><circle class="ill-accent-fill" cx="112.9" cy="107.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="93.9" cy="118.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="74.8" cy="129.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="55.8" cy="140.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="107.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="132.0" cy="118.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="112.9" cy="129.0" r="1.8"/><circle class="ill-accent-fill" cx="93.9" cy="140.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="74.8" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="170.1" cy="118.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="129.0" r="1.8"/><circle class="ill-accent-fill" cx="132.0" cy="140.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="112.9" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="93.9" cy="162.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="189.2" cy="129.0" r="1.8"/><circle class="ill-accent-fill" cx="170.1" cy="140.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="132.0" cy="162.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="112.9" cy="173.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="208.2" cy="140.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="189.2" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="170.1" cy="162.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="173.0" r="1.8"/><circle class="ill-accent-fill" cx="132.0" cy="184.0" r="2.8"/><line class="ill-grid" x1="132.0" y1="96.0" x2="55.8" y2="140.0"/><line class="ill-grid" x1="132.0" y1="96.0" x2="208.2" y2="140.0"/><line class="ill-grid" x1="151.1" y1="107.0" x2="74.8" y2="151.0"/><line class="ill-grid" x1="112.9" y1="107.0" x2="189.2" y2="151.0"/><line class="ill-grid" x1="170.1" y1="118.0" x2="93.9" y2="162.0"/><line class="ill-grid" x1="93.9" y1="118.0" x2="170.1" y2="162.0"/><line class="ill-grid" x1="189.2" y1="129.0" x2="112.9" y2="173.0"/><line class="ill-grid" x1="74.8" y1="129.0" x2="151.1" y2="173.0"/><line class="ill-grid" x1="208.2" y1="140.0" x2="132.0" y2="184.0"/><line class="ill-grid" x1="55.8" y1="140.0" x2="132.0" y2="184.0"/><path class="ill-strong ill-dash ill-face" d="M174.4,141.5 C214.4,141.5 270.0,156.0 300.0,184.0"/><circle class="ill-node" cx="300" cy="196" r="11"/><path class="ill-accent ill-face" d="M295,196 l3.5,3.5 l6.5,-7"/><text class="ill-label ill-mid" x="300" y="224">SCORED</text><text class="ill-label ill-mid ill-accent-text" x="132.0" y="10.0">SEALED</text></svg></div>
+            <span class="build-step">03</span>
+            <h3>Scored against sealed results</h3>
+            <p>Measured results stay sealed until the model answers A, B or tie. The 510 pairs passed rubric audits and manual review across four research categories.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / MEASUREMENT & METHOD -->
+    <section id="protocol" class="section surface protocol-section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">METHOD</p>
+            <h2>How the score is computed</h2>
+          </div>
+          <p>Each pair has a reference label from a recorded experiment. Accuracy is the share of answers that match it, averaged so that every pair counts equally.</p>
+        </div>
+
+        <div class="protocol-grid">
+          <div class="metric-card">
+            <div class="metric-card-top">
+              <p class="tiny-label">PRIMARY METRIC</p>
+              <span class="mono-tag">EQUAL PAIR WEIGHT</span>
+            </div>
+            <h3>Question-weighted<br>preference accuracy</h3>
+            <div class="formula-box math" role="img" aria-label="Accuracy equals one over N times the sum over pairs q of correct judgments c q divided by scored repeats r q">
+              <span class="mi">Acc</span><span class="mo">=</span>
+              <span class="mfrac"><span>1</span><span><i>N</i></span></span>
+              <span class="msum"><span class="lim"><i>N</i></span><span class="sig">∑</span><span class="lim"><i>q</i>=1</span></span>
+              <span class="mfrac"><span><i>c</i><sub><i>q</i></sub></span><span><i>r</i><sub><i>q</i></sub></span></span>
+            </div>
+            <p class="formula-legend"><span><i>c<sub>q</sub></i> correct judgments on pair <i>q</i></span><span><i>r<sub>q</sub></i> scored repeats of pair <i>q</i></span></p>
+            <p class="metric-desc">The judge compares two candidates under the task’s decision rule. Each pair contributes the fraction of its scored answers that match the reference label.</p>
+            <div class="protocol-chips">
+              <span>N = 510 pairs</span>
+              <span>Fixed A/B order</span>
+              <span>Reference labels withheld</span>
+            </div>
+          </div>
+
+          <div class="protocol-details">
+            <details open>
+              <summary><span class="q-num">01</span><span class="q-title">What do these results establish?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>The 510 pairs come from 30 source benchmarks. Each pair passed review and has scored answers from all 11 historical configurations. This release displays ten of those configurations, including Sol at xhigh effort.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">02</span><span class="q-title">How are the two modes evaluated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>On 179 Reasoning pairs, the judge receives the public materials inline. On 331 Agent pairs, it can inspect files with read-only tools. Both modes use fixed A/B order and withhold the reference label. Sol uses xhigh reasoning effort and Opus 5.5 uses high.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">03</span><span class="q-title">Which runs are compared?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Golden2 contributes 91 pairs with three scheduled answers each. Golden3 contributes 419 pairs with one answer each. For Claude Sonnet 5.5 on AAB15-P016, repeat 2 was filtered and the other two answers are scored. The ten configurations have 6,919 scored answers across 6,920 scheduled answers.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">04</span><span class="q-title">How are the category scores calculated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Each pair belongs to one of four categories. Select a category to average the pair scores within it. The Agent and Reasoning filters narrow that same set. Overall accuracy weights each pair equally across all categories.</p>
+            </details>
+            <details>
+              <summary><span class="q-num">05</span><span class="q-title">What are the known limitations?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <p>Pair selection used historical model results. Pairs for which every recorded answer was correct were removed before selecting the common set. Read the ranking in that context. Effort settings, recovery budgets and the distribution of reference labels also affect interpretation.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / REAL EXPERIMENT TIME VS JUDGMENT TIME -->
+    <section id="runtime" class="section runtime-section" aria-labelledby="runtime-heading">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RUNTIME</p>
+            <h2 id="runtime-heading">Experiment time and judgment time</h2>
+          </div>
+          <p>Time to run one candidate compared with time to judge the pair. Four models, 448 judgments, 44 pairs from 12 long-running benchmarks: six from the earlier 135-pair study and six from the 510-pair release.</p>
         </div>
 
         <div class="runtime-toolbar">
@@ -360,10 +436,10 @@
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="idx">04</span> THE COLLECTION</p>
-            <h2>Explore the collection.</h2>
+            <p class="eyebrow">COLLECTION</p>
+            <h2>Where the pairs come from</h2>
           </div>
-          <p id="collection-intro">Select a technical category to explore its source benchmarks.</p>
+          <p id="collection-intro">Select a category to see its source benchmarks.</p>
         </div>
 
         <div class="collection-grid">
@@ -387,15 +463,14 @@
     </section>
 
     <!-- 05 / CASE STUDY & TASK CATALOG -->
-    <section id="explorer" class="dark section explorer-section">
-      <div class="the-edge"></div>
+    <section id="explorer" class="section explorer-section">
       <div class="wrap">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="idx">05</span> INSIDE THE BENCHMARK</p>
-            <h2>Follow the evidence.</h2>
+            <p class="eyebrow">CASES AND TASKS</p>
+            <h2>Case studies and task catalog</h2>
           </div>
-          <p>Inspect full model explanations, tool-use trajectories, and source summaries—or search all 135 benchmark pairs.</p>
+          <p>Full model explanations and tool-use traces for three cases, and a searchable catalog of the 135 pairs in the earlier release.</p>
         </div>
 
         <div class="explorer-tabs" role="group" aria-label="Explorer view">
@@ -450,21 +525,35 @@
     </section>
   </main>
 
-  <footer class="dark">
-    <div class="the-edge"></div>
-    <div class="wrap footer-main">
-      <div>
-        <a href="#top" class="footer-title">AI4AI RewardBench <span aria-hidden="true">↗</span></a>
-        <p>510-pair leaderboard and collection. The case studies and task catalog cover the earlier 135-pair release.</p>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>AI4AI RewardBench</span></a>
+        <p>Leaderboard and collection: 510-pair release. Case studies and task catalog: the earlier 135-pair release.</p>
       </div>
-      <div class="footer-links">
-        <a href="blog/">Technical blog →</a>
-        <a href="public-release-510.json" download>510-pair results ↓</a>
-        <a href="public-tasks.json" download>Archived task details ↓</a>
-        <a href="public-benchmark.json" download>135-pair scores &amp; resources ↓</a>
-        <a href="public-cases.json" download>Curated cases ↓</a>
-        <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">Source code ↗</a>
-      </div>
+      <nav class="footer-col" aria-label="Project">
+        <p class="footer-h">Project</p>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#findings">Findings</a>
+        <a href="#protocol">Method</a>
+        <a href="blog/">Blog post</a>
+      </nav>
+      <nav class="footer-col" aria-label="Data">
+        <p class="footer-h">Data</p>
+        <a href="public-release-510.json" download>510-pair results</a>
+        <a href="public-tasks.json" download>Archived task details</a>
+        <a href="public-benchmark.json" download>135-pair scores &amp; resources</a>
+        <a href="public-cases.json" download>Curated cases</a>
+      </nav>
+      <nav class="footer-col" aria-label="Code">
+        <p class="footer-h">Code</p>
+        <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="protocol.md">Protocol notes</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <span>510-pair release · December 2026</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 

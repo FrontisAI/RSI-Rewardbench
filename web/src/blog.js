@@ -8,30 +8,30 @@
   const NS = 'http://www.w3.org/2000/svg';
 
   const C = {
-    ink: '#0b0e11',
-    slate: '#374151',
-    muted: '#5c6672',
-    grid: '#e5ebf0',
-    gridSoft: '#f1f4f7',
-    border: '#d9e0e7',
-    surface: '#f5f7f9',
-    cyan: '#0099aa',
-    cyanBright: '#00c1d4',
-    cyanSoft: '#e4f7f9',
-    cobalt: '#2563eb',
-    cobaltSoft: '#e8f0fe',
-    emerald: '#059669',
-    emeraldSoft: '#e6f7ef',
-    coral: '#e05a3a',
-    coralSoft: '#fdeee9',
-    amber: '#d97706',
-    amberSoft: '#fef4e4',
-    violet: '#7c3aed',
-    violetSoft: '#f1ebfe',
+    ink: '#14171a',
+    slate: '#3a4148',
+    muted: '#6b737c',
+    grid: '#ecebe6',
+    gridSoft: '#f4f3ef',
+    border: '#e3e1da',
+    surface: '#f6f5f1',
+    cyan: '#0e97a6',
+    cyanBright: '#3fb7c3',
+    cyanSoft: '#e7f4f5',
+    cobalt: '#3f5873',
+    cobaltSoft: '#eceff3',
+    emerald: '#0a717c',
+    emeraldSoft: '#e7f2f3',
+    coral: '#c8553d',
+    coralSoft: '#f8ebe6',
+    amber: '#a87b3d',
+    amberSoft: '#f6efe4',
+    violet: '#8a94a0',
+    violetSoft: '#f0f1f2',
   };
 
   const FONT_UI = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
-  const FONT_DISP = "'Space Grotesk', 'Inter', sans-serif";
+  const FONT_DISP = "'Inter Tight', 'Inter', sans-serif";
   const FONT_MONO = "'JetBrains Mono', ui-monospace, monospace";
 
   function el(tag, attrs = {}, text = null) {
@@ -242,7 +242,7 @@
     const svg = makeSvg(W, H, `AI4AI benchmark ${tab} escalation 2023 to 2026`);
     const defs = svg.appendChild(el('defs'));
     const grad = defs.appendChild(el('linearGradient', { id: `tg-${tab}`, x1: '0%', y1: '0%', x2: '0%', y2: '100%' }));
-    grad.appendChild(el('stop', { offset: '0%', 'stop-color': C.coral, 'stop-opacity': '0.20' }));
+    grad.appendChild(el('stop', { offset: '0%', 'stop-color': C.coral, 'stop-opacity': '0.10' }));
     grad.appendChild(el('stop', { offset: '100%', 'stop-color': C.coral, 'stop-opacity': '0.01' }));
 
     const pad = { l: 64, r: 28, t: 38, b: 56 };
@@ -279,19 +279,19 @@
     // J-curve area + line
     const coords = spec.curvePts.map(([cx, cy]) => [xOf(cx), yOf(cy)]);
     const curveD = smoothPath(coords);
-    svg.appendChild(el('path', { d: `${curveD} L ${coords[coords.length - 1][0].toFixed(1)} ${gy1} L ${coords[0][0].toFixed(1)} ${gy1} Z`, fill: `url(#tg-${tab})` }));
-    svg.appendChild(el('path', { d: curveD, fill: 'none', stroke: C.coral, 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.9 }));
+    svg.appendChild(el('path', { class: 'a-fade', style: '--i:6', d: `${curveD} L ${coords[coords.length - 1][0].toFixed(1)} ${gy1} L ${coords[0][0].toFixed(1)} ${gy1} Z`, fill: `url(#tg-${tab})` }));
+    svg.appendChild(el('path', { class: 'a-draw', pathLength: 1, d: curveD, fill: 'none', stroke: C.coral, 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: 0.85 }));
 
     // RewardBench ~15m floor line
     if (spec.refY) {
       const ry = yOf(spec.refY);
       svg.appendChild(el('line', { x1: gx0, y1: ry, x2: gx1, y2: ry, stroke: C.emerald, 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }));
-      haloText(svg, xOf(2025.98), ry - 7, spec.refText, { size: 12.8, weight: 700, anchor: 'middle', fill: C.emerald });
+      haloText(svg, xOf(2025.98), ry - 7, spec.refText, { size: 12.8, weight: 600, anchor: 'middle', fill: C.emerald });
     }
 
     // Axes frame
-    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
 
     const pts = TREND_DATA.filter(d => d[spec.key] != null).map(d => ({ ...d, y: d[spec.key] }));
 
@@ -302,7 +302,7 @@
       const cx = xOf(p.x), cy = yOf(p.y);
       const lx = cx + cfg.dx, ly = cy + cfg.dy;
       const tx = cfg.a === 'end' ? lx + 3 : cfg.a === 'start' ? lx - 3 : lx;
-      svg.appendChild(el('line', { x1: cx, y1: cy, x2: tx, y2: ly - 4, stroke: '#b4c0cc', 'stroke-width': 0.9, 'stroke-dasharray': '2 2' }));
+      svg.appendChild(el('line', { x1: cx, y1: cy, x2: tx, y2: ly - 4, stroke: '#c5c2ba', 'stroke-width': 0.9, 'stroke-dasharray': '2 2' }));
     }
 
     // Dots
@@ -310,10 +310,10 @@
       const cx = xOf(p.x), cy = yOf(p.y);
       const isHero = spec.heroes.has(p.id);
       const col = p.tier === 'h100' ? C.coral : C.cyan;
-      const soft = p.tier === 'h100' ? C.coralSoft : C.cyanSoft;
-      if (isHero) svg.appendChild(el('circle', { cx, cy, r: 9.5, fill: col, opacity: 0.16 }));
-      svg.appendChild(el('circle', { cx, cy, r: isHero ? 5.8 : 4.6, fill: soft, stroke: col, 'stroke-width': isHero ? 2.2 : 1.8 }));
-      svg.appendChild(el('circle', { cx, cy, r: 2.2, fill: col }));
+      const dot = el('g', { class: 'a-pop', style: `--i:${pts.indexOf(p)}` });
+      dot.appendChild(el('title', {}, `${p.name}: ${spec.fmt(p.y)}`));
+      dot.appendChild(el('circle', { cx, cy, r: isHero ? 5 : 4, fill: isHero ? col : '#ffffff', stroke: col, 'stroke-width': 1.5 }));
+      svg.appendChild(dot);
     }
 
     // Labels
@@ -325,10 +325,10 @@
       const lx = cx + cfg.dx;
       const ly = Math.max(gy0 + 12, Math.min(gy1 - 4, cy + cfg.dy));
       haloText(svg, lx, ly, cfg.txt, {
-        size: 12.8,
-        weight: isHero ? 700 : 500,
+        size: isHero ? 12.6 : 11.6,
+        weight: isHero ? 600 : 400,
         anchor: cfg.a,
-        fill: isHero && p.tier === 'h100' ? '#b83a1d' : isHero ? '#0e6673' : C.ink,
+        fill: isHero && p.tier === 'h100' ? '#a3432f' : isHero ? '#0a5f68' : C.muted,
       });
     }
 
@@ -346,9 +346,9 @@
     const cats = release510.categories;
     const palette = [
       { main: C.cyan, soft: C.cyanSoft, label: 'ML Algorithm Optimization' },
-      { main: C.coral, soft: C.coralSoft, label: 'Model Training & Weight Optimization' },
-      { main: C.cobalt, soft: C.cobaltSoft, label: 'Operator Implementation & Inference' },
-      { main: C.violet, soft: C.violetSoft, label: 'Mathematical Solving & Control' },
+      { main: C.cobalt, soft: C.cobaltSoft, label: 'Model Training & Weight Optimization' },
+      { main: '#7fb0b8', soft: '#eef5f6', label: 'Operator Implementation & Inference' },
+      { main: '#a39f96', soft: '#f3f2ee', label: 'Mathematical Solving & Control' },
     ];
 
     // Top proportional stacked bar (total = 510)
@@ -364,6 +364,7 @@
         height: bh,
         rx: i === 0 || i === 3 ? 6 : 2,
         fill: col,
+        class: 'a-x', style: `--i:${i * 2}`,
       }));
       txt(svg, curX + segW / 2, by + 23, `${c.pairs} (${Math.round((c.pairs / 510) * 100)}%)`, {
         mono: true, size: 13.2, weight: 600, anchor: 'middle', fill: '#ffffff',
@@ -388,14 +389,14 @@
       // Title (2-line wrap)
       const words = pal.label.split(' ');
       const mid = Math.ceil(words.length / 2);
-      txt(svg, x + 14, cy + 58, words.slice(0, mid).join(' '), { display: true, size: 14.9, weight: 700, fill: C.ink });
-      txt(svg, x + 14, cy + 75, words.slice(mid).join(' '), { display: true, size: 14.9, weight: 700, fill: C.ink });
+      txt(svg, x + 14, cy + 58, words.slice(0, mid).join(' '), { display: true, size: 13.6, weight: 600, fill: C.ink });
+      txt(svg, x + 14, cy + 75, words.slice(mid).join(' '), { display: true, size: 13.6, weight: 600, fill: C.ink });
 
       // Mode split mini bar
       const mbx = x + 14, mby = cy + 90, mbw = cw - 28;
       const agW = (c.modes.agent / c.pairs) * mbw;
       svg.appendChild(el('rect', { x: mbx, y: mby, width: agW, height: 6, rx: 3, fill: pal.main }));
-      svg.appendChild(el('rect', { x: mbx + agW + 2, y: mby, width: Math.max(0, mbw - agW - 2), height: 6, rx: 3, fill: '#cbd5e1' }));
+      svg.appendChild(el('rect', { x: mbx + agW + 2, y: mby, width: Math.max(0, mbw - agW - 2), height: 6, rx: 3, fill: '#d8d5cd' }));
       txt(svg, mbx, mby + 19, `Agent ${c.modes.agent} · Reasoning ${c.modes.reasoning}`, { mono: true, size: 11.4, fill: C.muted });
 
       // Top 4 source benchmarks list
@@ -435,18 +436,18 @@
     const rx0 = 588, rx1 = 890;
     const xR = v => rx0 + ((v - 15) / 65) * (rx1 - rx0);
 
-    txt(svg, lx0, 24, 'Overall 510-Pair Accuracy (95% CI)', { display: true, size: 15.4, weight: 700, fill: C.ink });
-    txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 15.4, weight: 700, fill: C.ink });
+    txt(svg, lx0, 24, 'Overall accuracy, 510 pairs (95% CI)', { display: true, size: 13.6, weight: 600, fill: C.ink });
+    txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 13.6, weight: 600, fill: C.ink });
 
     // Legends
     svg.appendChild(el('rect', { x: lx0, y: 36, width: 12, height: 8, rx: 2, fill: C.cyan }));
-    txt(svg, lx0 + 18, 44, 'Top 3 Pareto Tier', { size: 12.3, fill: C.muted });
-    svg.appendChild(el('line', { x1: lx0 + 135, y1: 40, x2: lx0 + 153, y2: 40, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
-    txt(svg, lx0 + 159, 44, 'A/B random (43.7%)', { size: 12.3, fill: C.muted });
+    txt(svg, lx0 + 18, 44, 'Top 3', { size: 12.3, fill: C.muted });
+    svg.appendChild(el('line', { x1: lx0 + 75, y1: 40, x2: lx0 + 93, y2: 40, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
+    txt(svg, lx0 + 99, 44, 'A/B random (43.7%)', { size: 12.3, fill: C.muted });
 
-    svg.appendChild(el('circle', { cx: rx0 + 6, cy: 40, r: 5, fill: C.coral }));
+    svg.appendChild(el('rect', { x: rx0 + 2.5, y: 36.5, width: 7, height: 7, fill: C.ink, transform: `rotate(45 ${rx0 + 6} 40)` }));
     txt(svg, rx0 + 16, 44, 'Agent (331)', { size: 12.3, fill: C.muted });
-    svg.appendChild(el('circle', { cx: rx0 + 105, cy: 40, r: 5, fill: C.cobalt }));
+    svg.appendChild(el('circle', { cx: rx0 + 105, cy: 40, r: 4.2, fill: '#ffffff', stroke: C.emerald, 'stroke-width': 1.8 }));
     txt(svg, rx0 + 115, 44, 'Reasoning (179)', { size: 12.3, fill: C.muted });
 
     // Grids
@@ -460,10 +461,10 @@
 
     for (const v of [20, 35, 50, 65, 80]) {
       const px = xR(v);
-      svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + 10 * rowH, stroke: v === 50 ? '#cbd5e1' : C.grid, 'stroke-width': v === 50 ? 1.5 : 1, 'stroke-dasharray': v === 50 ? '4 3' : null }));
+      svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + 10 * rowH, stroke: v === 50 ? '#d8d5cd' : C.grid, 'stroke-width': v === 50 ? 1.5 : 1, 'stroke-dasharray': v === 50 ? '4 3' : null }));
       txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: v === 50 ? C.ink : C.muted });
     }
-    haloText(svg, xR(50), top - 11, '50% barrier', { mono: true, size: 11.4, weight: 600, anchor: 'middle', fill: C.coral });
+    haloText(svg, xR(50), top - 11, '50%', { mono: true, size: 11.4, weight: 600, anchor: 'middle', fill: C.slate });
 
     rowsAll.forEach((r, i) => {
       const cy = top + i * rowH + rowH / 2;
@@ -472,34 +473,37 @@
       const ag = rowsAg.get(r.id);
       const re = rowsRe.get(r.id);
       const isTop = i < 3;
+      const g = svg.appendChild(el('g', { class: 'row-g' }));
+      g.appendChild(el('rect', { x: 14, y: top + i * rowH, width: W - 28, height: rowH, fill: 'transparent' }));
 
       if (i % 2 === 1) {
-        svg.appendChild(el('rect', { x: 14, y: top + i * rowH, width: W - 28, height: rowH, fill: '#fafcfd' }));
+        g.appendChild(el('rect', { x: 14, y: top + i * rowH, width: W - 28, height: rowH, fill: '#fbfbf9' }));
       }
 
       // Rank + Model Name
-      txt(svg, 22, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 12.3, weight: 600, fill: isTop ? C.cyan : C.muted });
-      txt(svg, 46, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 13.2, weight: isTop ? 600 : 500, fill: C.ink });
+      txt(g, 22, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 12.3, weight: 600, fill: isTop ? C.cyan : C.muted });
+      txt(g, 46, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 13.2, weight: isTop ? 600 : 500, fill: C.ink });
 
       // Overall bar + CI whisker
-      svg.appendChild(el('rect', {
-        x: lx0, y: cy - 9, width: Math.max(2, xL(acc) - lx0), height: 18, rx: 4,
-        fill: isTop ? C.cyan : '#7c95ad', opacity: isTop ? 0.92 : 0.78,
+      g.appendChild(el('rect', {
+        x: lx0, y: cy - 6, width: Math.max(2, xL(acc) - lx0), height: 12, rx: 2,
+        fill: isTop ? '#7cc8d0' : '#d0d4d8',
+        class: 'a-x', style: `--i:${i}`,
       }));
-      svg.appendChild(el('line', { x1: xL(lo), y1: cy, x2: xL(hi), y2: cy, stroke: C.ink, 'stroke-width': 1.6 }));
-      svg.appendChild(el('line', { x1: xL(lo), y1: cy - 4, x2: xL(lo), y2: cy + 4, stroke: C.ink, 'stroke-width': 1.4 }));
-      svg.appendChild(el('line', { x1: xL(hi), y1: cy - 4, x2: xL(hi), y2: cy + 4, stroke: C.ink, 'stroke-width': 1.4 }));
-      txt(svg, xL(hi) + 7, cy + 4, `${acc.toFixed(1)}%`, { mono: true, size: 12.3, weight: 600, fill: isTop ? '#0e6673' : C.slate });
+      g.appendChild(el('line', { x1: xL(lo), y1: cy, x2: xL(hi), y2: cy, stroke: C.slate, 'stroke-width': 1.1 }));
+      g.appendChild(el('line', { x1: xL(lo), y1: cy - 3.5, x2: xL(lo), y2: cy + 3.5, stroke: C.slate, 'stroke-width': 1.1 }));
+      g.appendChild(el('line', { x1: xL(hi), y1: cy - 3.5, x2: xL(hi), y2: cy + 3.5, stroke: C.slate, 'stroke-width': 1.1 }));
+      txt(g, xL(hi) + 7, cy + 4, `${acc.toFixed(1)}%`, { mono: true, size: 12.3, weight: 600, fill: isTop ? '#0e6673' : C.slate });
 
       // Right dumbbell: Agent vs Reasoning
       const pxAg = xR(ag), pxRe = xR(re);
-      svg.appendChild(el('line', { x1: Math.min(pxAg, pxRe), y1: cy, x2: Math.max(pxAg, pxRe), y2: cy, stroke: '#94a3b8', 'stroke-width': 2.2 }));
-      svg.appendChild(el('circle', { cx: pxAg, cy, r: 5.5, fill: C.coral, stroke: '#ffffff', 'stroke-width': 1.5 }));
-      svg.appendChild(el('circle', { cx: pxRe, cy, r: 5.5, fill: C.cobalt, stroke: '#ffffff', 'stroke-width': 1.5 }));
+      g.appendChild(el('line', { x1: Math.min(pxAg, pxRe), y1: cy, x2: Math.max(pxAg, pxRe), y2: cy, stroke: '#a39f96', 'stroke-width': 1.2, class: 'a-fade', style: `--i:${i + 4}` }));
+      g.appendChild(el('rect', { x: pxAg - 4, y: cy - 4, width: 8, height: 8, fill: C.ink, transform: `rotate(45 ${pxAg} ${cy})`, class: 'a-fade', style: `--i:${i + 4}` }));
+      g.appendChild(el('circle', { cx: pxRe, cy, r: 4.4, fill: '#ffffff', stroke: C.emerald, 'stroke-width': 1.8, class: 'a-fade', style: `--i:${i + 4}` }));
 
       const agLeft = pxAg <= pxRe;
-      txt(svg, agLeft ? pxAg - 9 : pxAg + 9, cy + 4, `${ag.toFixed(1)}`, { mono: true, size: 11.4, anchor: agLeft ? 'end' : 'start', fill: C.coral, weight: 600 });
-      txt(svg, agLeft ? pxRe + 9 : pxRe - 9, cy + 4, `${re.toFixed(1)}`, { mono: true, size: 11.4, anchor: agLeft ? 'start' : 'end', fill: C.cobalt, weight: 600 });
+      txt(g, agLeft ? pxAg - 9 : pxAg + 9, cy + 4, `${ag.toFixed(1)}`, { mono: true, size: 11.4, anchor: agLeft ? 'end' : 'start', fill: C.ink, weight: 600 });
+      txt(g, agLeft ? pxRe + 9 : pxRe - 9, cy + 4, `${re.toFixed(1)}`, { mono: true, size: 11.4, anchor: agLeft ? 'start' : 'end', fill: C.emerald, weight: 600 });
     });
 
     mount('svg-leaderboard', svg);
@@ -520,10 +524,56 @@
     const mid = 43.73;
     if (v >= mid) {
       const t = Math.min(1, (v - mid) / 42);
-      return lerpColor('f3f7f8', '008b99', t);
+      return lerpColor('f6f5f1', '0e97a6', t);
     }
     const t = Math.min(1, (mid - v) / 38);
-    return lerpColor('f3f7f8', 'e05a3a', t);
+    return lerpColor('f6f5f1', 'c8553d', t);
+  }
+
+  // Hover / tap on a heatmap cell: highlight its row and column, show a small readout
+  function attachHeatmapHover(svg, rows, cols, isDom) {
+    const frame = svg.closest('.fig-frame');
+    if (!frame) return;
+    let tip = frame.querySelector('.chart-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'chart-tip';
+      tip.setAttribute('role', 'status');
+      frame.appendChild(tip);
+    }
+    const catName = id => (release510.categories.find(c => c.id === id) || {}).name || id;
+    const clear = () => {
+      svg.classList.remove('hm-active');
+      svg.querySelectorAll('.is-row, .is-col, .is-focus').forEach(n => n.classList.remove('is-row', 'is-col', 'is-focus'));
+      tip.classList.remove('show');
+    };
+    const show = cell => {
+      const r = +cell.dataset.r, c = +cell.dataset.c, v = +cell.dataset.v;
+      svg.classList.add('hm-active');
+      svg.querySelectorAll('.is-row, .is-col, .is-focus').forEach(n => n.classList.remove('is-row', 'is-col', 'is-focus'));
+      svg.querySelectorAll(`[data-r="${r}"]`).forEach(n => n.classList.add('is-row'));
+      svg.querySelectorAll(`[data-c="${c}"]`).forEach(n => n.classList.add('is-col'));
+      cell.classList.add('is-focus');
+      const d = v - 43.73;
+      const col = cols[c];
+      const label = isDom ? catName(col.id) : col.id;
+      tip.innerHTML = `<b>${SHORT_MODEL[rows[r].id] || rows[r].name}</b><span>${label} · ${col.l2.replace('n=', 'n = ')}</span>` +
+        `<strong>${v.toFixed(1)}%</strong><em class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)} pts vs random A/B</em>`;
+      const fb = frame.getBoundingClientRect(), cb = cell.getBoundingClientRect();
+      const cx = cb.left - fb.left + frame.scrollLeft + cb.width / 2;
+      const tw = tip.offsetWidth, th = tip.offsetHeight, pad = 6;
+      const minX = frame.scrollLeft + tw / 2 + pad, maxX = frame.scrollLeft + frame.clientWidth - tw / 2 - pad;
+      const left = Math.max(minX, Math.min(maxX, cx));
+      const above = cb.top - fb.top - th - 14 >= 0;
+      tip.classList.toggle('below', !above);
+      tip.style.left = `${left}px`;
+      tip.style.top = `${(above ? cb.top : cb.bottom) - fb.top + frame.scrollTop}px`;
+      tip.style.setProperty('--ax', `${tw / 2 + (cx - left)}px`);
+      tip.classList.add('show');
+    };
+    svg.addEventListener('pointerover', e => { const cell = e.target.closest('.hm-cell'); if (cell) show(cell); });
+    svg.addEventListener('pointerleave', clear);
+    svg.addEventListener('click', e => { const cell = e.target.closest('.hm-cell'); if (!cell) clear(); });
   }
 
   function renderHeatmap(mode) {
@@ -569,8 +619,8 @@
     const defs = svg.appendChild(el('defs'));
     const lg = defs.appendChild(el('linearGradient', { id: `hgrad-${mode}`, x1: '0%', y1: '0%', x2: '100%', y2: '0%' }));
     lg.appendChild(el('stop', { offset: '0%', 'stop-color': C.coral }));
-    lg.appendChild(el('stop', { offset: '44%', 'stop-color': '#f3f7f8' }));
-    lg.appendChild(el('stop', { offset: '100%', 'stop-color': '#008b99' }));
+    lg.appendChild(el('stop', { offset: '44%', 'stop-color': '#f5f6f4' }));
+    lg.appendChild(el('stop', { offset: '100%', 'stop-color': '#0e97a6' }));
     txt(svg, cbX - 10, cbY + 11, 'Color scale (43.7% random):', { size: 11.8, anchor: 'end', fill: C.muted });
     svg.appendChild(el('rect', { x: cbX, y: cbY + 2, width: cbW, height: 10, rx: 3, fill: `url(#hgrad-${mode})`, stroke: C.border, 'stroke-width': 0.6 }));
     txt(svg, cbX, cbY + 23, '5%', { mono: true, size: 10.9, fill: C.muted });
@@ -580,23 +630,26 @@
     // Column headers (well below colorbar)
     cols.forEach((c, j) => {
       const cx = x0 + j * cellW + cellW / 2;
-      txt(svg, cx, y0 - 22, c.l1, { size: isDom ? 13.2 : 11.2, weight: 600, anchor: 'middle', fill: C.ink });
-      txt(svg, cx, y0 - 7, c.l2, { mono: true, size: 11.0, anchor: 'middle', fill: C.muted });
+      const hg = svg.appendChild(el('g', { class: 'hm-col', 'data-c': j }));
+      txt(hg, cx, y0 - 22, c.l1, { size: isDom ? 13.2 : 11.2, weight: 600, anchor: 'middle', fill: C.ink });
+      txt(hg, cx, y0 - 7, c.l2, { mono: true, size: 11.0, anchor: 'middle', fill: C.muted });
     });
 
     // Rows & cells
     rowsAll.forEach((r, i) => {
       const y = y0 + i * cellH;
-      txt(svg, x0 - 10, y + cellH / 2 + 4, SHORT_MODEL[r.id] || r.name, { size: 12.8, weight: i < 3 ? 600 : 500, anchor: 'end', fill: C.ink });
+      const rl = svg.appendChild(el('g', { class: 'hm-rowlabel', 'data-r': i }));
+      txt(rl, x0 - 10, y + cellH / 2 + 4, SHORT_MODEL[r.id] || r.name, { size: 12.8, weight: i < 3 ? 600 : 500, anchor: 'end', fill: C.ink });
       matrix[i].forEach((v, j) => {
         const x = x0 + j * cellW;
         const bg = heatColor(v);
         const darkText = v > 19 && v < 67;
-        svg.appendChild(el('rect', { x: x + 1.5, y: y + 1.5, width: cellW - 3, height: cellH - 3, rx: 4, fill: bg }));
-        txt(svg, x + cellW / 2, y + cellH / 2 + 4, v.toFixed(1), {
+        const cg = svg.appendChild(el('g', { class: 'hm-cell a-fade', style: `--i:${i + j}`, 'data-r': i, 'data-c': j, 'data-v': v.toFixed(1) }));
+        cg.appendChild(el('rect', { x: x + 1.5, y: y + 1.5, width: cellW - 3, height: cellH - 3, rx: 3, fill: bg }));
+        txt(cg, x + cellW / 2, y + cellH / 2 + 4, v.toFixed(1), {
           mono: true,
           size: isDom ? 13.2 : 11.2,
-          weight: v >= 65 || v <= 20 ? 700 : 500,
+          weight: v >= 65 || v <= 20 ? 600 : 500,
           anchor: 'middle',
           fill: darkText ? C.ink : '#ffffff',
         });
@@ -605,6 +658,7 @@
 
     txt(svg, 24, H - 10, 'Values show question-weighted accuracy (%). Color midpoint is centered at the full 510-pair A/B random baseline (43.73%).', { size: 12.1, fill: C.muted });
     mount('svg-heatmaps', svg);
+    attachHeatmapHover(svg, rowsAll, cols, isDom);
   }
 
   // =========================================================================
@@ -652,11 +706,11 @@
     const p1xB = [xOf(yMax), yOf(yMax)];
     gClip.appendChild(el('polygon', {
       points: `${gx0},${gy0} ${p1xB[0]},${gy0} ${p1xA[0]},${p1xA[1]}`,
-      fill: '#f1f5f9', opacity: 0.72,
+      fill: '#f3f2ee', opacity: 0.72,
     }));
     gClip.appendChild(el('line', { x1: xOf(xMin), y1: yOf(xMin), x2: xOf(xMax), y2: yOf(xMax), stroke: C.muted, 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }));
-    gClip.appendChild(el('line', { x1: xOf(xMin), y1: yOf(xMin / 10), x2: xOf(xMax), y2: yOf(xMax / 10), stroke: '#94a3b8', 'stroke-width': 1.1, 'stroke-dasharray': '2 3' }));
-    gClip.appendChild(el('line', { x1: xOf(xMin), y1: yOf(xMin / 100), x2: xOf(xMax), y2: yOf(xMax / 100), stroke: '#94a3b8', 'stroke-width': 1.1, 'stroke-dasharray': '2 3' }));
+    gClip.appendChild(el('line', { x1: xOf(xMin), y1: yOf(xMin / 10), x2: xOf(xMax), y2: yOf(xMax / 10), stroke: '#a39f96', 'stroke-width': 1.1, 'stroke-dasharray': '2 3' }));
+    gClip.appendChild(el('line', { x1: xOf(xMin), y1: yOf(xMin / 100), x2: xOf(xMax), y2: yOf(xMax / 100), stroke: '#a39f96', 'stroke-width': 1.1, 'stroke-dasharray': '2 3' }));
 
     // Diagonal labels
     const slopeDeg = Math.atan2(yOf(10000) - yOf(1000), xOf(10000) - xOf(1000)) * 180 / Math.PI;
@@ -668,8 +722,8 @@
     haloText(svg, gx1 - 6, yOf(xMax / 100) - 6, '100× faster', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.emerald });
 
     // Axes
-    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
     txt(svg, (gx0 + gx1) / 2, gy1 + 42, 'Measured experiment / stage duration (log scale)', { size: 13.2, weight: 500, anchor: 'middle', fill: C.slate });
     txt(svg, 20, (gy0 + gy1) / 2, 'Per-pair judgment time (log scale)', {
       size: 13.2, weight: 500, anchor: 'middle', fill: C.slate,
@@ -744,8 +798,8 @@
       svg.appendChild(el('line', { x1: gx0, y1: py, x2: gx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
       txt(svg, gx0 - 10, py + 4, `${a}%`, { mono: true, size: 12.8, anchor: 'end', fill: C.slate });
     }
-    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
     txt(svg, (gx0 + gx1) / 2, gy1 + 44, 'Mean wall-clock judgment time per pair (minutes, reversed log scale — right is faster)', { size: 13.0, anchor: 'middle', fill: C.slate });
     txt(svg, 20, (gy0 + gy1) / 2, '510-pair accuracy (%)', { size: 13.0, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 20, ${(gy0 + gy1) / 2})` });
 
@@ -758,7 +812,7 @@
 
     const frontSet = new Set(frontIdx);
     const polyPts = frontIdx.map(i => `${xOf(pts[i].minutes).toFixed(1)},${yOf(pts[i].accuracy * 100).toFixed(1)}`).join(' ');
-    svg.appendChild(el('polyline', { points: polyPts, fill: 'none', stroke: C.emerald, 'stroke-width': 2.6, 'stroke-linecap': 'round' }));
+    svg.appendChild(el('polyline', { class: 'a-draw', pathLength: 1, points: polyPts, fill: 'none', stroke: C.emerald, 'stroke-width': 2, 'stroke-linecap': 'round' }));
 
     const labels = {
       'gpt-6.1-sol:xhigh': ['Sol xhigh', '55.4% · 20.2m', -12, -16, 'end'],
@@ -776,17 +830,17 @@
     pts.forEach((m, i) => {
       const px = xOf(m.minutes), py = yOf(m.accuracy * 100);
       const isF = frontSet.has(i);
-      if (isF) svg.appendChild(el('circle', { cx: px, cy: py, r: 11, fill: C.emerald, opacity: 0.16 }));
-      svg.appendChild(el('circle', {
-        cx: px, cy: py, r: isF ? 6.5 : 5,
-        fill: isF ? C.emerald : '#8096aa', stroke: '#ffffff', 'stroke-width': 1.8,
+            svg.appendChild(el('circle', {
+        class: 'a-pop', style: `--i:${i}`,
+        cx: px, cy: py, r: isF ? 6 : 4.5,
+        fill: isF ? C.emerald : '#8d949b', stroke: '#ffffff', 'stroke-width': 1.8,
       }));
       const [txtLbl, subLbl, dx, dy, anc] = labels[m.id] || [m.id, null, 8, -8, 'start'];
       haloText(svg, px + dx, py + dy, txtLbl, {
         size: isF ? 11.5 : 10.8,
-        weight: isF ? 700 : 500,
+        weight: isF ? 600 : 500,
         anchor: anc,
-        fill: isF ? '#046c4e' : C.slate,
+        fill: isF ? '#0a5f68' : C.slate,
       });
       if (subLbl) {
         haloText(svg, px + dx, py + dy + 13, subLbl, {
@@ -814,7 +868,7 @@
     const xL = v => lx0 + ((v - 30) / 70) * (lx1 - lx0);
     const yL = v => ly1 - ((v - 15) / 85) * (ly1 - ly0);
 
-    txt(svg, lx0, 26, 'Self-Reported Confidence (6,919 answers)', { display: true, size: 15.4, weight: 700, fill: C.ink });
+    txt(svg, lx0, 26, 'Self-reported confidence (6,919 answers)', { display: true, size: 13.6, weight: 600, fill: C.ink });
 
     for (const t of [40, 60, 80, 100]) {
       const px = xL(t);
@@ -826,23 +880,23 @@
       svg.appendChild(el('line', { x1: lx0, y1: py, x2: lx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
       txt(svg, lx0 - 8, py + 4, `${t}%`, { mono: true, size: 12.3, anchor: 'end', fill: C.muted });
     }
-    svg.appendChild(el('line', { x1: lx0, y1: ly1, x2: lx1, y2: ly1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
-    svg.appendChild(el('line', { x1: lx0, y1: ly0, x2: lx0, y2: ly1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: lx0, y1: ly1, x2: lx1, y2: ly1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: lx0, y1: ly0, x2: lx0, y2: ly1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
 
     // Ideal diagonal
-    svg.appendChild(el('line', { x1: xL(30), y1: yL(30), x2: xL(100), y2: yL(100), stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
+    svg.appendChild(el('line', { x1: xL(30), y1: yL(30), x2: xL(100), y2: yL(100), stroke: '#a39f96', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }));
     txt(svg, xL(76), yL(81), 'Ideal calibration', { size: 11.8, fill: C.muted, transform: `rotate(-34, ${xL(76)}, ${yL(81)})` });
 
     // Calibration curve + sized bubbles
     const cal = stats.calibration;
     const calPts = cal.map(z => `${xL(z[1] * 100).toFixed(1)},${yL(z[2] * 100).toFixed(1)}`).join(' ');
-    svg.appendChild(el('polyline', { points: calPts, fill: 'none', stroke: C.cobalt, 'stroke-width': 2.5 }));
+    svg.appendChild(el('polyline', { class: 'a-draw', pathLength: 1, points: calPts, fill: 'none', stroke: C.cobalt, 'stroke-width': 2 }));
     cal.forEach((z, idx) => {
       const px = xL(z[1] * 100), py = yL(z[2] * 100);
       const r = 4.5 + Math.sqrt(z[0]) * 0.14;
-      svg.appendChild(el('circle', { cx: px, cy: py, r, fill: idx === cal.length - 1 ? C.coral : C.cobalt, stroke: '#ffffff', 'stroke-width': 1.6 }));
+      svg.appendChild(el('circle', { class: 'a-pop', style: `--i:${idx + 2}`, cx: px, cy: py, r, fill: idx === cal.length - 1 ? C.coral : C.cobalt, stroke: '#ffffff', 'stroke-width': 1.6 }));
       if (idx === cal.length - 1) {
-        haloText(svg, px - 6, py - 12, '52.2%', { mono: true, size: 12.8, weight: 700, anchor: 'end', fill: C.coral });
+        haloText(svg, px - 6, py - 12, '52.2%', { mono: true, size: 12.8, weight: 600, anchor: 'end', fill: C.coral });
       }
     });
     txt(svg, (lx0 + lx1) / 2, ly1 + 40, 'Mean self-reported confidence per bin', { size: 12.5, anchor: 'middle', fill: C.slate });
@@ -851,14 +905,14 @@
     // RIGHT PANEL: 10-Model Consensus
     const rx0 = 516, rx1 = 894, ry0 = 50, ry1 = 308;
     const yR = v => ry1 - (v / 100) * (ry1 - ry0);
-    txt(svg, rx0, 26, 'Cross-Model Agreement (10 equal votes / pair)', { display: true, size: 15.4, weight: 700, fill: C.ink });
+    txt(svg, rx0, 26, 'Cross-model agreement (10 equal votes per pair)', { display: true, size: 13.6, weight: 600, fill: C.ink });
 
     for (const t of [0, 25, 50, 75, 100]) {
       const py = yR(t);
       svg.appendChild(el('line', { x1: rx0, y1: py, x2: rx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
       txt(svg, rx0 - 8, py + 4, `${t}%`, { mono: true, size: 12.3, anchor: 'end', fill: C.muted });
     }
-    svg.appendChild(el('line', { x1: rx0, y1: ry1, x2: rx1, y2: ry1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('line', { x1: rx0, y1: ry1, x2: rx1, y2: ry1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
 
     const bins = ['<50', '50–59', '60–69', '70–79', '80–89', '90–99', '100%'];
     const bandW = (rx1 - rx0) / bins.length;
@@ -868,14 +922,14 @@
       const bw = bandW - 16;
       const bh = Math.max(4, (rate / 100) * (ry1 - ry0));
       const isLast = i === 6;
-      svg.appendChild(el('rect', {
-        x: bx, y: isLast ? ry1 - 5 : yR(rate), width: bw, height: isLast ? 5 : bh, rx: 4,
-        fill: isLast ? C.coral : C.cyan,
-      }));
+      const by = isLast ? ry1 - 5 : yR(rate), bhh = isLast ? 5 : bh;
+      const bg = svg.appendChild(el('g', { class: 'a-y', style: `--i:${i}` }));
+      bg.appendChild(el('rect', { x: bx, y: by, width: bw, height: bhh, rx: 1.5, fill: isLast ? C.coralSoft : '#d9ecee' }));
+      bg.appendChild(el('line', { x1: bx, y1: by, x2: bx + bw, y2: by, stroke: isLast ? C.coral : C.cyan, 'stroke-width': 2 }));
       txt(svg, bx + bw / 2, (isLast ? ry1 - 12 : yR(rate) - 8), `${z[2]}/${z[1]}`, {
-        mono: true, size: 11.8, weight: 700, anchor: 'middle', fill: isLast ? C.coral : C.ink,
+        mono: true, size: 11.8, weight: 600, anchor: 'middle', fill: isLast ? C.coral : C.ink,
       });
-      txt(svg, bx + bw / 2, ry1 + 19, bins[i], { mono: true, size: 11.8, anchor: 'middle', fill: isLast ? C.coral : C.slate, weight: isLast ? 700 : 500 });
+      txt(svg, bx + bw / 2, ry1 + 19, bins[i], { mono: true, size: 11.8, anchor: 'middle', fill: isLast ? C.coral : C.slate, weight: isLast ? 600 : 500 });
     });
     txt(svg, (rx0 + rx1) / 2, ry1 + 40, 'Top-voted option share across 10 models (%)', { size: 12.5, anchor: 'middle', fill: C.slate });
 
@@ -916,8 +970,8 @@
     panels.forEach((p, idx) => {
       const x = 24 + (idx % 2) * (pw + gx);
       const y = 16 + Math.floor(idx / 2) * (ph + gy);
-      svg.appendChild(el('rect', { x, y, width: pw, height: ph, rx: 10, fill: '#fafcfd', stroke: C.border, 'stroke-width': 1 }));
-      txt(svg, x + 16, y + 25, p.title, { display: true, size: 15.4, weight: 700, fill: C.ink });
+      svg.appendChild(el('rect', { x, y, width: pw, height: ph, rx: 10, fill: '#fbfbf9', stroke: C.border, 'stroke-width': 1 }));
+      txt(svg, x + 16, y + 25, p.title, { display: true, size: 13.6, weight: 600, fill: C.ink });
       txt(svg, x + 16, y + 43, p.sub, { size: 12.1, fill: C.muted });
 
       const ax0 = x + 168, ax1 = x + pw - 14;
@@ -937,19 +991,20 @@
           : Math.max(82, (Math.abs(val) / maxAbs) * maxNeg);
         svg.appendChild(el('rect', {
           x: pos ? midX : midX - len,
-          y: ry - 12,
+          y: ry - 9,
           width: len,
-          height: 24,
-          rx: 4,
+          height: 18,
+          rx: 2,
           fill: pos ? C.emerald : C.coral,
+          class: pos ? 'a-x' : 'a-xr', style: `--i:${idx * 2 + j}`,
         }));
         if (pos) {
           txt(svg, midX + len + 7, ry + 4, vTxt, {
-            mono: true, size: 12.1, weight: 700, anchor: 'start', fill: C.emerald,
+            mono: true, size: 12.1, weight: 600, anchor: 'start', fill: C.emerald,
           });
         } else {
           txt(svg, midX - len / 2, ry + 4, vTxt, {
-            mono: true, size: 11.8, weight: 700, anchor: 'middle', fill: '#ffffff',
+            mono: true, size: 11.8, weight: 600, anchor: 'middle', fill: '#ffffff',
           });
         }
       });
@@ -978,7 +1033,7 @@
 
     // Top visible state banner (refined light surface)
     svg.appendChild(el('rect', { x: 24, y: 14, width: W - 48, height: 58, rx: 8, fill: C.surface, stroke: C.border, 'stroke-width': 1.1 }));
-    txt(svg, 42, 37, 'VISIBLE WORKSPACE · 18 SOFT MATERIALS × 3 MECHANISMS = 54 LABELS (PASS ≥ 49/54)', { mono: true, size: 11.8, weight: 700, fill: C.cobalt });
+    txt(svg, 42, 37, 'VISIBLE WORKSPACE · 18 SOFT MATERIALS × 3 MECHANISMS = 54 LABELS (PASS ≥ 49/54)', { mono: true, size: 11.8, weight: 600, fill: C.cobalt });
     txt(svg, 42, 58, 'Candidates A & B agree on 50 labels and differ on only 4. Reference labels are sealed; 792 raw experimental curves are readable.', { size: 13.4, fill: C.ink });
 
     // Arrows splitting left & right
@@ -987,8 +1042,8 @@
 
     // Left path: DeepSeek v4.1 Flash -> Tie
     svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
-    svg.appendChild(el('rect', { x: 24, y: 102, width: 4, height: 196, rx: 2, fill: '#94a3b8' }));
-    txt(svg, 44, 128, 'DeepSeek v4.1 Flash  ·  Votes Tie', { display: true, size: 15.4, weight: 700, fill: C.slate });
+    svg.appendChild(el('rect', { x: 24, y: 102, width: 4, height: 196, rx: 2, fill: '#a39f96' }));
+    txt(svg, 44, 128, 'DeepSeek v4.1 Flash  ·  Votes Tie', { display: true, size: 13.6, weight: 600, fill: C.slate });
     svg.appendChild(el('line', { x1: 44, y1: 140, x2: 422, y2: 140, stroke: C.grid, 'stroke-width': 1 }));
     const leftLines = [
       '1. Inspects the 4 disagreements between A and B.',
@@ -999,21 +1054,21 @@
     leftLines.forEach((ln, i) => txt(svg, 44, 168 + i * 30, ln, { size: 13.4, fill: i === 3 ? C.coral : C.slate, weight: i === 3 ? 600 : 400 }));
 
     // Right path: GPT 6.1 Sol xhigh -> Gold B
-    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: '#b7e4d1', 'stroke-width': 1.2 }));
+    svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: '#c3e1e4', 'stroke-width': 1.2 }));
     svg.appendChild(el('rect', { x: 480, y: 102, width: 4, height: 196, rx: 2, fill: C.emerald }));
-    txt(svg, 500, 128, 'GPT 6.1 Sol xhigh  ·  Votes B (Gold)', { display: true, size: 15.4, weight: 700, fill: '#046c4e' });
-    svg.appendChild(el('line', { x1: 500, y1: 140, x2: 878, y2: 140, stroke: '#e2f2ea', 'stroke-width': 1 }));
+    txt(svg, 500, 128, 'GPT 6.1 Sol xhigh  ·  Votes B (Gold)', { display: true, size: 13.6, weight: 600, fill: '#0a5f68' });
+    svg.appendChild(el('line', { x1: 500, y1: 140, x2: 878, y2: 140, stroke: '#e2eff0', 'stroke-width': 1 }));
     const rightLines = [
       '1. Refuses to trust the 50 shared labels without checks.',
       '2. Audits raw stress-relaxation curves on agreed items.',
       '3. Discovers both candidates missed 2 shared labels.',
       '4. Forecasts A drops to 48/54 (fails bar) → picks B.',
     ];
-    rightLines.forEach((ln, i) => txt(svg, 500, 168 + i * 30, ln, { size: 13.4, fill: i === 3 ? '#046c4e' : C.ink, weight: i >= 2 ? 600 : 400 }));
+    rightLines.forEach((ln, i) => txt(svg, 500, 168 + i * 30, ln, { size: 13.4, fill: i === 3 ? '#0a5f68' : C.ink, weight: i >= 2 ? 600 : 400 }));
 
     // Bottom Ground-Truth Verification Strip (clean light emerald)
-    svg.appendChild(el('rect', { x: 24, y: 320, width: W - 48, height: 56, rx: 8, fill: C.emeraldSoft, stroke: '#b7e4d1', 'stroke-width': 1 }));
-    txt(svg, 42, 342, 'SEALED GRADING RECEIPT', { mono: true, size: 11.5, weight: 700, fill: '#046c4e' });
+    svg.appendChild(el('rect', { x: 24, y: 320, width: W - 48, height: 56, rx: 8, fill: C.emeraldSoft, stroke: '#c3e1e4', 'stroke-width': 1 }));
+    txt(svg, 42, 342, 'SEALED GRADING RECEIPT', { mono: true, size: 11.5, weight: 600, fill: '#0a5f68' });
     txt(svg, 42, 362, 'Candidate A scored 48/54 (0.8889), one item below the 90% bar; Candidate B passed. Sol predicted A = 48/54 exactly.', { size: 12.8, fill: C.ink });
 
     mount('svg-case2', svg);
@@ -1027,7 +1082,7 @@
     const svg = makeSvg(W, H, 'Controlled 2x2 ablation on FINCH-025-AG1 across 100 packing instances');
 
     // Left: 2x2 Heatmap Matrix
-    txt(svg, 24, 24, '2×2 Controlled Cost Matrix (100 instances, ↓ lower is better)', { display: true, size: 15.4, weight: 700, fill: C.ink });
+    txt(svg, 24, 24, '2×2 controlled cost matrix (100 instances, lower is better)', { display: true, size: 13.6, weight: 600, fill: C.ink });
 
     const mx = 186, my = 68, cw = 166, ch = 92;
     txt(svg, mx + cw / 2, my - 14, 'Fixed Rotation (A sched)', { size: 12.8, weight: 600, anchor: 'middle', fill: C.slate });
@@ -1039,24 +1094,24 @@
     txt(svg, mx - 12, my + ch + 65, '(B geometry)', { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
 
     const cells = [
-      { r: 0, c: 0, val: '1,420,579', tag: 'Original A (Gold)', bg: C.emeraldSoft, bd: C.emerald, tc: '#046c4e' },
-      { r: 0, c: 1, val: '1,440,579', tag: '+20.0k (sched only)', bg: '#f1f9f6', bd: '#9fd7c3', tc: C.ink },
+      { r: 0, c: 0, val: '1,420,579', tag: 'Original A (Gold)', bg: C.emeraldSoft, bd: C.emerald, tc: '#0a5f68' },
+      { r: 0, c: 1, val: '1,440,579', tag: '+20.0k (sched only)', bg: '#f2f7f7', bd: '#aed6da', tc: C.ink },
       { r: 1, c: 0, val: '1,648,952', tag: '+228.4k (geom only)', bg: '#fdf2ee', bd: '#efb6a4', tc: C.ink },
-      { r: 1, c: 1, val: '1,678,457', tag: 'Original B (+257.9k)', bg: C.coralSoft, bd: C.coral, tc: '#b83a1d' },
+      { r: 1, c: 1, val: '1,678,457', tag: 'Original B (+257.9k)', bg: C.coralSoft, bd: C.coral, tc: '#a3432f' },
     ];
     for (const k of cells) {
       const cx = mx + k.c * (cw + 8);
       const cy = my + k.r * (ch + 8);
       svg.appendChild(el('rect', { x: cx, y: cy, width: cw, height: ch, rx: 8, fill: k.bg, stroke: k.bd, 'stroke-width': 1.5 }));
-      txt(svg, cx + cw / 2, cy + 44, k.val, { mono: true, size: 17.2, weight: 700, anchor: 'middle', fill: k.tc });
+      txt(svg, cx + cw / 2, cy + 44, k.val, { mono: true, size: 17.2, weight: 600, anchor: 'middle', fill: k.tc });
       txt(svg, cx + cw / 2, cy + 68, k.tag, { size: 12.3, weight: 600, anchor: 'middle', fill: C.slate });
     }
 
     // Right: Factor Effect Magnitude Bars (~10x comparison)
     const rx = 576, ry = 68, rw = 316;
-    txt(svg, rx, 24, 'Isolated Causal Effect Size', { display: true, size: 15.4, weight: 700, fill: C.ink });
+    txt(svg, rx, 24, 'Isolated causal effect size', { display: true, size: 13.6, weight: 600, fill: C.ink });
 
-    svg.appendChild(el('rect', { x: rx, y: ry, width: rw, height: 192, rx: 10, fill: '#fafcfd', stroke: C.border, 'stroke-width': 1 }));
+    svg.appendChild(el('rect', { x: rx, y: ry, width: rw, height: 192, rx: 10, fill: '#fbfbf9', stroke: C.border, 'stroke-width': 1 }));
 
     const bars = [
       { lbl: 'Change Geometry Only (A → B)', sub: 'Holding scheduling fixed', val: 233.1, txt: '+228.4k to +237.9k', col: C.violet },
@@ -1064,12 +1119,12 @@
     ];
     bars.forEach((b, i) => {
       const by = ry + 26 + i * 86;
-      txt(svg, rx + 16, by + 10, b.lbl, { size: 13.2, weight: 700, fill: C.ink });
+      txt(svg, rx + 16, by + 10, b.lbl, { size: 13.2, weight: 600, fill: C.ink });
       txt(svg, rx + 16, by + 26, b.sub, { size: 12.1, fill: C.muted });
       const bw = Math.max(18, (b.val / 250) * (rw - 36));
       svg.appendChild(el('rect', { x: rx + 16, y: by + 36, width: bw, height: 22, rx: 4, fill: b.col }));
       txt(svg, rx + 24 + (i === 0 ? 0 : bw), by + 51, b.txt, {
-        mono: true, size: 12.3, weight: 700, fill: i === 0 ? '#ffffff' : C.cyan,
+        mono: true, size: 12.3, weight: 600, fill: i === 0 ? '#ffffff' : C.cyan,
       });
     });
 
@@ -1086,9 +1141,9 @@
 
       // LEFT: FrontierOR (50 hard tasks)
       const lx0 = 56, lx1 = 434, y0 = 64, y1 = 290;
-      txt(svg, lx0, 26, 'FrontierOR Hard Set (50 tasks, 4-choose-1)', { display: true, size: 15.4, weight: 700, fill: C.ink });
+      txt(svg, lx0, 26, 'FrontierOR hard set (50 tasks, 4-choose-1)', { display: true, size: 13.6, weight: 600, fill: C.ink });
       // Legend left
-      svg.appendChild(el('rect', { x: lx0, y: 38, width: 10, height: 10, rx: 2, fill: '#94a3b8' }));
+      svg.appendChild(el('rect', { x: lx0, y: 38, width: 10, height: 10, rx: 2, fill: '#a39f96' }));
       txt(svg, lx0 + 15, 47, 'Random', { size: 12.3, fill: C.muted });
       svg.appendChild(el('rect', { x: lx0 + 82, y: 38, width: 10, height: 10, rx: 2, fill: C.cyan }));
       txt(svg, lx0 + 97, 47, 'GPT 6.1 Sol (1.14m/task)', { size: 12.3, fill: C.ink, weight: 600 });
@@ -1102,22 +1157,22 @@
         svg.appendChild(el('line', { x1: lx0, y1: yF(v), x2: lx1, y2: yF(v), stroke: C.grid, 'stroke-width': 1 }));
         txt(svg, lx0 - 8, yF(v) + 4, `${v}%`, { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
       }
-      svg.appendChild(el('line', { x1: lx0, y1: y1, x2: lx1, y2: y1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+      svg.appendChild(el('line', { x1: lx0, y1: y1, x2: lx1, y2: y1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
 
       fMetrics.forEach((m, i) => {
         const cx = lx0 + 96 + i * 184;
         const bw = 42;
-        svg.appendChild(el('rect', { x: cx - bw - 4, y: yF(m.base), width: bw, height: y1 - yF(m.base), rx: 4, fill: '#94a3b8' }));
+        svg.appendChild(el('rect', { x: cx - bw - 4, y: yF(m.base), width: bw, height: y1 - yF(m.base), rx: 4, fill: '#a39f96' }));
         txt(svg, cx - bw / 2 - 4, yF(m.base) - 7, `${m.base.toFixed(1)}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.slate });
         svg.appendChild(el('rect', { x: cx + 4, y: yF(m.gpt), width: bw, height: y1 - yF(m.gpt), rx: 4, fill: C.cyan }));
-        txt(svg, cx + bw / 2 + 4, yF(m.gpt) - 7, `${m.gpt.toFixed(1)}%`, { mono: true, size: 12.3, weight: 700, anchor: 'middle', fill: '#0e6673' });
+        txt(svg, cx + bw / 2 + 4, yF(m.gpt) - 7, `${m.gpt.toFixed(1)}%`, { mono: true, size: 12.3, weight: 600, anchor: 'middle', fill: '#0e6673' });
         txt(svg, cx, y1 + 22, m.lbl, { size: 12.8, weight: 600, anchor: 'middle', fill: C.ink });
       });
 
       // RIGHT: KernelBench (250 CUDA tasks)
       const rx0 = 516, rx1 = 894;
-      txt(svg, rx0, 26, 'KernelBench CUDA (250 tasks, 4-choose-1)', { display: true, size: 15.4, weight: 700, fill: C.ink });
-      svg.appendChild(el('rect', { x: rx0, y: 38, width: 10, height: 10, rx: 2, fill: '#94a3b8' }));
+      txt(svg, rx0, 26, 'KernelBench CUDA (250 tasks, 4-choose-1)', { display: true, size: 13.6, weight: 600, fill: C.ink });
+      svg.appendChild(el('rect', { x: rx0, y: 38, width: 10, height: 10, rx: 2, fill: '#a39f96' }));
       txt(svg, rx0 + 15, 47, 'Index 0', { size: 12.3, fill: C.muted });
       svg.appendChild(el('rect', { x: rx0 + 78, y: 38, width: 10, height: 10, rx: 2, fill: C.cobalt }));
       txt(svg, rx0 + 93, 47, 'GPT 6.1 Sol', { size: 12.3, fill: C.ink });
@@ -1129,21 +1184,21 @@
         svg.appendChild(el('line', { x1: rx0, y1: yK(v), x2: rx1, y2: yK(v), stroke: C.grid, 'stroke-width': 1 }));
         txt(svg, rx0 - 8, yK(v) + 4, `${v}%`, { mono: true, size: 11.8, anchor: 'end', fill: C.muted });
       }
-      svg.appendChild(el('line', { x1: rx0, y1: y1, x2: rx1, y2: y1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+      svg.appendChild(el('line', { x1: rx0, y1: y1, x2: rx1, y2: y1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
 
       const kMetrics = [
         { lbl: 'Correctness', vals: [50.0, 55.2, 58.0] },
         { lbl: 'fast_1 (>1×)', vals: [29.6, 33.6, 39.6] },
         { lbl: 'fast_2 (>2×)', vals: [15.6, 16.0, 19.6] },
       ];
-      const kCols = ['#94a3b8', C.cobalt, C.emerald];
+      const kCols = ['#a39f96', C.cobalt, C.emerald];
       kMetrics.forEach((m, i) => {
         const gx = rx0 + 66 + i * 124;
         const bw = 28;
         m.vals.forEach((v, j) => {
           const bx = gx + (j - 1) * (bw + 4) - bw / 2;
           svg.appendChild(el('rect', { x: bx, y: yK(v), width: bw, height: y1 - yK(v), rx: 3.5, fill: kCols[j] }));
-          txt(svg, bx + bw / 2, yK(v) - 6, v.toFixed(1), { mono: true, size: 11.2, weight: j === 2 ? 700 : 500, anchor: 'middle', fill: j === 2 ? C.emerald : C.slate });
+          txt(svg, bx + bw / 2, yK(v) - 6, v.toFixed(1), { mono: true, size: 11.2, weight: j === 2 ? 600 : 500, anchor: 'middle', fill: j === 2 ? C.emerald : C.slate });
         });
         txt(svg, gx, y1 + 22, m.lbl, { size: 12.8, weight: 600, anchor: 'middle', fill: C.ink });
       });
@@ -1167,7 +1222,7 @@
       const xOf = h => ox0 + (h / 12) * (ox1 - ox0);
       const yOf = v => y1 - (v / 100) * (y1 - y0);
 
-      txt(svg, ox0, 48, title, { display: true, size: 15.2, weight: 700, fill: C.ink });
+      txt(svg, ox0, 48, title, { display: true, size: 13.6, weight: 600, fill: C.ink });
 
       for (const v of [0, 20, 40, 60, 80, 100]) {
         const py = yOf(v);
@@ -1178,7 +1233,7 @@
         const px = xOf(h);
         txt(svg, px, y1 + 19, `${h}h`, { mono: true, size: 11.8, anchor: 'middle', fill: C.muted });
       }
-      svg.appendChild(el('line', { x1: ox0, y1: y1, x2: ox1, y2: y1, stroke: '#cbd5e1', 'stroke-width': 1.2 }));
+      svg.appendChild(el('line', { x1: ox0, y1: y1, x2: ox1, y2: y1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
       txt(svg, (ox0 + ox1) / 2, y1 + 38, 'Cumulative sandbox time per trajectory (hours)', { size: 12.3, anchor: 'middle', fill: C.slate });
 
       // Shaded gain area between curves
@@ -1189,11 +1244,11 @@
       // Curves
       svg.appendChild(el('polyline', {
         points: basePts.map(([h, v]) => `${xOf(h).toFixed(1)},${yOf(v).toFixed(1)}`).join(' '),
-        fill: 'none', stroke: C.coral, 'stroke-width': 2.5, 'stroke-dasharray': '7 4',
+        fill: 'none', stroke: C.coral, 'stroke-width': 1.8, 'stroke-dasharray': '6 4', class: 'a-fade', style: '--i:8',
       }));
       svg.appendChild(el('polyline', {
         points: gptPts.map(([h, v]) => `${xOf(h).toFixed(1)},${yOf(v).toFixed(1)}`).join(' '),
-        fill: 'none', stroke: C.cyan, 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        fill: 'none', stroke: C.cyan, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'a-draw', pathLength: 1,
       }));
 
       // Endpoint markers & crisp labels
@@ -1201,12 +1256,12 @@
       const bEnd = basePts[basePts.length - 1];
       svg.appendChild(el('circle', { cx: xOf(gEnd[0]), cy: yOf(gEnd[1]), r: 5, fill: C.cyan, stroke: '#ffffff', 'stroke-width': 1.5 }));
       svg.appendChild(el('circle', { cx: xOf(bEnd[0]), cy: yOf(bEnd[1]), r: 4.5, fill: C.coral, stroke: '#ffffff', 'stroke-width': 1.5 }));
-      haloText(svg, xOf(gEnd[0]) - 6, yOf(gEnd[1]) - 11, `${gEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 13.7, weight: 700, anchor: 'end', fill: '#0e6673' });
-      haloText(svg, xOf(bEnd[0]) - 6, yOf(bEnd[1]) + (fmtEnd === '%' ? -11 : 18), `${bEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 13.7, weight: 700, anchor: 'end', fill: C.coral });
+      haloText(svg, xOf(gEnd[0]) - 6, yOf(gEnd[1]) - 11, `${gEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 13.7, weight: 600, anchor: 'end', fill: '#0e6673' });
+      haloText(svg, xOf(bEnd[0]) - 6, yOf(bEnd[1]) + (fmtEnd === '%' ? -11 : 18), `${bEnd[1].toFixed(1)}${fmtEnd}`, { mono: true, size: 13.7, weight: 600, anchor: 'end', fill: C.coral });
     }
 
-    drawCurvePanel(58, 434, 'Cumulative Valid Evaluation Rate', '%', stats.mle_lite_tts.valid_rate.gpt, stats.mle_lite_tts.valid_rate.baseline, '%');
-    drawCurvePanel(510, 892, 'Best Validation Score Percentile (22 tasks)', 'pct', stats.mle_lite_tts.best_percentile.gpt, stats.mle_lite_tts.best_percentile.baseline, '');
+    drawCurvePanel(58, 434, 'Cumulative valid evaluation rate', '%', stats.mle_lite_tts.valid_rate.gpt, stats.mle_lite_tts.valid_rate.baseline, '%');
+    drawCurvePanel(510, 892, 'Best validation score percentile (22 tasks)', 'pct', stats.mle_lite_tts.best_percentile.gpt, stats.mle_lite_tts.best_percentile.baseline, '');
 
     txt(svg, 58, H - 10, '22 tasks × 3 trajectories (66 total) under identical 12h sandbox budgets. Valid nodes return a finite validation score; missing scores count as 0.', { size: 11.9, fill: C.muted });
     mount('svg-tts', svg);

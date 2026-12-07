@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Script } from 'node:vm';
 
@@ -19,20 +19,52 @@ for (const pair of dataset.pairs) pair.title = taskById.get(pair.pair_id).title;
 
 const json = JSON.stringify({ dataset, release510, cases, tasks, runtime }).replaceAll('<', '\\u003c');
 const html = read('web/src/index.html')
-  .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css')].join('\n'))
+  .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css'), read('web/src/theme.css')].join('\n'))
   .replace('/* INLINE_DATA */', () => `window.BENCHMARK = ${json};`)
-  .replace('/* INLINE_APP */', () => [read('web/src/app.js'), read('web/src/runtime.js')].join('\n'));
+  .replace('/* INLINE_APP */', () => [read('web/src/app.js'), read('web/src/runtime.js'), read('web/src/nav.js')].join('\n'));
 
 for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(script);
 
 mkdirSync(resolve(root, 'dist'), { recursive: true });
 writeFileSync(resolve(root, 'dist/index.html'), html);
 
+function leadFigure(release, compact = false) {
+  const all = release.boards.all;
+  const rows = all.all.rows;
+  const byMode = mode => new Map(all[mode].rows.map(r => [r.id, r.accuracy]));
+  const agent = byMode('agent'), reasoning = byMode('reasoning');
+  const base = all.all.baselines.random_ab;
+  const W = compact ? 400 : 720, L = compact ? 134 : 176, R = compact ? 42 : 64, top = 34, rowH = compact ? 25 : 27, H = top + rows.length * rowH + 30;
+  const x = v => L + (v / 0.7) * (W - L - R);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let g = '';
+  for (const t of compact ? [0, 0.2, 0.4, 0.6] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]) {
+    g += `<line class="lf-grid" x1="${x(t)}" y1="${top - 8}" x2="${x(t)}" y2="${H - 26}"/><text class="lf-tick" x="${x(t)}" y="${H - 10}">${Math.round(t * 100)}%</text>`;
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2;
+    const cls = i === 0 ? ' lf-top' : '';
+    let row = `<rect class="lf-hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}"/>`;
+    row += `<text class="lf-name${cls}" x="${L - 14}" y="${y + 4}">${esc(r.name)}</text>`;
+    row += `<rect class="lf-bar${cls} a-x" style="--i:${i}" x="${L}" y="${y - 6}" width="${x(r.accuracy) - L}" height="12" rx="2"/>`;
+    const a = agent.get(r.id), s = reasoning.get(r.id);
+    const d = `style="--i:${i + 5}"`;
+    if (a != null && s != null) row += `<line class="lf-span a-fade" ${d} x1="${x(a)}" y1="${y}" x2="${x(s)}" y2="${y}"/>`;
+    if (a != null) row += `<rect class="lf-agent a-fade" ${d} x="${x(a) - 3.5}" y="${y - 3.5}" width="7" height="7" transform="rotate(45 ${x(a)} ${y})"><title>Agent ${(a * 100).toFixed(1)}%</title></rect>`;
+    if (s != null) row += `<circle class="lf-reason a-fade" ${d} cx="${x(s)}" cy="${y}" r="3.6"><title>Reasoning ${(s * 100).toFixed(1)}%</title></circle>`;
+    row += `<text class="lf-val${cls}" x="${W - 4}" y="${y + 4}">${(r.accuracy * 100).toFixed(1)}%</text>`;
+    g += `<g class="lf-row">${row}</g>`;
+  });
+  g += `<line class="lf-base" x1="${x(base)}" y1="${top - 14}" x2="${x(base)}" y2="${H - 26}"/><text class="lf-base-label" x="${x(base) + 6}" y="${top - 16}">Random A/B ${(base * 100).toFixed(1)}%</text>`;
+  return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ten model configurations on 510 pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+
 const blogJson = JSON.stringify({ release510, runtime, stats: blogStats }).replaceAll('<', '\\u003c');
 const blogHtml = read('web/src/blog.html')
-  .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/blog.css')].join('\n'))
+  .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/blog.css'), read('web/src/theme.css'), read('web/src/blog-theme.css')].join('\n'))
+  .replace('<!-- LEAD_FIGURE -->', () => leadFigure(release510) + leadFigure(release510, true))
   .replace('/* INLINE_BLOG_DATA */', () => `window.BLOG_DATA = ${blogJson};`)
-  .replace('/* INLINE_BLOG_APP */', () => read('web/src/blog.js'));
+  .replace('/* INLINE_BLOG_APP */', () => [read('web/src/blog.js'), read('web/src/nav.js')].join('\n'));
 
 for (const [, script] of blogHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(script);
 
@@ -49,6 +81,7 @@ for (const model of runtime.models) {
     copyFileSync(resolve(root, 'docs/assets/runtime', filename), resolve(root, 'dist/assets/runtime', filename));
   }
 }
+for (const name of readdirSync(resolve(root, 'web/static'))) copyFileSync(resolve(root, 'web/static', name), resolve(root, 'dist', name));
 copyFileSync(resolve(root, 'docs/protocol.md'), resolve(root, 'dist/protocol.md'));
 mkdirSync(resolve(root, 'dist/snapshots'), { recursive: true });
 copyFileSync(resolve(root, 'data', dataset.original_snapshot.path), resolve(root, 'dist', dataset.original_snapshot.path));
