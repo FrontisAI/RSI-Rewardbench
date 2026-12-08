@@ -34,7 +34,7 @@ function leadFigure(release, compact = false) {
   const byMode = mode => new Map(all[mode].rows.map(r => [r.id, r.accuracy]));
   const agent = byMode('agent'), reasoning = byMode('reasoning');
   const base = all.all.baselines.random_ab;
-  const W = compact ? 400 : 720, L = compact ? 134 : 186, R = compact ? 42 : 58, top = 34, rowH = compact ? 24 : 26, H = top + rows.length * rowH + 30;
+  const W = compact ? 400 : 720, L = compact ? 142 : 196, R = compact ? 42 : 56, top = 34, rowH = compact ? 24 : 26, H = top + rows.length * rowH + 30;
   const x = v => L + (v / 0.8) * (W - L - R);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   let g = '';
@@ -43,9 +43,12 @@ function leadFigure(release, compact = false) {
   }
   rows.forEach((r, i) => {
     const y = top + i * rowH + rowH / 2;
-    const cls = i === 0 ? ' lf-top' : '';
+    const isOpen = r.openness === 'open';
+    const openCls = isOpen ? ' lf-open' : ' lf-closed';
+    const cls = (i === 0 ? ' lf-top' : '') + openCls;
     let row = `<rect class="lf-hit" x="0" y="${y - rowH / 2}" width="${W}" height="${rowH}"/>`;
-    row += `<text class="lf-name${cls}" x="${L - 14}" y="${y + 4}">${esc(r.name)}</text>`;
+    row += `<text class="lf-name${cls}" x="${L - (compact ? 16 : 20)}" y="${y + 4}">${esc(r.name)}</text>`;
+    row += `<circle class="lf-dot${openCls}" cx="${L - (compact ? 9 : 11)}" cy="${y}" r="${compact ? 2.6 : 3.2}"><title>${isOpen ? 'Open-weight' : 'Closed-source'}</title></circle>`;
     row += `<rect class="lf-bar${cls} a-x" style="--i:${i}" x="${L}" y="${y - 6}" width="${x(r.accuracy) - L}" height="12" rx="2"/>`;
     const a = agent.get(r.id), s = reasoning.get(r.id);
     const d = `style="--i:${i + 5}"`;

@@ -619,12 +619,32 @@ html { scroll-padding-top: 70px; }
   #construction .section-heading > p, #explorer .section-heading > p { max-width: 560px; }
 }
 
-/* Leaderboard bars: quiet grey bars, cyan leader, thin baseline ticks matching the blog charts */
-.score-bar { height: 6px; background: #f0efe9; border-radius: 2px; }
+/* Leaderboard bars & openness badges: closed-source (teal) vs. open-weight (amber) */
+.toolbar-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.board-openness button { display: inline-flex; align-items: center; gap: 6px; }
+.openness-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+.openness-dot.is-closed { background: #0d8594; }
+.openness-dot.is-open { background: #d68522; }
+.bar-swatch { display: inline-block; width: 12px; height: 6px; border-radius: 2px; flex: 0 0 auto; }
+.bar-swatch.is-closed { background: #4fa9b6; }
+.bar-swatch.is-open { background: #e3a24c; }
+.model-cell { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.openness-badge {
+  display: inline-flex; align-items: center;
+  padding: 1.5px 7px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.45;
+  white-space: nowrap;
+}
+.openness-badge.is-closed { background: #e8f5f7; color: #0d6e7b; border: 1px solid #b9dfe4; }
+.openness-badge.is-open { background: #fdf3e4; color: #9a5a12; border: 1px solid #eed1a7; }
+.score-bar { height: 7px; background: #f0efe9; border-radius: 2px; }
 .score-bar i.score-fill { background: #b9bfc5; border-radius: 2px; }
-.top-ranked .score-bar i.score-fill { background: var(--cyan); }
-.leaderboard-table tr:hover .score-bar i.score-fill { background: #8d949b; }
-.leaderboard-table tr.top-ranked:hover .score-bar i.score-fill { background: var(--cyan-deep); }
+.score-bar i.score-fill.is-closed { background: #62b8c4; }
+.top-ranked .score-bar i.score-fill.is-closed { background: #1d8f9e; }
+.score-bar i.score-fill.is-open { background: #e5a650; }
+.leaderboard-table tr:hover .score-bar i.score-fill.is-closed { background: #19808e; }
+.leaderboard-table tr.top-ranked:hover .score-bar i.score-fill.is-closed { background: var(--cyan-deep); }
+.leaderboard-table tr:hover .score-bar i.score-fill.is-open { background: #cf8422; }
 .ref-tick { top: -3px; bottom: -3px; width: 1px; }
 .ref-tick.tick-u, .tick-u { background: #c5c2ba; }
 .ref-tick.tick-ab, .tick-ab { background: #c8553d; }
@@ -666,6 +686,10 @@ html { scroll-padding-top: 70px; }
   .in-view tr:nth-child(8) .score-fill { animation-delay: 280ms; }
   .in-view tr:nth-child(9) .score-fill { animation-delay: 320ms; }
   .in-view tr:nth-child(10) .score-fill { animation-delay: 360ms; }
+  .in-view tr:nth-child(11) .score-fill { animation-delay: 400ms; }
+  .in-view tr:nth-child(12) .score-fill { animation-delay: 440ms; }
+  .in-view tr:nth-child(13) .score-fill { animation-delay: 480ms; }
+  .in-view tr:nth-child(14) .score-fill { animation-delay: 520ms; }
   .in-view .result-item:nth-child(2) :is(.rv-t i, .rv-range) { animation-delay: 90ms; }
   .in-view .result-item:nth-child(3) :is(.rv-t i, .rv-range) { animation-delay: 180ms; }
   .in-view .result-item:nth-child(4) :is(.rv-t i, .rv-range) { animation-delay: 270ms; }

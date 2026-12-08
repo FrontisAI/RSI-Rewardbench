@@ -20,6 +20,8 @@ class Release510Tests(unittest.TestCase):
         self.assertIn("gpt-6.2-astra:xhigh", ids)
         self.assertIn("gpt-6.2-sol:xhigh", ids)
         self.assertEqual(len(set(ids)), 14)
+        self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "closed"), 7)
+        self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "open"), 7)
         board = data["boards"]["all"]["all"]
         expected = [60.59, 55.10, 52.03, 49.15, 48.82, 45.29, 41.57, 40.98, 40.92, 38.82, 34.64, 33.07, 32.35, 31.18]
         self.assertEqual([round(r["accuracy"] * 100, 2) for r in board["rows"]], expected)

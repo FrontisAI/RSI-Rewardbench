@@ -12,6 +12,7 @@
   const state = {
     mode: 'all',
     category: 'all',
+    openness: 'all',
     asc: false,
     expandedModel: null,
     caseId: caseData.cases[0]?.id,
@@ -107,7 +108,8 @@
   ).join('');
 
   function boardRows() {
-    const sorted = [...boardForSelection().rows].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+    const filtered = boardForSelection().rows.filter(r => state.openness === 'all' || r.openness === state.openness);
+    const sorted = [...filtered].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
     return state.asc ? sorted.reverse() : sorted;
   }
 
@@ -122,10 +124,11 @@
     const board = boardForSelection();
     const baseline = board.baselines;
     const rows = boardRows();
-    const leaders = rows.filter(row => row.rank === 1);
+    const bestAcc = rows.length ? Math.max(...rows.map(row => row.accuracy)) : 0;
+    const leaders = rows.filter(row => row.accuracy === bestAcc);
     const strongest = Object.keys(baselineLabels).reduce((best, key) => baseline[key] > baseline[best] ? key : best, 'uniform');
-    $('#kpi-leader').textContent = leaders.map(row => row.name).join(' / ');
-    $('#kpi-top-score').textContent = `${percent(leaders[0].accuracy)}%`;
+    $('#kpi-leader').textContent = leaders.map(row => row.name).join(' / ') || '—';
+    $('#kpi-top-score').textContent = leaders.length ? `${percent(leaders[0].accuracy)}%` : '—';
     $('#kpi-baseline').textContent = `${baselineLabels[strongest]} · ${percent(baseline[strongest])}%`;
     const totalValid = rows.reduce((sum, row) => sum + row.valid, 0);
     const totalPlanned = rows.reduce((sum, row) => sum + row.planned, 0);
@@ -133,16 +136,20 @@
 
     $('#leaderboard-body').innerHTML = rows.map(row => {
       const expanded = state.expandedModel === row.id;
-      const mainRow = `<tr class="board-row ${row.rank === 1 ? 'top-ranked' : ''} ${expanded ? 'is-expanded' : ''}" data-expand-model="${escape(row.id)}">` +
+      const isOpen = row.openness === 'open';
+      const openCls = isOpen ? 'is-open' : 'is-closed';
+      const openLabel = isOpen ? 'Open-weight' : 'Closed';
+      const mainRow = `<tr class="board-row ${row.rank === 1 ? 'top-ranked' : ''} ${openCls} ${expanded ? 'is-expanded' : ''}" data-expand-model="${escape(row.id)}">` +
         `<td class="rank-cell">${String(row.rank).padStart(2, '0')}</td>` +
-        `<td><span class="model-name">${escape(row.name)}</span></td>` +
-        `<td class="score-cell"><div class="score-content"><div class="score-bar" aria-hidden="true"><i class="score-fill" style="width:${percent(row.accuracy)}%"></i><span class="ref-tick tick-u" style="left:${percent(baseline.uniform)}%"></span><span class="ref-tick tick-ab" style="left:${percent(baseline.random_ab)}%"></span><span class="ref-tick tick-a" style="left:${percent(baseline.always_a)}%"></span></div><span class="score-value">${percent(row.accuracy)}<small>%</small></span></div></td>` +
+        `<td><div class="model-cell"><span class="model-name">${escape(row.name)}</span><span class="openness-badge ${openCls}">${openLabel}</span></div></td>` +
+        `<td class="score-cell"><div class="score-content"><div class="score-bar" aria-hidden="true"><i class="score-fill ${openCls}" style="width:${percent(row.accuracy)}%"></i><span class="ref-tick tick-u" style="left:${percent(baseline.uniform)}%"></span><span class="ref-tick tick-ab" style="left:${percent(baseline.random_ab)}%"></span><span class="ref-tick tick-a" style="left:${percent(baseline.always_a)}%"></span></div><span class="score-value">${percent(row.accuracy)}<small>%</small></span></div></td>` +
         `<td class="numeric">${row.valid} / ${row.planned}</td>` +
         `<td class="expand-col"><button type="button" class="row-expand-btn" aria-expanded="${expanded}" aria-label="Source scores for ${escape(row.name)}"><span aria-hidden="true">+</span></button></td></tr>`;
       return expanded ? mainRow + renderBenchDrawer(row) : mainRow;
     }).join('');
 
-    $('#board-context').textContent = `${categoryName()} · ${modeLabel[state.mode]} · ${board.pairs} pairs · Question-weighted accuracy`;
+    const openScope = state.openness === 'closed' ? ' · Closed-source only' : state.openness === 'open' ? ' · Open-weight only' : '';
+    $('#board-context').textContent = `${categoryName()} · ${modeLabel[state.mode]} · ${board.pairs} pairs${openScope} · Question-weighted accuracy`;
     categoryControls.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.category === state.category));
     });
@@ -152,6 +159,12 @@
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
       button.querySelector('span').textContent = release.boards[state.category][mode].pairs;
+    });
+    $$('[data-openness]').forEach(button => {
+      const val = button.dataset.openness;
+      const active = val === state.openness;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
     });
     $('#sort-score').innerHTML = `ACCURACY <span>${state.asc ? '↑' : '↓'}</span>`;
     $('#sort-score').setAttribute('aria-label', `Sort accuracy ${state.asc ? 'descending' : 'ascending'}`);
@@ -173,6 +186,11 @@
     state.mode = button.dataset.board;
     state.expandedModel = null;
     state.asc = false;
+    renderLeaderboard();
+  }));
+  $$('[data-openness]').forEach(button => button.addEventListener('click', () => {
+    state.openness = button.dataset.openness;
+    state.expandedModel = null;
     renderLeaderboard();
   }));
   $('#leaderboard-body').addEventListener('click', event => {
@@ -202,9 +220,9 @@
   }
 
   $('#download-scores').addEventListener('click', () => {
-    const header = ['rank', 'configuration_id', 'configuration', 'category', 'mode', 'pairs', 'question_equal_weight_accuracy', 'valid_repeats', 'planned_repeats'];
+    const header = ['rank', 'configuration_id', 'configuration', 'openness', 'category', 'mode', 'pairs', 'question_equal_weight_accuracy', 'valid_repeats', 'planned_repeats'];
     const rows = boardRows().map(row => [
-      row.rank, row.id, row.name, categoryName(), state.mode, boardForSelection().pairs, row.accuracy, row.valid, row.planned
+      row.rank, row.id, row.name, row.openness || 'closed', categoryName(), state.mode, boardForSelection().pairs, row.accuracy, row.valid, row.planned
     ]);
     const csv = [header, ...rows].map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
     download(`ai4ai-rewardbench-510-${state.category}-${state.mode}.csv`, csv, 'text/csv;charset=utf-8');

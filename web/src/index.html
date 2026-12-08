@@ -174,10 +174,17 @@
 
         <div class="board-categories" id="board-categories" role="group" aria-label="Leaderboard category"></div>
         <div class="table-toolbar">
-          <div class="segmented board-modes" role="group" aria-label="Evaluation mode">
-            <button type="button" class="active" data-board="all" aria-pressed="true">Both modes <span></span></button>
-            <button type="button" data-board="agent" aria-pressed="false">Agent <span></span></button>
-            <button type="button" data-board="reasoning" aria-pressed="false">Reasoning <span></span></button>
+          <div class="toolbar-filters">
+            <div class="segmented board-modes" role="group" aria-label="Evaluation mode">
+              <button type="button" class="active" data-board="all" aria-pressed="true">Both modes <span></span></button>
+              <button type="button" data-board="agent" aria-pressed="false">Agent <span></span></button>
+              <button type="button" data-board="reasoning" aria-pressed="false">Reasoning <span></span></button>
+            </div>
+            <div class="segmented board-openness" role="group" aria-label="Model release type">
+              <button type="button" class="active" data-openness="all" aria-pressed="true">All <span>14</span></button>
+              <button type="button" data-openness="closed" aria-pressed="false"><i class="openness-dot is-closed" aria-hidden="true"></i>Closed <span>7</span></button>
+              <button type="button" data-openness="open" aria-pressed="false"><i class="openness-dot is-open" aria-hidden="true"></i>Open-weight <span>7</span></button>
+            </div>
           </div>
           <button type="button" id="download-scores" class="button outline-light small-btn">
             <span>Download CSV</span>
@@ -207,10 +214,11 @@
         <div class="board-meta-bar">
           <p class="table-context" id="board-context">Question-weighted accuracy</p>
           <div class="bar-legend" aria-hidden="true">
+            <span><i class="bar-swatch is-closed"></i>Closed-source</span>
+            <span><i class="bar-swatch is-open"></i>Open-weight</span>
             <span><i class="tick-sample tick-u"></i>Uniform A/B/tie</span>
             <span><i class="tick-sample tick-ab"></i>Random A/B</span>
             <span><i class="tick-sample tick-a"></i>Always A</span>
-            <span class="expand-hint">Select a model for scores by source benchmark</span>
           </div>
         </div>
 

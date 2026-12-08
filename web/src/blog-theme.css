@@ -158,19 +158,27 @@
 .lead-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--gray); margin-bottom: 10px; }
 .lead-legend span { display: inline-flex; align-items: center; gap: 7px; }
 .lead-legend i { display: inline-block; }
-.lg-bar { width: 18px; height: 8px; border-radius: 2px; background: #c9ced3; }
+.lg-bar { width: 16px; height: 8px; border-radius: 2px; background: #c9ced3; }
+.lg-bar.lg-closed { background: #4da8b5; }
+.lg-bar.lg-open { background: #e3a24c; }
 .lg-agent { width: 7px; height: 7px; background: var(--ink); transform: rotate(45deg); }
 .lg-reason { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--cyan-deep); background: #fff; }
 .lf-grid { stroke: #eceae4; stroke-width: 1; }
 .lf-tick { font-family: var(--font-mono); font-size: 10.5px; fill: #9aa1a9; text-anchor: middle; }
 .lf-name { font-size: 12.5px; fill: #3d444c; text-anchor: end; }
 .lf-name.lf-top, .lf-val.lf-top { font-weight: 600; fill: var(--ink); }
+.lf-dot.lf-closed { fill: #0d8594; }
+.lf-dot.lf-open { fill: #d68522; }
 .lf-bar { fill: #d5d9dd; }
-.lf-bar.lf-top { fill: #8fd0d7; }
+.lf-bar.lf-closed { fill: #6bc0cc; }
+.lf-bar.lf-closed.lf-top { fill: #2994a3; }
+.lf-bar.lf-open { fill: #e7ab58; }
 .lf-span { stroke: #7d858d; stroke-width: 1; }
 .lf-agent { fill: var(--ink); }
 .lf-reason { fill: #fff; stroke: var(--cyan-deep); stroke-width: 1.6; }
 .lf-val { font-family: var(--font-mono); font-size: 12px; fill: #4f5761; text-anchor: end; }
+.lf-val.lf-closed { fill: #0d6975; }
+.lf-val.lf-open { fill: #9a5a12; }
 .lf-base { stroke: #c0533a; stroke-width: 1.2; stroke-dasharray: 4 3; }
 .lf-base-label { font-family: var(--font-mono); font-size: 10.5px; fill: #c0533a; }
 .lead-fig figcaption { font-size: 12.5px; line-height: 1.6; color: var(--gray); margin-top: 10px; }

@@ -96,12 +96,13 @@
 
           <figure class="lead-fig" id="fig-lead">
             <div class="lead-legend" aria-hidden="true">
-              <span><i class="lg-bar"></i>All 510 pairs</span>
+              <span><i class="lg-bar lg-closed"></i>Closed-source (7)</span>
+              <span><i class="lg-bar lg-open"></i>Open-weight (7)</span>
               <span><i class="lg-agent"></i>Agent mode (331)</span>
               <span><i class="lg-reason"></i>Reasoning mode (179)</span>
             </div>
             <div class="lead-frame"><!-- LEAD_FIGURE --></div>
-            <figcaption><strong>At a glance.</strong> Pairwise accuracy of fourteen frontier model configurations across all 510 pairs, with Agent-mode (331) and Reasoning-mode (179) scores marked alongside the 43.7% random A/B baseline.</figcaption>
+            <figcaption><strong>At a glance.</strong> Pairwise accuracy of fourteen frontier model configurations across all 510 pairs, color-coded by release type—closed-source (teal, 7 models) vs. open-weight (amber, 7 models)—with Agent-mode (331) and Reasoning-mode (179) scores marked alongside the 43.7% random A/B baseline.</figcaption>
           </figure>
 
           <!-- SECTION 1 -->
@@ -167,12 +168,12 @@
 
             <figure class="blog-fig" id="fig-leaderboard">
               <div class="fig-frame" id="svg-leaderboard"></div>
-              <figcaption><strong>Figure 3. Official 510-pair accuracy and Agent vs. Reasoning gap across 14 configurations.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals relative to the 43.73% A/B random baseline. Right: Paired accuracy on Agent (331 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
+              <figcaption><strong>Figure 3. Official 510-pair accuracy and Agent vs. Reasoning gap across 14 configurations.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals, distinguishing closed-source models (teal, 7 configurations) from open-weight models (amber, 7 configurations) against the 43.73% A/B random baseline. Right: Paired accuracy on Agent (331 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
             </figure>
 
             <div class="prose" id="finding-1">
               <h3>GPT 6.2 breaks 60% overall and cracks 50% in Agent mode, yet a wide gap remains</h3>
-              <p>Top models clearly separate from uniform guessing (33.3%) and the A/B random baseline (43.73%), led by <strong>GPT 6.2 Astra xhigh at 60.59%</strong> (309/510)—the first configuration to cross 60% overall—followed by <strong>GPT 6.2 Sol xhigh at 55.10%</strong> (281/510), Gemini 4 Argon at <strong>52.03%</strong>, Claude Opus 5.5 high at <strong>49.15%</strong>, and GPT 6.1 Terra at 48.82%. Newer challengers MiniMax M4 max (41.57%), Kimi K3.1 Pro (40.98%), and Qwen4 Max xhigh (38.82%) step cleanly ahead of earlier flash-tier models (31.18%–34.64%), though they still trail the random A/B baseline.</p>
+              <p>Top models clearly separate from uniform guessing (33.3%) and the A/B random baseline (43.73%), led by <strong>GPT 6.2 Astra xhigh at 60.59%</strong> (309/510)—the first configuration to cross 60% overall—followed by <strong>GPT 6.2 Sol xhigh at 55.10%</strong> (281/510), Gemini 4 Argon at <strong>52.03%</strong>, Claude Opus 5.5 high at <strong>49.15%</strong>, and GPT 6.1 Terra at 48.82%. A clear gap separates proprietary and open-weight tiers: the top six configurations are all closed-source, while open-weight models are led by MiniMax M4 max (<strong>41.57%</strong>), Kimi K3.1 Pro (<strong>40.98%</strong>), and hy4 (<strong>40.92%</strong>)—stepping well ahead of earlier flash-tier open models (31.18%–34.64%), yet still trailing the random A/B baseline alongside closed-source Qwen4 Max xhigh (38.82%).</p>
               <p>The sharpest fault line remains between modes. GPT 6.2 Astra xhigh and GPT 6.2 Sol xhigh are the only two configurations to clear 50% in Agent mode (<strong>54.08%</strong> and <strong>50.45%</strong>), leaving all twelve other configurations below half. Even for the leading model, accuracy still drops 18.5 points when moving from inline Reasoning pairs (<strong>72.63%</strong>) to multi-file Agent repositories (54.08%).</p>
             </div>
 
@@ -209,7 +210,7 @@
 
             <figure class="blog-fig" id="fig-pareto">
               <div class="fig-frame" id="svg-pareto"></div>
-              <figcaption><strong>Figure 6. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across all 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated configurations.</figcaption>
+              <figcaption><strong>Figure 6. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across all 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate), color-coded by closed-source (teal) vs. open-weight (amber). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated closed-source configurations.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">

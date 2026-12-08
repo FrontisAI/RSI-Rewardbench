@@ -130,6 +130,54 @@
     'deepseek-v4.1-flash': 'DeepSeek v4.1 Flash',
   };
 
+  // Closed-source (proprietary) vs. Open-weight classification
+  const MODEL_OPENNESS = {
+    'gpt-6.2-astra:xhigh': 'closed',
+    'gpt-6.2-sol:xhigh': 'closed',
+    'gpt-6.1-sol:xhigh': 'closed',
+    'gemini-4-argon': 'closed',
+    'claude-opus-5-5': 'closed',
+    'gpt-6.1-terra': 'closed',
+    'claude-sonnet-5-5': 'closed',
+    'qwen4-max:xhigh': 'closed',
+    'MiniMax-M4:max': 'open',
+    'kimi-k3.1-pro': 'open',
+    'hy4': 'open',
+    'qwen3.8-flash': 'open',
+    'glm-5.3-flash': 'open',
+    'kimi-k2.6': 'open',
+    'deepseek-v4.1-flash': 'open',
+  };
+  const isOpenModel = m => (typeof m === 'string' ? MODEL_OPENNESS[m] : (m.openness || MODEL_OPENNESS[m.id])) === 'open';
+  const OPEN_PALETTE = {
+    closed: {
+      bar: '#6bc0cc',
+      barTop: '#2994a3',
+      ink: '#0d6e7b',
+      dot: '#0d8594',
+      pillBg: '#e8f5f7',
+      pillStroke: '#b9dfe4',
+      label: 'Closed',
+      full: 'Closed-source',
+    },
+    open: {
+      bar: '#e7ab58',
+      barTop: '#d68b2a',
+      ink: '#9a5a12',
+      dot: '#d68522',
+      pillBg: '#fdf3e4',
+      pillStroke: '#eed1a7',
+      label: 'Open',
+      full: 'Open-weight',
+    },
+  };
+  function drawOpenPill(parent, x, cy, isOpen) {
+    const p = isOpen ? OPEN_PALETTE.open : OPEN_PALETTE.closed;
+    const w = 40, h = 15;
+    parent.appendChild(el('rect', { x, y: cy - h / 2, width: w, height: h, rx: 7.5, fill: p.pillBg, stroke: p.pillStroke, 'stroke-width': 0.9 }));
+    txt(parent, x + w / 2, cy + 3.4, p.label, { mono: true, size: 9.6, weight: 600, anchor: 'middle', fill: p.ink });
+  }
+
   // =========================================================================
   // 1. FIG 01 — ESCALATING SANDBOX COST (3-TAB INTERACTIVE SVG)
   // =========================================================================
@@ -438,21 +486,23 @@
     }
 
     // Left panel: Overall 510
-    const lx0 = 216, lx1 = 536;
+    const lx0 = 242, lx1 = 550;
     const xL = v => lx0 + (v / 76) * (lx1 - lx0);
 
     // Right panel: Agent vs Reasoning dumbbell
-    const rx0 = 588, rx1 = 890;
+    const rx0 = 598, rx1 = 892;
     const xR = v => rx0 + ((v - 15) / 68) * (rx1 - rx0);
 
     txt(svg, lx0, 24, 'Overall accuracy, 510 pairs (95% CI)', { display: true, size: 13.6, weight: 600, fill: C.ink });
     txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 13.6, weight: 600, fill: C.ink });
 
-    // Legends
-    svg.appendChild(el('rect', { x: lx0, y: 36, width: 12, height: 8, rx: 2, fill: C.cyan }));
-    txt(svg, lx0 + 18, 44, 'Top 3', { size: 12.3, fill: C.muted });
-    svg.appendChild(el('line', { x1: lx0 + 75, y1: 40, x2: lx0 + 93, y2: 40, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
-    txt(svg, lx0 + 99, 44, 'A/B random (43.7%)', { size: 12.3, fill: C.muted });
+    // Legends (Closed-source vs. Open-weight)
+    svg.appendChild(el('rect', { x: lx0, y: 36, width: 12, height: 8, rx: 2, fill: OPEN_PALETTE.closed.bar }));
+    txt(svg, lx0 + 17, 44, 'Closed', { size: 12.1, fill: C.muted });
+    svg.appendChild(el('rect', { x: lx0 + 68, y: 36, width: 12, height: 8, rx: 2, fill: OPEN_PALETTE.open.bar }));
+    txt(svg, lx0 + 85, 44, 'Open-weight', { size: 12.1, fill: C.muted });
+    svg.appendChild(el('line', { x1: lx0 + 172, y1: 40, x2: lx0 + 188, y2: 40, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
+    txt(svg, lx0 + 194, 44, 'Random (43.7%)', { size: 12.1, fill: C.muted });
 
     svg.appendChild(el('rect', { x: rx0 + 2.5, y: 36.5, width: 7, height: 7, fill: C.ink, transform: `rotate(45 ${rx0 + 6} 40)` }));
     txt(svg, rx0 + 16, 44, 'Agent (331)', { size: 12.3, fill: C.muted });
@@ -481,28 +531,31 @@
       const [lo, hi] = ciMap.get(r.id) || [acc - 3, acc + 3];
       const ag = rowsAg.get(r.id);
       const re = rowsRe.get(r.id);
-      const isTop = i < 3;
+      const open = isOpenModel(r);
+      const pal = open ? OPEN_PALETTE.open : OPEN_PALETTE.closed;
+      const isLeader = i === 0;
       const g = svg.appendChild(el('g', { class: 'row-g' }));
-      g.appendChild(el('rect', { x: 14, y: top + i * rowH, width: W - 28, height: rowH, fill: 'transparent' }));
+      g.appendChild(el('rect', { x: 12, y: top + i * rowH, width: W - 24, height: rowH, fill: 'transparent' }));
 
       if (i % 2 === 1) {
-        g.appendChild(el('rect', { x: 14, y: top + i * rowH, width: W - 28, height: rowH, fill: '#fbfbf9' }));
+        g.appendChild(el('rect', { x: 12, y: top + i * rowH, width: W - 24, height: rowH, fill: '#fbfbf9' }));
       }
 
-      // Rank + Model Name
-      txt(g, 22, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 12.3, weight: 600, fill: isTop ? C.cyan : C.muted });
-      txt(g, 46, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 13.2, weight: isTop ? 600 : 500, fill: C.ink });
+      // Rank + Model Name + Open/Closed pill
+      txt(g, 18, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 12.1, weight: 600, fill: pal.ink });
+      txt(g, 40, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 12.8, weight: i < 3 ? 600 : 500, fill: C.ink });
+      drawOpenPill(g, 192, cy, open);
 
       // Overall bar + CI whisker
       g.appendChild(el('rect', {
         x: lx0, y: cy - 6, width: Math.max(2, xL(acc) - lx0), height: 12, rx: 2,
-        fill: isTop ? '#7cc8d0' : '#d0d4d8',
+        fill: isLeader ? pal.barTop : pal.bar,
         class: 'a-x', style: `--i:${i}`,
       }));
       g.appendChild(el('line', { x1: xL(lo), y1: cy, x2: xL(hi), y2: cy, stroke: C.slate, 'stroke-width': 1.1 }));
       g.appendChild(el('line', { x1: xL(lo), y1: cy - 3.5, x2: xL(lo), y2: cy + 3.5, stroke: C.slate, 'stroke-width': 1.1 }));
       g.appendChild(el('line', { x1: xL(hi), y1: cy - 3.5, x2: xL(hi), y2: cy + 3.5, stroke: C.slate, 'stroke-width': 1.1 }));
-      txt(g, xL(hi) + 7, cy + 4, `${acc.toFixed(1)}%`, { mono: true, size: 12.3, weight: 600, fill: isTop ? '#0e6673' : C.slate });
+      txt(g, xL(hi) + 7, cy + 4, `${acc.toFixed(1)}%`, { mono: true, size: 12.2, weight: 600, fill: pal.ink });
 
       // Right dumbbell: Agent vs Reasoning
       const pxAg = xR(ag), pxRe = xR(re);
@@ -566,7 +619,8 @@
       const d = v - 43.73;
       const col = cols[c];
       const label = isDom ? catName(col.id) : col.id;
-      tip.innerHTML = `<b>${SHORT_MODEL[rows[r].id] || rows[r].name}</b><span>${label} · ${col.l2.replace('n=', 'n = ')}</span>` +
+      const openTag = isOpenModel(rows[r]) ? 'Open-weight' : 'Closed-source';
+      tip.innerHTML = `<b>${SHORT_MODEL[rows[r].id] || rows[r].name}</b><span>${openTag} · ${label} · ${col.l2.replace('n=', 'n = ')}</span>` +
         `<strong>${v.toFixed(1)}%</strong><em class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '+' : '−'}${Math.abs(d).toFixed(1)} pts vs random A/B</em>`;
       const fb = frame.getBoundingClientRect(), cb = cell.getBoundingClientRect();
       const cx = cb.left - fb.left + frame.scrollLeft + cb.width / 2;
@@ -621,8 +675,14 @@
     const y0 = 96, cellH = 32;
     const W = 920, H = y0 + rowsAll.length * cellH + 34;
     const svg = makeSvg(W, H, `Accuracy heatmap across ${isDom ? '4 domains' : 'top 10 benchmarks'}`);
-    const x0 = 204, x1 = W - 24;
+    const x0 = 236, x1 = W - 24;
     const cellW = (x1 - x0) / cols.length;
+
+    // Top-left Openness legend
+    drawOpenPill(svg, 24, 16, false);
+    txt(svg, 70, 20, 'Closed-source (7)', { size: 11.6, fill: C.muted });
+    drawOpenPill(svg, 178, 16, true);
+    txt(svg, 224, 20, 'Open-weight (7)', { size: 11.6, fill: C.muted });
 
     // Colorbar legend top right
     const cbX = x1 - 180, cbY = 8, cbW = 160;
@@ -648,8 +708,10 @@
     // Rows & cells
     rowsAll.forEach((r, i) => {
       const y = y0 + i * cellH;
+      const cy = y + cellH / 2;
       const rl = svg.appendChild(el('g', { class: 'hm-rowlabel', 'data-r': i }));
-      txt(rl, x0 - 10, y + cellH / 2 + 4, SHORT_MODEL[r.id] || r.name, { size: 12.8, weight: i < 3 ? 600 : 500, anchor: 'end', fill: C.ink });
+      txt(rl, x0 - 54, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 12.5, weight: i < 3 ? 600 : 500, anchor: 'end', fill: C.ink });
+      drawOpenPill(rl, x0 - 48, cy, isOpenModel(r));
       matrix[i].forEach((v, j) => {
         const x = x0 + j * cellW;
         const bg = heatColor(v);
@@ -795,8 +857,16 @@
     const xOf = m => gx0 + ((Math.log10(100) - Math.log10(m)) / (Math.log10(100) - Math.log10(8))) * (gx1 - gx0);
     const yOf = a => gy1 - ((a - 27) / (60 - 27)) * (gy1 - gy0);
 
+    // Top-left legend: Closed vs. Open-weight + Pareto frontier
+    svg.appendChild(el('circle', { cx: gx0 + 12, cy: gy0 - 14, r: 4.5, fill: OPEN_PALETTE.closed.dot }));
+    txt(svg, gx0 + 22, gy0 - 10, 'Closed-source', { size: 11.8, fill: C.muted });
+    svg.appendChild(el('circle', { cx: gx0 + 122, cy: gy0 - 14, r: 4.5, fill: OPEN_PALETTE.open.dot }));
+    txt(svg, gx0 + 132, gy0 - 10, 'Open-weight', { size: 11.8, fill: C.muted });
+    svg.appendChild(el('line', { x1: gx0 + 224, y1: gy0 - 14, x2: gx0 + 244, y2: gy0 - 14, stroke: C.emerald, 'stroke-width': 2 }));
+    txt(svg, gx0 + 250, gy0 - 10, 'Pareto frontier', { size: 11.8, fill: C.muted });
+
     // Quiet directional cue top-right (no boxed badge)
-    txt(svg, gx1 - 4, gy0 + 16, 'Faster & more accurate ↗', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.emerald });
+    txt(svg, gx1 - 4, gy0 - 10, 'Faster & more accurate ↗', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.emerald });
 
     for (const t of [80, 60, 40, 30, 20, 15, 10]) {
       const px = xOf(t);
@@ -840,17 +910,26 @@
     pts.forEach((m, i) => {
       const px = xOf(m.minutes), py = yOf(m.accuracy * 100);
       const isF = frontSet.has(i);
-            svg.appendChild(el('circle', {
+      const open = isOpenModel(m.id);
+      const pal = open ? OPEN_PALETTE.open : OPEN_PALETTE.closed;
+      if (isF) {
+        svg.appendChild(el('circle', {
+          class: 'a-pop', style: `--i:${i}`,
+          cx: px, cy: py, r: 9.5,
+          fill: 'none', stroke: pal.dot, 'stroke-width': 1.2, opacity: 0.38,
+        }));
+      }
+      svg.appendChild(el('circle', {
         class: 'a-pop', style: `--i:${i}`,
-        cx: px, cy: py, r: isF ? 6 : 4.5,
-        fill: isF ? C.emerald : '#8d949b', stroke: '#ffffff', 'stroke-width': 1.8,
+        cx: px, cy: py, r: isF ? 6.2 : 4.8,
+        fill: pal.dot, stroke: '#ffffff', 'stroke-width': 1.8,
       }));
       const [txtLbl, subLbl, dx, dy, anc] = labels[m.id] || [m.id, null, 8, -8, 'start'];
       haloText(svg, px + dx, py + dy, txtLbl, {
         size: isF ? 11.5 : 10.8,
         weight: isF ? 600 : 500,
         anchor: anc,
-        fill: isF ? '#0a5f68' : C.slate,
+        fill: isF ? '#0a5f68' : (open ? pal.ink : C.slate),
       });
       if (subLbl) {
         haloText(svg, px + dx, py + dy + 13, subLbl, {
