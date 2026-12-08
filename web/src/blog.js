@@ -113,12 +113,17 @@
 
   // Short readable model names
   const SHORT_MODEL = {
+    'gpt-6.2-astra:xhigh': 'GPT 6.2 Astra xhigh',
+    'gpt-6.2-sol:xhigh': 'GPT 6.2 Sol xhigh',
     'gpt-6.1-sol:xhigh': 'GPT 6.1 Sol xhigh',
     'gemini-4-argon': 'Gemini 4 Argon',
     'claude-opus-5-5': 'Claude Opus 5.5 high',
     'gpt-6.1-terra': 'GPT 6.1 Terra default',
     'claude-sonnet-5-5': 'Claude Sonnet 5.5',
+    'MiniMax-M4:max': 'MiniMax M4 max',
+    'kimi-k3.1-pro': 'Kimi K3.1 Pro',
     'hy4': 'hy4',
+    'qwen4-max:xhigh': 'Qwen4 Max xhigh',
     'qwen3.8-flash': 'Qwen3.8 Flash',
     'glm-5.3-flash': 'GLM 5.3 Flash',
     'kimi-k2.6': 'Kimi K2.6',
@@ -419,22 +424,26 @@
   // 4. FIG 04 — OVERALL LEADERBOARD + AGENT VS REASONING SPLIT
   // =========================================================================
   function renderLeaderboard() {
-    const W = 920, H = 486;
-    const svg = makeSvg(W, H, '510-pair overall accuracy with 95% confidence intervals and Agent vs Reasoning split');
-
     const rowsAll = release510.boards.all.all.rows;
+    const nRows = rowsAll.length;
+    const top = 70, rowH = 34;
+    const W = 920, H = top + nRows * rowH + 38;
+    const svg = makeSvg(W, H, `510-pair overall accuracy across ${nRows} configurations with 95% confidence intervals and Agent vs Reasoning split`);
+
     const rowsAg = new Map(release510.boards.all.agent.rows.map(r => [r.id, r.accuracy * 100]));
     const rowsRe = new Map(release510.boards.all.reasoning.rows.map(r => [r.id, r.accuracy * 100]));
-    const ciMap = new Map(stats.efficiency.map(e => [e.id, e.ci.map(v => v * 100)]));
+    const ciMap = new Map(Object.entries(stats.ci || {}).map(([id, ci]) => [id, ci.map(v => v * 100)]));
+    for (const e of stats.efficiency) {
+      if (!ciMap.has(e.id)) ciMap.set(e.id, e.ci.map(v => v * 100));
+    }
 
-    const top = 70, rowH = 37;
     // Left panel: Overall 510
-    const lx0 = 214, lx1 = 534;
-    const xL = v => lx0 + (v / 70) * (lx1 - lx0);
+    const lx0 = 216, lx1 = 536;
+    const xL = v => lx0 + (v / 76) * (lx1 - lx0);
 
     // Right panel: Agent vs Reasoning dumbbell
     const rx0 = 588, rx1 = 890;
-    const xR = v => rx0 + ((v - 15) / 65) * (rx1 - rx0);
+    const xR = v => rx0 + ((v - 15) / 68) * (rx1 - rx0);
 
     txt(svg, lx0, 24, 'Overall accuracy, 510 pairs (95% CI)', { display: true, size: 13.6, weight: 600, fill: C.ink });
     txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 13.6, weight: 600, fill: C.ink });
@@ -453,16 +462,16 @@
     // Grids
     for (const v of [0, 20, 40, 60]) {
       const px = xL(v);
-      svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + 10 * rowH, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.muted });
+      svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + nRows * rowH, stroke: C.grid, 'stroke-width': 1 }));
+      txt(svg, px, top + nRows * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.muted });
     }
     // A/B random line on left
-    svg.appendChild(el('line', { x1: xL(43.73), y1: top - 8, x2: xL(43.73), y2: top + 10 * rowH, stroke: C.coral, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', opacity: 0.75 }));
+    svg.appendChild(el('line', { x1: xL(43.73), y1: top - 8, x2: xL(43.73), y2: top + nRows * rowH, stroke: C.coral, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', opacity: 0.75 }));
 
     for (const v of [20, 35, 50, 65, 80]) {
       const px = xR(v);
-      svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + 10 * rowH, stroke: v === 50 ? '#d8d5cd' : C.grid, 'stroke-width': v === 50 ? 1.5 : 1, 'stroke-dasharray': v === 50 ? '4 3' : null }));
-      txt(svg, px, top + 10 * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: v === 50 ? C.ink : C.muted });
+      svg.appendChild(el('line', { x1: px, y1: top - 8, x2: px, y2: top + nRows * rowH, stroke: v === 50 ? '#d8d5cd' : C.grid, 'stroke-width': v === 50 ? 1.5 : 1, 'stroke-dasharray': v === 50 ? '4 3' : null }));
+      txt(svg, px, top + nRows * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: v === 50 ? C.ink : C.muted });
     }
     haloText(svg, xR(50), top - 11, '50%', { mono: true, size: 11.4, weight: 600, anchor: 'middle', fill: C.slate });
 
@@ -609,9 +618,10 @@
       });
     });
 
-    const W = 920, H = 494;
+    const y0 = 96, cellH = 32;
+    const W = 920, H = y0 + rowsAll.length * cellH + 34;
     const svg = makeSvg(W, H, `Accuracy heatmap across ${isDom ? '4 domains' : 'top 10 benchmarks'}`);
-    const x0 = 204, x1 = W - 24, y0 = 96, cellH = 34;
+    const x0 = 204, x1 = W - 24;
     const cellW = (x1 - x0) / cols.length;
 
     // Colorbar legend top right

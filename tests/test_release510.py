@@ -11,20 +11,27 @@ class Release510Tests(unittest.TestCase):
 
     def test_frozen_common_cohort(self):
         data = self.data
-        self.assertEqual((data["pair_count"], data["benchmark_count"], data["model_count"]), (510, 30, 10))
+        self.assertEqual((data["pair_count"], data["benchmark_count"], data["model_count"]), (510, 30, 14))
         self.assertEqual(data["modes"], {"agent": 331, "reasoning": 179})
         self.assertEqual(data["cohorts"], {"golden2": 91, "golden3": 419})
         ids = [m["id"] for m in data["models"]]
         self.assertNotIn("gpt-6.1-sol", ids)
-        self.assertIn("gpt-6.1-sol:xhigh", ids)
-        self.assertEqual(len(set(ids)), 10)
+        self.assertNotIn("gpt-6.1-sol:xhigh", ids)
+        self.assertIn("gpt-6.2-astra:xhigh", ids)
+        self.assertIn("gpt-6.2-sol:xhigh", ids)
+        self.assertEqual(len(set(ids)), 14)
         board = data["boards"]["all"]["all"]
-        expected = [55.42, 52.03, 49.15, 48.82, 45.29, 40.92, 34.64, 33.07, 32.35, 31.18]
+        expected = [60.59, 55.10, 52.03, 49.15, 48.82, 45.29, 41.57, 40.98, 40.92, 38.82, 34.64, 33.07, 32.35, 31.18]
         self.assertEqual([round(r["accuracy"] * 100, 2) for r in board["rows"]], expected)
-        self.assertEqual(sum(r["valid"] for r in board["rows"]), 6919)
-        self.assertEqual(sum(r["planned"] for r in board["rows"]), 6920)
+        self.assertEqual(sum(r["valid"] for r in board["rows"]), 8777)
+        self.assertEqual(sum(r["planned"] for r in board["rows"]), 8778)
+        avg1_ids = {"gpt-6.2-astra:xhigh", "gpt-6.2-sol:xhigh", "MiniMax-M4:max", "kimi-k3.1-pro", "qwen4-max:xhigh"}
         for row in board["rows"]:
-            self.assertEqual(row["valid"], 691 if row["id"] == "claude-sonnet-5-5" else 692)
+            if row["id"] in avg1_ids:
+                self.assertEqual(row["valid"], 510)
+                self.assertEqual(row["planned"], 510)
+            else:
+                self.assertEqual(row["valid"], 691 if row["id"] == "claude-sonnet-5-5" else 692)
 
     def test_all_slices_and_public_breakdowns(self):
         data = self.data

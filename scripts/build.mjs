@@ -34,11 +34,11 @@ function leadFigure(release, compact = false) {
   const byMode = mode => new Map(all[mode].rows.map(r => [r.id, r.accuracy]));
   const agent = byMode('agent'), reasoning = byMode('reasoning');
   const base = all.all.baselines.random_ab;
-  const W = compact ? 400 : 720, L = compact ? 134 : 176, R = compact ? 42 : 64, top = 34, rowH = compact ? 25 : 27, H = top + rows.length * rowH + 30;
-  const x = v => L + (v / 0.7) * (W - L - R);
+  const W = compact ? 400 : 720, L = compact ? 134 : 186, R = compact ? 42 : 58, top = 34, rowH = compact ? 24 : 26, H = top + rows.length * rowH + 30;
+  const x = v => L + (v / 0.8) * (W - L - R);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   let g = '';
-  for (const t of compact ? [0, 0.2, 0.4, 0.6] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]) {
+  for (const t of compact ? [0, 0.2, 0.4, 0.6, 0.8] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]) {
     g += `<line class="lf-grid" x1="${x(t)}" y1="${top - 8}" x2="${x(t)}" y2="${H - 26}"/><text class="lf-tick" x="${x(t)}" y="${H - 10}">${Math.round(t * 100)}%</text>`;
   }
   rows.forEach((r, i) => {
@@ -56,7 +56,7 @@ function leadFigure(release, compact = false) {
     g += `<g class="lf-row">${row}</g>`;
   });
   g += `<line class="lf-base" x1="${x(base)}" y1="${top - 14}" x2="${x(base)}" y2="${H - 26}"/><text class="lf-base-label" x="${x(base) + 6}" y="${top - 16}">Random A/B ${(base * 100).toFixed(1)}%</text>`;
-  return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ten model configurations on 510 pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+  return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ${rows.length} model configurations on 510 pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
 
 const blogJson = JSON.stringify({ release510, runtime, stats: blogStats }).replaceAll('<', '\\u003c');

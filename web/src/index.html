@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="AI4AI RewardBench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 510 pairs from 30 benchmarks, ten model configurations.">
+  <meta name="description" content="AI4AI RewardBench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 510 pairs from 30 benchmarks, 14 model configurations.">
   <meta property="og:title" content="AI4AI RewardBench">
-  <meta property="og:description" content="Can a model tell which candidate solution will win before it runs? 510 pairs from 30 AI-for-AI benchmarks, ten model configurations, scored against measured results.">
+  <meta property="og:description" content="Can a model tell which candidate solution will win before it runs? 510 pairs from 30 AI-for-AI benchmarks, 14 model configurations, scored against measured results.">
   <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
   <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
   <meta property="og:type" content="website">
@@ -146,7 +146,7 @@
           <span>source benchmarks</span>
         </div>
         <div class="stat-cell">
-          <strong id="model-count" data-count="10">10</strong>
+          <strong id="model-count" data-count="14">14</strong>
           <span>model configurations</span>
         </div>
         <div class="stat-cell">
@@ -154,7 +154,7 @@
           <span>evaluation modes</span>
         </div>
         <div class="stat-cell">
-          <strong data-count="6919">6,919</strong>
+          <strong data-count="8777">8,777</strong>
           <span>scored answers</span>
         </div>
       </div>
@@ -169,7 +169,7 @@
             <p class="eyebrow">LEADERBOARD</p>
             <h2>Accuracy by model configuration</h2>
           </div>
-          <p>Ten configurations on 510 pairs. Select a category or mode to filter, or a row to see scores by source benchmark.</p>
+          <p>Fourteen configurations on 510 pairs. Select a category or mode to filter, or a row to see scores by source benchmark.</p>
         </div>
 
         <div class="board-categories" id="board-categories" role="group" aria-label="Leaderboard category"></div>
@@ -232,7 +232,7 @@
         </div>
 
         <p class="scoring-note">
-          Each pair has equal weight. Golden2 averages three repeats per pair. For Claude Sonnet on AAB15-P016, only repeats 1 and 3 returned an answer. Golden3 uses one answer per pair.
+          Each pair has equal weight. The nine earlier configurations average three repeats per pair on Golden2 (with repeats 1 and 3 scored for Claude Sonnet on AAB15-P016) and one on Golden3; the five newer additions (GPT 6.2 Astra, GPT 6.2 Sol, MiniMax M4, Kimi K3.1 Pro, and Qwen4 Max) use one pass per pair (avg@1) across all 510 pairs.
         </p>
 
         <div class="baseline-row">
@@ -263,23 +263,23 @@
             <p class="eyebrow">FINDINGS</p>
             <h2 id="findings-heading">What the results show</h2>
           </div>
-          <p>Four results from 6,919 scored answers. The blog post covers each one in detail, with traces and ablations.</p>
+          <p>Four headline results from 8,777 scored answers. The blog post covers each one in detail, with traces and ablations.</p>
         </div>
         <div class="results-grid">
           <div class="result-item">
-            <span class="result-value">55.4%</span>
-            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Best model</span><span class="rv-t"><i style="width:55.4%"></i></span><span class="rv-v">55.4</span></div><div class="rv-row"><span class="rv-l">Random A/B</span><span class="rv-t"><i style="width:43.7%"></i></span><span class="rv-v">43.7</span></div></div>
-            <p><strong>Highest accuracy</strong>, GPT 6.1 Sol (xhigh). Picking A or B at random gives 43.7%.</p>
+            <span class="result-value">60.6%</span>
+            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Best model</span><span class="rv-t"><i style="width:60.6%"></i></span><span class="rv-v">60.6</span></div><div class="rv-row"><span class="rv-l">Random A/B</span><span class="rv-t"><i style="width:43.7%"></i></span><span class="rv-v">43.7</span></div></div>
+            <p><strong>Highest accuracy</strong>, GPT 6.2 Astra (xhigh), followed by GPT 6.2 Sol (xhigh) at 55.1%. Picking A or B at random gives 43.7%.</p>
           </div>
           <div class="result-item">
-            <span class="result-value">49.1%</span>
-            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Agent best</span><span class="rv-t"><i style="width:49.1%"></i></span><span class="rv-v">49.1</span></div><div class="rv-row"><span class="rv-l">Reasoning best</span><span class="rv-t"><i style="width:67.0%"></i></span><span class="rv-v">67.0</span></div></div>
-            <p><strong>Best score on Agent-mode pairs</strong>, where the model reads a repository with read-only tools. All ten configurations are below 50%.</p>
+            <span class="result-value">54.1%</span>
+            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Agent best</span><span class="rv-t"><i style="width:54.1%"></i></span><span class="rv-v">54.1</span></div><div class="rv-row"><span class="rv-l">Reasoning best</span><span class="rv-t"><i style="width:72.6%"></i></span><span class="rv-v">72.6</span></div></div>
+            <p><strong>Best score on Agent-mode pairs</strong> (GPT 6.2 Astra; GPT 6.2 Sol reaches 50.5%). Twelve of 14 configurations remain below 50%.</p>
           </div>
           <div class="result-item">
             <span class="result-value">52.2%</span>
             <div class="rviz" aria-hidden="true"><div class="rv-row"><span class="rv-l">Stated conf.</span><span class="rv-t"><i style="width:90%"></i></span><span class="rv-v">90</span></div><div class="rv-row on"><span class="rv-l">Actual</span><span class="rv-t"><i style="width:52.2%"></i></span><span class="rv-v">52.2</span></div></div>
-            <p><strong>Accuracy of answers given with ≥90% confidence</strong> (521 answers).</p>
+            <p><strong>Accuracy at ≥90% stated confidence</strong> (521 answers from the initial 10-model calibration study).</p>
           </div>
           <div class="result-item">
             <span class="result-value">3.1–153×</span>
@@ -287,7 +287,7 @@
             <p><strong>Judgment speed relative to running one candidate</strong>, on 12 long-running benchmarks (Claude Opus 5.5 high).</p>
           </div>
         </div>
-        <p class="results-note">Pairs that every model had answered correctly in earlier runs were removed during curation, which lowers scores overall. See the <a href="#protocol">method notes</a> and the limitations section of the <a href="blog/#limitations">blog post</a>.</p>
+        <p class="results-note">Pairs that every model had answered correctly in earlier runs were removed during curation, which lowers scores overall. See the <a href="#protocol">method notes</a> and the <a href="blog/#findings">blog post</a>.</p>
       </div>
     </section>
 
@@ -360,15 +360,15 @@
           <div class="protocol-details">
             <details open>
               <summary><span class="q-num">01</span><span class="q-title">What do these results establish?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>The 510 pairs come from 30 source benchmarks. Each pair passed review and has scored answers from all 11 historical configurations. This release displays ten of those configurations, including Sol at xhigh effort.</p>
+              <p>The 510 pairs come from 30 source benchmarks and were selected on a frozen common cohort. This release displays 14 model configurations: nine from the initial cohort plus five newer evaluations (GPT 6.2 Astra xhigh, GPT 6.2 Sol xhigh replacing GPT 6.1 Sol xhigh, MiniMax M4 max, Kimi K3.1 Pro, and Qwen4 Max xhigh).</p>
             </details>
             <details>
               <summary><span class="q-num">02</span><span class="q-title">How are the two modes evaluated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>On 179 Reasoning pairs, the judge receives the public materials inline. On 331 Agent pairs, it can inspect files with read-only tools. Both modes use fixed A/B order and withhold the reference label. Sol uses xhigh reasoning effort and Opus 5.5 uses high.</p>
+              <p>On 179 Reasoning pairs, the model receives the public materials inline. On 331 Agent pairs, it inspects files with read-only tools. Both modes use fixed A/B order and withhold the reference label. GPT 6.2 Astra, GPT 6.2 Sol, and Qwen4 Max use xhigh effort; MiniMax M4 uses max; Opus 5.5 uses high.</p>
             </details>
             <details>
               <summary><span class="q-num">03</span><span class="q-title">Which runs are compared?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>Golden2 contributes 91 pairs with three scheduled answers each. Golden3 contributes 419 pairs with one answer each. For Claude Sonnet 5.5 on AAB15-P016, repeat 2 was filtered and the other two answers are scored. The ten configurations have 6,919 scored answers across 6,920 scheduled answers.</p>
+              <p>For the nine retained configurations, Golden2 contributes 91 pairs with three scheduled answers each (with repeat 2 filtered for Claude Sonnet 5.5 on AAB15-P016) and Golden3 contributes 419 pairs with one answer each. The five newer configurations were scored at one valid pass per pair (avg@1) across all 510 pairs, totaling 8,777 scored answers across 8,778 scheduled answers.</p>
             </details>
             <details>
               <summary><span class="q-num">04</span><span class="q-title">How are the category scores calculated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
