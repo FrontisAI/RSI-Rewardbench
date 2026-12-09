@@ -11,9 +11,9 @@ class Release510Tests(unittest.TestCase):
 
     def test_frozen_common_cohort(self):
         data = self.data
-        self.assertEqual((data["pair_count"], data["benchmark_count"], data["model_count"]), (510, 30, 14))
-        self.assertEqual(data["modes"], {"agent": 331, "reasoning": 179})
-        self.assertEqual(data["cohorts"], {"golden2": 91, "golden3": 419})
+        self.assertEqual((data["pair_count"], data["benchmark_count"], data["model_count"]), (527, 31, 14))
+        self.assertEqual(data["modes"], {"agent": 348, "reasoning": 179})
+        self.assertEqual(data["cohorts"], {"golden2": 91, "golden3": 419, "core17": 17})
         ids = [m["id"] for m in data["models"]]
         self.assertNotIn("gpt-6.1-sol", ids)
         self.assertNotIn("gpt-6.1-sol:xhigh", ids)
@@ -23,22 +23,22 @@ class Release510Tests(unittest.TestCase):
         self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "closed"), 7)
         self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "open"), 7)
         board = data["boards"]["all"]["all"]
-        expected = [60.59, 55.10, 52.03, 49.15, 48.82, 45.29, 41.57, 40.98, 40.92, 38.82, 34.64, 33.07, 32.35, 31.18]
+        expected = [60.53, 55.03, 51.30, 49.46, 48.96, 44.40, 41.18, 40.92, 40.42, 38.52, 34.66, 33.02, 32.95, 30.74]
         self.assertEqual([round(r["accuracy"] * 100, 2) for r in board["rows"]], expected)
-        self.assertEqual(sum(r["valid"] for r in board["rows"]), 8777)
-        self.assertEqual(sum(r["planned"] for r in board["rows"]), 8778)
+        self.assertEqual(sum(r["valid"] for r in board["rows"]), 9015)
+        self.assertEqual(sum(r["planned"] for r in board["rows"]), 9016)
         avg1_ids = {"gpt-6.2-astra:xhigh", "gpt-6.2-sol:xhigh", "MiniMax-M4:max", "kimi-k3.1-pro", "qwen4-max:xhigh"}
         for row in board["rows"]:
             if row["id"] in avg1_ids:
-                self.assertEqual(row["valid"], 510)
-                self.assertEqual(row["planned"], 510)
+                self.assertEqual(row["valid"], 527)
+                self.assertEqual(row["planned"], 527)
             else:
-                self.assertEqual(row["valid"], 691 if row["id"] == "claude-sonnet-5-5" else 692)
+                self.assertEqual(row["valid"], 708 if row["id"] == "claude-sonnet-5-5" else 709)
 
     def test_all_slices_and_public_breakdowns(self):
         data = self.data
         categories = {c["id"]: c for c in data["categories"]}
-        cat_counts = {"ml": 208, "training": 123, "systems": 92, "solving": 87}
+        cat_counts = {"ml": 213, "training": 134, "systems": 93, "solving": 87}
         self.assertEqual({k: v["pairs"] for k, v in categories.items()}, cat_counts)
         self.assertEqual(set(data["boards"]), {*cat_counts, "all"})
         ids = {m["id"] for m in data["models"]}

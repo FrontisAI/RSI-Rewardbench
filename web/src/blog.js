@@ -391,11 +391,12 @@
   }
 
   // =========================================================================
-  // 2. FIG 02 — BENCHMARK TAXONOMY (510 PAIRS ACROSS 4 DOMAINS)
+  // 2. FIG 02 — BENCHMARK TAXONOMY (527 PAIRS ACROSS 4 DOMAINS)
   // =========================================================================
   function renderTaxonomy() {
     const W = 920, H = 328;
-    const svg = makeSvg(W, H, '510 pairs across 4 research domains and 30 source benchmarks');
+    const totalPairs = release510.pair_count;
+    const svg = makeSvg(W, H, `${totalPairs} pairs across 4 research domains and ${release510.benchmark_count} source benchmarks`);
     const cats = release510.categories;
     const palette = [
       { main: C.cyan, soft: C.cyanSoft, label: 'ML Algorithm Optimization' },
@@ -404,11 +405,11 @@
       { main: '#a39f96', soft: '#f3f2ee', label: 'Mathematical Solving & Control' },
     ];
 
-    // Top proportional stacked bar (total = 510)
+    // Top proportional stacked bar
     const bx = 24, by = 18, bw = W - 48, bh = 38;
     let curX = bx;
     cats.forEach((c, i) => {
-      const segW = (c.pairs / 510) * bw;
+      const segW = (c.pairs / totalPairs) * bw;
       const col = palette[i].main;
       svg.appendChild(el('rect', {
         x: curX + (i > 0 ? 2 : 0),
@@ -419,7 +420,7 @@
         fill: col,
         class: 'a-x', style: `--i:${i * 2}`,
       }));
-      txt(svg, curX + segW / 2, by + 23, `${c.pairs} (${Math.round((c.pairs / 510) * 100)}%)`, {
+      txt(svg, curX + segW / 2, by + 23, `${c.pairs} (${Math.round((c.pairs / totalPairs) * 100)}%)`, {
         mono: true, size: 13.2, weight: 600, anchor: 'middle', fill: '#ffffff',
       });
       curX += segW;
@@ -474,9 +475,13 @@
   function renderLeaderboard() {
     const rowsAll = release510.boards.all.all.rows;
     const nRows = rowsAll.length;
+    const totalPairs = release510.pair_count;
+    const nAg = release510.modes.agent;
+    const nRe = release510.modes.reasoning;
+    const randAb = release510.boards.all.all.baselines.random_ab * 100;
     const top = 70, rowH = 34;
     const W = 920, H = top + nRows * rowH + 38;
-    const svg = makeSvg(W, H, `510-pair overall accuracy across ${nRows} configurations with 95% confidence intervals and Agent vs Reasoning split`);
+    const svg = makeSvg(W, H, `${totalPairs}-pair overall accuracy across ${nRows} configurations with 95% confidence intervals and Agent vs Reasoning split`);
 
     const rowsAg = new Map(release510.boards.all.agent.rows.map(r => [r.id, r.accuracy * 100]));
     const rowsRe = new Map(release510.boards.all.reasoning.rows.map(r => [r.id, r.accuracy * 100]));
@@ -485,7 +490,7 @@
       if (!ciMap.has(e.id)) ciMap.set(e.id, e.ci.map(v => v * 100));
     }
 
-    // Left panel: Overall 510
+    // Left panel: Overall
     const lx0 = 242, lx1 = 550;
     const xL = v => lx0 + (v / 76) * (lx1 - lx0);
 
@@ -493,8 +498,8 @@
     const rx0 = 598, rx1 = 892;
     const xR = v => rx0 + ((v - 15) / 68) * (rx1 - rx0);
 
-    txt(svg, lx0, 24, 'Overall accuracy, 510 pairs (95% CI)', { display: true, size: 13.6, weight: 600, fill: C.ink });
-    txt(svg, rx0, 24, 'Agent (331) vs. Reasoning (179)', { display: true, size: 13.6, weight: 600, fill: C.ink });
+    txt(svg, lx0, 24, `Overall accuracy, ${totalPairs} pairs (95% CI)`, { display: true, size: 13.6, weight: 600, fill: C.ink });
+    txt(svg, rx0, 24, `Agent (${nAg}) vs. Reasoning (${nRe})`, { display: true, size: 13.6, weight: 600, fill: C.ink });
 
     // Legends (Closed-source vs. Open-weight)
     svg.appendChild(el('rect', { x: lx0, y: 36, width: 12, height: 8, rx: 2, fill: OPEN_PALETTE.closed.bar }));
@@ -502,12 +507,12 @@
     svg.appendChild(el('rect', { x: lx0 + 68, y: 36, width: 12, height: 8, rx: 2, fill: OPEN_PALETTE.open.bar }));
     txt(svg, lx0 + 85, 44, 'Open-weight', { size: 12.1, fill: C.muted });
     svg.appendChild(el('line', { x1: lx0 + 172, y1: 40, x2: lx0 + 188, y2: 40, stroke: C.coral, 'stroke-width': 1.5, 'stroke-dasharray': '3 3' }));
-    txt(svg, lx0 + 194, 44, 'Random (43.7%)', { size: 12.1, fill: C.muted });
+    txt(svg, lx0 + 194, 44, `Random (${randAb.toFixed(1)}%)`, { size: 12.1, fill: C.muted });
 
     svg.appendChild(el('rect', { x: rx0 + 2.5, y: 36.5, width: 7, height: 7, fill: C.ink, transform: `rotate(45 ${rx0 + 6} 40)` }));
-    txt(svg, rx0 + 16, 44, 'Agent (331)', { size: 12.3, fill: C.muted });
+    txt(svg, rx0 + 16, 44, `Agent (${nAg})`, { size: 12.3, fill: C.muted });
     svg.appendChild(el('circle', { cx: rx0 + 105, cy: 40, r: 4.2, fill: '#ffffff', stroke: C.emerald, 'stroke-width': 1.8 }));
-    txt(svg, rx0 + 115, 44, 'Reasoning (179)', { size: 12.3, fill: C.muted });
+    txt(svg, rx0 + 115, 44, `Reasoning (${nRe})`, { size: 12.3, fill: C.muted });
 
     // Grids
     for (const v of [0, 20, 40, 60]) {
@@ -516,7 +521,7 @@
       txt(svg, px, top + nRows * rowH + 18, `${v}%`, { mono: true, size: 12.3, anchor: 'middle', fill: C.muted });
     }
     // A/B random line on left
-    svg.appendChild(el('line', { x1: xL(43.73), y1: top - 8, x2: xL(43.73), y2: top + nRows * rowH, stroke: C.coral, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', opacity: 0.75 }));
+    svg.appendChild(el('line', { x1: xL(randAb), y1: top - 8, x2: xL(randAb), y2: top + nRows * rowH, stroke: C.coral, 'stroke-width': 1.3, 'stroke-dasharray': '4 3', opacity: 0.75 }));
 
     for (const v of [20, 35, 50, 65, 80]) {
       const px = xR(v);
@@ -582,8 +587,10 @@
     return `rgb(${rh[0]},${rh[1]},${rh[2]})`;
   }
 
+  const RAND_AB_MID = release510.boards.all.all.baselines.random_ab * 100;
+
   function heatColor(v) {
-    const mid = 43.73;
+    const mid = RAND_AB_MID;
     if (v >= mid) {
       const t = Math.min(1, (v - mid) / 42);
       return lerpColor('f6f5f1', '0e97a6', t);
@@ -616,7 +623,7 @@
       svg.querySelectorAll(`[data-r="${r}"]`).forEach(n => n.classList.add('is-row'));
       svg.querySelectorAll(`[data-c="${c}"]`).forEach(n => n.classList.add('is-col'));
       cell.classList.add('is-focus');
-      const d = v - 43.73;
+      const d = v - RAND_AB_MID;
       const col = cols[c];
       const label = isDom ? catName(col.id) : col.id;
       const openTag = isOpenModel(rows[r]) ? 'Open-weight' : 'Closed-source';
@@ -691,10 +698,10 @@
     lg.appendChild(el('stop', { offset: '0%', 'stop-color': C.coral }));
     lg.appendChild(el('stop', { offset: '44%', 'stop-color': '#f5f6f4' }));
     lg.appendChild(el('stop', { offset: '100%', 'stop-color': '#0e97a6' }));
-    txt(svg, cbX - 10, cbY + 11, 'Color scale (43.7% random):', { size: 11.8, anchor: 'end', fill: C.muted });
+    txt(svg, cbX - 10, cbY + 11, `Color scale (${RAND_AB_MID.toFixed(1)}% random):`, { size: 11.8, anchor: 'end', fill: C.muted });
     svg.appendChild(el('rect', { x: cbX, y: cbY + 2, width: cbW, height: 10, rx: 3, fill: `url(#hgrad-${mode})`, stroke: C.border, 'stroke-width': 0.6 }));
     txt(svg, cbX, cbY + 23, '5%', { mono: true, size: 10.9, fill: C.muted });
-    txt(svg, cbX + cbW * 0.44, cbY + 23, '43.7%', { mono: true, size: 10.9, anchor: 'middle', fill: C.ink, weight: 600 });
+    txt(svg, cbX + cbW * 0.44, cbY + 23, `${RAND_AB_MID.toFixed(1)}%`, { mono: true, size: 10.9, anchor: 'middle', fill: C.ink, weight: 600 });
     txt(svg, cbX + cbW, cbY + 23, '85%', { mono: true, size: 10.9, anchor: 'end', fill: C.muted });
 
     // Column headers (well below colorbar)
@@ -728,7 +735,7 @@
       });
     });
 
-    txt(svg, 24, H - 10, 'Values show question-weighted accuracy (%). Color midpoint is centered at the full 510-pair A/B random baseline (43.73%).', { size: 12.1, fill: C.muted });
+    txt(svg, 24, H - 10, `Values show question-weighted accuracy (%). Color midpoint is centered at the full ${release510.pair_count}-pair A/B random baseline (${RAND_AB_MID.toFixed(2)}%).`, { size: 12.1, fill: C.muted });
     mount('svg-heatmaps', svg);
     attachHeatmapHover(svg, rowsAll, cols, isDom);
   }
@@ -1395,11 +1402,16 @@
     onScroll();
   }
 
-  // Render all 12 figures on load
+  // Render all figures on load
   renderTrends('time');
   renderTaxonomy();
   renderLeaderboard();
   renderHeatmap('domains');
+  if (window.ExtCharts) {
+    window.ExtCharts.renderPairedBars('svg-ext-bars', 'frontiercs2');
+    window.ExtCharts.renderScatterGrid('svg-ext-scatter');
+    window.ExtCharts.renderRuntimeComparison('svg-ext-runtime');
+  }
   renderRuntimeScatter();
   renderPareto();
   renderCalibration();
@@ -1410,6 +1422,9 @@
 
   bindTabs('data-trend-tab', renderTrends);
   bindTabs('data-heat-tab', renderHeatmap);
+  if (window.ExtCharts) {
+    bindTabs('data-ext-tab', id => window.ExtCharts.renderPairedBars('svg-ext-bars', id));
+  }
   bindTabs('data-tts-tab', renderTts);
   initScrollUi();
 })();

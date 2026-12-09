@@ -783,3 +783,41 @@ html { scrollbar-color: #d3d0c7 transparent; }
 .site-footer .footer-title, .site-footer .footer-title span { color: var(--ink) !important; }
 .site-footer .footer-base { border-top: 1px solid var(--line-light) !important; }
 .protocol-details details[open] { border-left: 1px solid var(--line-strong) !important; box-shadow: inset 2px 0 0 var(--ink); }
+
+/* External validity / alignment section on homepage */
+.alignment-section .align-card {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: 10px;
+  padding: 22px 24px 16px;
+}
+.alignment-section .align-card + .align-card { margin-top: 22px; }
+.align-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 20px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line-light);
+}
+.align-card-head h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 4px 0 0;
+}
+.align-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gray);
+}
+.align-tabs { flex-wrap: wrap; }
+.align-svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.align-svg-wrap svg { display: block; width: 100%; height: auto; min-width: 640px; }
+@media (max-width: 680px) {
+  .alignment-section .align-card { padding: 14px 12px 10px; }
+}

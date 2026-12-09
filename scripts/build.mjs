@@ -17,11 +17,11 @@ if (taskById.size !== dataset.pair_count || dataset.pairs.some(pair => !taskById
 }
 for (const pair of dataset.pairs) pair.title = taskById.get(pair.pair_id).title;
 
-const json = JSON.stringify({ dataset, release510, cases, tasks, runtime }).replaceAll('<', '\\u003c');
+const json = JSON.stringify({ dataset, release510, cases, tasks, runtime, blogStats }).replaceAll('<', '\\u003c');
 const html = read('web/src/index.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css'), read('web/src/theme.css')].join('\n'))
   .replace('/* INLINE_DATA */', () => `window.BENCHMARK = ${json};`)
-  .replace('/* INLINE_APP */', () => [read('web/src/app.js'), read('web/src/runtime.js'), read('web/src/nav.js')].join('\n'));
+  .replace('/* INLINE_APP */', () => [read('web/src/ext-charts.js'), read('web/src/app.js'), read('web/src/runtime.js'), read('web/src/nav.js')].join('\n'));
 
 for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(script);
 
@@ -59,7 +59,7 @@ function leadFigure(release, compact = false) {
     g += `<g class="lf-row">${row}</g>`;
   });
   g += `<line class="lf-base" x1="${x(base)}" y1="${top - 14}" x2="${x(base)}" y2="${H - 26}"/><text class="lf-base-label" x="${x(base) + 6}" y="${top - 16}">Random A/B ${(base * 100).toFixed(1)}%</text>`;
-  return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ${rows.length} model configurations on 510 pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+  return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ${rows.length} model configurations on ${release.pair_count} pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
 
 const blogJson = JSON.stringify({ release510, runtime, stats: blogStats }).replaceAll('<', '\\u003c');
@@ -67,7 +67,7 @@ const blogHtml = read('web/src/blog.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/blog.css'), read('web/src/theme.css'), read('web/src/blog-theme.css')].join('\n'))
   .replace('<!-- LEAD_FIGURE -->', () => leadFigure(release510) + leadFigure(release510, true))
   .replace('/* INLINE_BLOG_DATA */', () => `window.BLOG_DATA = ${blogJson};`)
-  .replace('/* INLINE_BLOG_APP */', () => [read('web/src/blog.js'), read('web/src/nav.js')].join('\n'));
+  .replace('/* INLINE_BLOG_APP */', () => [read('web/src/ext-charts.js'), read('web/src/blog.js'), read('web/src/nav.js')].join('\n'));
 
 for (const [, script] of blogHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(script);
 
@@ -77,6 +77,7 @@ writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(datase
 for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-runtime.json', 'public-runtime.csv']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));
 }
+copyFileSync(resolve(root, 'data', 'public-release-510.json'), resolve(root, 'dist', 'public-release-527.json'));
 mkdirSync(resolve(root, 'dist/assets/runtime'), { recursive: true });
 for (const model of runtime.models) {
   for (const ext of ['svg', 'png']) {

@@ -292,7 +292,7 @@
       "experiment_seconds": 4885.15548575,
       "scope": "held_out_verification",
       "cohort": "release510",
-      "cohort_pairs": 2,
+      "cohort_pairs": 13,
       "scope_label": "Final held-out verification of the exported candidate over 608 trials.",
       "golden_counts": {
         "golden2": 0,

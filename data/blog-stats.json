@@ -756,60 +756,538 @@
       0.5967320261437908
     ],
     "gemini-4-argon": [
-      0.4784313725490196,
-      0.5627450980392157
+      0.46932321315623043,
+      0.5566097406704618
     ],
     "claude-opus-5-5": [
-      0.44771241830065356,
-      0.5346405228758169
+      0.4528779253636938,
+      0.5382669196710942
     ],
     "gpt-6.1-terra": [
-      0.44509803921568625,
-      0.5313725490196078
+      0.4459203036053131,
+      0.5332068311195446
     ],
     "claude-sonnet-5-5": [
-      0.4111111111111111,
-      0.4947712418300653
+      0.40037950664136623,
+      0.4876660341555977
     ],
     "hy4": [
-      0.36732026143790847,
-      0.4516339869281045
+      0.36938646426312466,
+      0.4509803921568627
     ],
     "qwen3.8-flash": [
-      0.3071732026143791,
-      0.3862745098039216
+      0.3048703352308666,
+      0.3864642631246047
     ],
     "glm-5.3-flash": [
-      0.2901960784313726,
-      0.37124183006535943
+      0.2896900695762175,
+      0.36938646426312455
     ],
     "kimi-k2.6": [
-      0.28431372549019607,
-      0.36405228758169933
+      0.2903225806451613,
+      0.3719165085388994
     ],
     "deepseek-v4.1-flash": [
-      0.27320261437908494,
-      0.35163398692810455
+      0.269449715370019,
+      0.34535104364326374
     ],
     "gpt-6.2-astra:xhigh": [
-      0.5627450980392157,
-      0.6470588235294118
+      0.5635673624288425,
+      0.6489563567362429
     ],
     "gpt-6.2-sol:xhigh": [
-      0.5078431372549019,
-      0.5941176470588235
+      0.50853889943074,
+      0.5939278937381404
     ],
     "MiniMax-M4:max": [
-      0.37446078431372554,
-      0.4588235294117647
+      0.36242884250474383,
+      0.4459203036053131
     ],
     "kimi-k3.1-pro": [
-      0.36666666666666664,
-      0.45294117647058824
+      0.3700189753320683,
+      0.45351043643263755
     ],
     "qwen4-max:xhigh": [
-      0.34509803921568627,
-      0.43137254901960786
+      0.34345351043643263,
+      0.4250474383301708
+    ]
+  },
+  "ci_527": {
+    "gpt-6.2-astra:xhigh": [
+      0.5635673624288425,
+      0.6489563567362429
+    ],
+    "gpt-6.2-sol:xhigh": [
+      0.50853889943074,
+      0.5939278937381404
+    ],
+    "gemini-4-argon": [
+      0.46932321315623043,
+      0.5566097406704618
+    ],
+    "claude-opus-5-5": [
+      0.4528779253636938,
+      0.5382669196710942
+    ],
+    "gpt-6.1-terra": [
+      0.4459203036053131,
+      0.5332068311195446
+    ],
+    "claude-sonnet-5-5": [
+      0.40037950664136623,
+      0.4876660341555977
+    ],
+    "kimi-k3.1-pro": [
+      0.3700189753320683,
+      0.45351043643263755
+    ],
+    "hy4": [
+      0.36938646426312466,
+      0.4509803921568627
+    ],
+    "MiniMax-M4:max": [
+      0.36242884250474383,
+      0.4459203036053131
+    ],
+    "qwen4-max:xhigh": [
+      0.34345351043643263,
+      0.4250474383301708
+    ],
+    "qwen3.8-flash": [
+      0.3048703352308666,
+      0.3864642631246047
+    ],
+    "kimi-k2.6": [
+      0.2903225806451613,
+      0.3719165085388994
+    ],
+    "glm-5.3-flash": [
+      0.2896900695762175,
+      0.36938646426312455
+    ],
+    "deepseek-v4.1-flash": [
+      0.269449715370019,
+      0.34535104364326374
+    ]
+  },
+  "external_benchmarks": {
+    "snapshot_date": "2026-12-08",
+    "rewardbench_runtime": {
+      "median_minutes": 17.9,
+      "median_hours": 0.2983,
+      "pareto3_minutes": 15.44,
+      "pareto3_hours": 0.2573,
+      "mean_minutes": 25.72,
+      "mean_hours": 0.4287,
+      "gpu_hours": 0,
+      "note": "Median 17.9 min/pair (Pareto-3 frontier mean 15.4 min/pair) across the timed 10-model cohort; 0 GPU-hours (CPU/API only)."
+    },
+    "benchmarks": [
+      {
+        "id": "frontiercs2",
+        "name": "FrontierCS 2",
+        "metric": "Pass rate (%)",
+        "axis_label": "FrontierCS 2 pass rate (%)",
+        "source": "frontier-cs.org",
+        "source_note": "48 open-ended CS R&D tasks",
+        "xlim": 80,
+        "xticks": [
+          0,
+          20,
+          40,
+          60,
+          80
+        ],
+        "n": 11,
+        "spearman": 0.86,
+        "spearman_p": 0.0006758095566040785,
+        "pearson": 0.835,
+        "pearson_p": 0.0013794912601047592,
+        "kendall": 0.711,
+        "slope": 1.7032,
+        "intercept": -34.1763,
+        "runtime_hours": 5.0,
+        "runtime_avg4_hours": null,
+        "runtime_overlap_hours": null,
+        "runtime_type": "budget",
+        "runtime_label": "5.0 h / task (official limit)",
+        "runtime_detail": "5h default budget × 48 tasks (240h max / model)",
+        "models": [
+          {
+            "id": "gpt-6.2-astra:xhigh",
+            "name": "GPT 6.2 Astra",
+            "openness": "closed",
+            "rb": 60.53,
+            "rb_rank": 1,
+            "score": 66.67,
+            "rank": 1
+          },
+          {
+            "id": "gpt-6.2-sol:xhigh",
+            "name": "GPT 6.2 Sol",
+            "openness": "closed",
+            "rb": 55.03,
+            "rb_rank": 2,
+            "score": 54.17,
+            "rank": 3
+          },
+          {
+            "id": "gemini-4-argon",
+            "name": "Gemini 4 Argon",
+            "openness": "closed",
+            "rb": 51.3,
+            "rb_rank": 3,
+            "score": 54.17,
+            "rank": 3
+          },
+          {
+            "id": "claude-opus-5-5",
+            "name": "Claude Opus 5.5",
+            "openness": "closed",
+            "rb": 49.46,
+            "rb_rank": 4,
+            "score": 58.33,
+            "rank": 2
+          },
+          {
+            "id": "gpt-6.1-terra",
+            "name": "GPT 6.1 Terra",
+            "openness": "closed",
+            "rb": 48.96,
+            "rb_rank": 5,
+            "score": 39.58,
+            "rank": 8
+          },
+          {
+            "id": "claude-sonnet-5-5",
+            "name": "Claude Sonnet 5.5",
+            "openness": "closed",
+            "rb": 44.4,
+            "rb_rank": 6,
+            "score": 50.0,
+            "rank": 5
+          },
+          {
+            "id": "kimi-k3.1-pro",
+            "name": "Kimi K3.1 Pro",
+            "openness": "open",
+            "rb": 41.18,
+            "rb_rank": 7,
+            "score": 20.83,
+            "rank": 9
+          },
+          {
+            "id": "MiniMax-M4:max",
+            "name": "MiniMax M4",
+            "openness": "open",
+            "rb": 40.42,
+            "rb_rank": 8,
+            "score": 50.0,
+            "rank": 5
+          },
+          {
+            "id": "qwen4-max:xhigh",
+            "name": "Qwen4 Max",
+            "openness": "closed",
+            "rb": 38.52,
+            "rb_rank": 9,
+            "score": 45.83,
+            "rank": 7
+          },
+          {
+            "id": "glm-5.3-flash",
+            "name": "GLM 5.3 Flash",
+            "openness": "open",
+            "rb": 32.95,
+            "rb_rank": 10,
+            "score": 12.5,
+            "rank": 10
+          },
+          {
+            "id": "deepseek-v4.1-flash",
+            "name": "DeepSeek V4.1 Flash",
+            "openness": "open",
+            "rb": 30.74,
+            "rb_rank": 11,
+            "score": 12.5,
+            "rank": 10
+          }
+        ]
+      },
+      {
+        "id": "tbscience",
+        "name": "Terminal-Bench Science 0.1",
+        "metric": "Pass rate (%)",
+        "axis_label": "Terminal-Bench Science (%)",
+        "source": "artificialanalysis.ai",
+        "source_note": "70 computational science tasks",
+        "xlim": 92,
+        "xticks": [
+          0,
+          20,
+          40,
+          60,
+          80
+        ],
+        "n": 9,
+        "spearman": 0.917,
+        "spearman_p": 0.0005066190663052083,
+        "pearson": 0.89,
+        "pearson_p": 0.001299689372170536,
+        "kendall": 0.833,
+        "slope": 2.5161,
+        "intercept": -69.5283,
+        "runtime_hours": 8.0,
+        "runtime_avg4_hours": null,
+        "runtime_overlap_hours": null,
+        "runtime_type": "budget",
+        "runtime_label": "8.0 h / task (Harbor timeout)",
+        "runtime_detail": "28,800s (8h) agent timeout × 70 tasks (560h max / pass)",
+        "models": [
+          {
+            "id": "gpt-6.2-astra:xhigh",
+            "name": "GPT 6.2 Astra",
+            "openness": "closed",
+            "rb": 60.53,
+            "rb_rank": 1,
+            "score": 78.1,
+            "rank": 1
+          },
+          {
+            "id": "gpt-6.2-sol:xhigh",
+            "name": "GPT 6.2 Sol",
+            "openness": "closed",
+            "rb": 55.03,
+            "rb_rank": 2,
+            "score": 67.62,
+            "rank": 2
+          },
+          {
+            "id": "claude-opus-5-5",
+            "name": "Claude Opus 5.5",
+            "openness": "closed",
+            "rb": 49.46,
+            "rb_rank": 3,
+            "score": 59.05,
+            "rank": 3
+          },
+          {
+            "id": "gpt-6.1-terra",
+            "name": "GPT 6.1 Terra",
+            "openness": "closed",
+            "rb": 48.96,
+            "rb_rank": 4,
+            "score": 57.62,
+            "rank": 4
+          },
+          {
+            "id": "claude-sonnet-5-5",
+            "name": "Claude Sonnet 5.5",
+            "openness": "closed",
+            "rb": 44.4,
+            "rb_rank": 5,
+            "score": 53.33,
+            "rank": 5
+          },
+          {
+            "id": "kimi-k3.1-pro",
+            "name": "Kimi K3.1 Pro",
+            "openness": "open",
+            "rb": 41.18,
+            "rb_rank": 6,
+            "score": 34.29,
+            "rank": 7
+          },
+          {
+            "id": "hy4",
+            "name": "Tencent Hy4",
+            "openness": "open",
+            "rb": 40.92,
+            "rb_rank": 7,
+            "score": 12.86,
+            "rank": 9
+          },
+          {
+            "id": "MiniMax-M4:max",
+            "name": "MiniMax M4",
+            "openness": "open",
+            "rb": 40.42,
+            "rb_rank": 8,
+            "score": 43.33,
+            "rank": 6
+          },
+          {
+            "id": "qwen4-max:xhigh",
+            "name": "Qwen4 Max",
+            "openness": "closed",
+            "rb": 38.52,
+            "rb_rank": 9,
+            "score": 23.33,
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "id": "frontierrsi",
+        "name": "FrontierRSI",
+        "metric": "avg@4 (%)",
+        "axis_label": "FrontierRSI avg@4 (%)",
+        "source": "frontier-rsi.org",
+        "source_note": "27 open-ended GPU R&D tasks",
+        "xlim": 38,
+        "xticks": [
+          0,
+          10,
+          20,
+          30
+        ],
+        "n": 6,
+        "spearman": 0.543,
+        "spearman_p": 0.26570262390670546,
+        "pearson": 0.65,
+        "pearson_p": 0.16248391068029155,
+        "kendall": 0.333,
+        "slope": 0.5243,
+        "intercept": -4.9694,
+        "runtime_hours": 2.71,
+        "runtime_avg4_hours": 10.86,
+        "runtime_overlap_hours": null,
+        "runtime_type": "measured",
+        "runtime_label": "2.71 h / trial (10.9 h avg@4)",
+        "runtime_detail": "4,105 measured agent-h / 1,512 trials; 425 GPU-h budget / model",
+        "models": [
+          {
+            "id": "gpt-6.2-astra:xhigh",
+            "name": "GPT 6.2 Astra",
+            "openness": "closed",
+            "rb": 60.53,
+            "rb_rank": 1,
+            "score": 26.54,
+            "rank": 2
+          },
+          {
+            "id": "gpt-6.2-sol:xhigh",
+            "name": "GPT 6.2 Sol",
+            "openness": "closed",
+            "rb": 55.03,
+            "rb_rank": 2,
+            "score": 19.45,
+            "rank": 4
+          },
+          {
+            "id": "gemini-4-argon",
+            "name": "Gemini 4 Argon",
+            "openness": "closed",
+            "rb": 51.3,
+            "rb_rank": 3,
+            "score": 20.82,
+            "rank": 3
+          },
+          {
+            "id": "claude-opus-5-5",
+            "name": "Claude Opus 5.5",
+            "openness": "closed",
+            "rb": 49.46,
+            "rb_rank": 4,
+            "score": 30.2,
+            "rank": 1
+          },
+          {
+            "id": "kimi-k3.1-pro",
+            "name": "Kimi K3.1 Pro",
+            "openness": "open",
+            "rb": 41.18,
+            "rb_rank": 5,
+            "score": 13.61,
+            "rank": 6
+          },
+          {
+            "id": "MiniMax-M4:max",
+            "name": "MiniMax M4",
+            "openness": "open",
+            "rb": 40.42,
+            "rb_rank": 6,
+            "score": 15.75,
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "id": "posttrainbench",
+        "name": "PostTrainBench v1.2",
+        "metric": "Weighted avg",
+        "axis_label": "PostTrainBench v1.2 avg",
+        "source": "posttrainbench.com",
+        "source_note": "24 tasks · 10h H100 budget",
+        "xlim": 55,
+        "xticks": [
+          0,
+          15,
+          30,
+          45
+        ],
+        "n": 5,
+        "spearman": 0.6,
+        "spearman_p": 0.28475697986529386,
+        "pearson": 0.877,
+        "pearson_p": 0.05087190034180548,
+        "kendall": 0.4,
+        "slope": 0.2773,
+        "intercept": 27.3406,
+        "runtime_hours": 8.45,
+        "runtime_avg4_hours": null,
+        "runtime_overlap_hours": 9.12,
+        "runtime_type": "measured",
+        "runtime_label": "8.45 h / task (9.12 h overlap)",
+        "runtime_detail": "Measured H100 timeData across 26 models (10h budget × 24 tasks)",
+        "models": [
+          {
+            "id": "gpt-6.2-astra:xhigh",
+            "name": "GPT 6.2 Astra",
+            "openness": "closed",
+            "rb": 60.53,
+            "rb_rank": 1,
+            "score": 43.49,
+            "rank": 2
+          },
+          {
+            "id": "gemini-4-argon",
+            "name": "Gemini 4 Argon",
+            "openness": "closed",
+            "rb": 51.3,
+            "rb_rank": 2,
+            "score": 40.44,
+            "rank": 3
+          },
+          {
+            "id": "claude-opus-5-5",
+            "name": "Claude Opus 5.5",
+            "openness": "closed",
+            "rb": 49.46,
+            "rb_rank": 3,
+            "score": 43.8,
+            "rank": 1
+          },
+          {
+            "id": "qwen4-max:xhigh",
+            "name": "Qwen4 Max",
+            "openness": "closed",
+            "rb": 38.52,
+            "rb_rank": 4,
+            "score": 36.72,
+            "rank": 5
+          },
+          {
+            "id": "glm-5.3-flash",
+            "name": "GLM 5.3 Flash",
+            "openness": "open",
+            "rb": 32.95,
+            "rb_rank": 5,
+            "score": 36.79,
+            "rank": 4
+          }
+        ]
+      }
     ]
   }
 }

@@ -225,7 +225,7 @@
       row.rank, row.id, row.name, row.openness || 'closed', categoryName(), state.mode, boardForSelection().pairs, row.accuracy, row.valid, row.planned
     ]);
     const csv = [header, ...rows].map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
-    download(`ai4ai-rewardbench-510-${state.category}-${state.mode}.csv`, csv, 'text/csv;charset=utf-8');
+    download(`ai4ai-rewardbench-${release.pair_count}-${state.category}-${state.mode}.csv`, csv, 'text/csv;charset=utf-8');
   });
 
   /* Section 04: the scored collection grouped by technical category. */
@@ -485,4 +485,19 @@
   renderLeaderboard();
   renderCatalog();
   renderCase();
+
+  /* External validity: alignment & runtime charts */
+  if (window.ExtCharts) {
+    window.ExtCharts.renderPairedBars('home-svg-ext-bars', 'frontiercs2');
+    window.ExtCharts.renderScatterGrid('home-svg-ext-scatter');
+    window.ExtCharts.renderRuntimeComparison('home-svg-ext-runtime');
+    $$('[data-home-ext-tab]').forEach(btn => btn.addEventListener('click', () => {
+      $$('[data-home-ext-tab]').forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      window.ExtCharts.renderPairedBars('home-svg-ext-bars', btn.dataset.homeExtTab);
+    }));
+  }
 })();

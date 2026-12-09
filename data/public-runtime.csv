@@ -39,10 +39,10 @@ gemini-4-argon,HPO-RL-Bench,1,1763.4599058628082,275.6024217605591,training_to_f
 gpt-6.1-terra,HPO-RL-Bench,1,1763.4599058628082,2907.743855714798,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
 claude-opus-5-5,HPO-RL-Bench,1,1763.4599058628082,327.0408363342285,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
 gpt-6.1-sol,HPO-RL-Bench,1,1763.4599058628082,597.7277843952179,training_to_final_evaluation,release510,1,1,"Training start through the final policy evaluation, averaged over three seeds per candidate."
-gemini-4-argon,AgenticRL-Bench,2,4885.15548575,2046.8387221097946,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
-gpt-6.1-terra,AgenticRL-Bench,2,4885.15548575,12737.530018925667,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
-claude-opus-5-5,AgenticRL-Bench,2,4885.15548575,1227.4958040714264,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
-gpt-6.1-sol,AgenticRL-Bench,2,4885.15548575,3060.4370181560516,held_out_verification,release510,2,2,Final held-out verification of the exported candidate over 608 trials.
+gemini-4-argon,AgenticRL-Bench,2,4885.15548575,2046.8387221097946,held_out_verification,release510,13,2,Final held-out verification of the exported candidate over 608 trials.
+gpt-6.1-terra,AgenticRL-Bench,2,4885.15548575,12737.530018925667,held_out_verification,release510,13,2,Final held-out verification of the exported candidate over 608 trials.
+claude-opus-5-5,AgenticRL-Bench,2,4885.15548575,1227.4958040714264,held_out_verification,release510,13,2,Final held-out verification of the exported candidate over 608 trials.
+gpt-6.1-sol,AgenticRL-Bench,2,4885.15548575,3060.4370181560516,held_out_verification,release510,13,2,Final held-out verification of the exported candidate over 608 trials.
 gemini-4-argon,Parameter Golf,1,4543.095,1857.2227284908295,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."
 gpt-6.1-terra,Parameter Golf,1,4543.095,9717.692942857742,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."
 claude-opus-5-5,Parameter Golf,1,4543.095,1447.2316462993622,training_only,release510,1,1,"Accumulated training time through 100,000 steps. Final validation is timed separately."

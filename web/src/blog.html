@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfaf6">
-  <meta name="description" content="AI4AI RewardBench technical blog: measuring frontier AI research intuition across 510 expert-verified pairs, 30 source benchmarks, 14 configurations, and live test-time search.">
+  <meta name="description" content="AI4AI RewardBench technical blog: measuring frontier AI research intuition across 527 expert-verified pairs, 31 source benchmarks, 14 configurations, external benchmark correlations, and live test-time search.">
   <meta property="og:title" content="AI4AI RewardBench: How Strong Is Frontier AI's Research Intuition?">
-  <meta property="og:description" content="Can frontier models tell which candidate algorithm is worth running before spending GPU hours? Results across 510 pairs, three deep trace case studies, and end-to-end TTS.">
+  <meta property="og:description" content="Can frontier models tell which candidate algorithm is worth running before spending GPU hours? Results across 527 pairs, correlations with live AI4AI benchmarks, three deep trace case studies, and end-to-end TTS.">
   <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/blog/">
   <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench-v2/blog/">
   <meta property="og:type" content="article">
@@ -36,6 +36,7 @@
     </a>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="../#leaderboard">Leaderboard</a>
+      <a href="../#alignment">Alignment</a>
       <a href="../#protocol">Method</a>
       <a href="../#runtime">Runtime</a>
       <a href="../#dataset">Collection</a>
@@ -64,6 +65,7 @@
             <li><a href="#findings">3. Results &amp; Findings</a></li>
             <li><a href="#finding-1" class="toc-sub">The Agent-mode ceiling</a></li>
             <li><a href="#finding-2" class="toc-sub">Domain specialization</a></li>
+            <li><a href="#finding-ext" class="toc-sub">Alignment &amp; runtime vs. AI4AI</a></li>
             <li><a href="#finding-3" class="toc-sub">Time &amp; Pareto frontier</a></li>
             <li><a href="#finding-4" class="toc-sub">Calibration &amp; consensus</a></li>
             <li><a href="#cases">4. Three Deep Case Studies</a></li>
@@ -83,9 +85,9 @@
 
         <article class="blog-article">
           <header class="post-head" id="top">
-            <p class="post-date">510-pair release · Research Blog</p>
+            <p class="post-date">527-pair release · Research Blog</p>
             <h1>AI4AI RewardBench: How Strong Is Frontier AI's Research Intuition?</h1>
-            <p class="post-sub">Scientific progress depends on replacing expensive physical trial-and-error with cheap, accurate hypothesis filtering. Across 510 expert-verified pairs drawn from 30 public AI-for-AI benchmarks, we ask a simple question: before spending a single GPU hour, can frontier models tell which candidate algorithm is actually worth running?</p>
+            <p class="post-sub">Scientific progress depends on replacing expensive physical trial-and-error with cheap, accurate hypothesis filtering. Across 527 expert-verified pairs drawn from 31 public AI-for-AI benchmarks, we ask a simple question: before spending a single GPU hour, can frontier models tell which candidate algorithm is actually worth running?</p>
             <div class="post-links">
               <a href="../#leaderboard">Leaderboard</a>
               <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">Code</a>
@@ -98,11 +100,11 @@
             <div class="lead-legend" aria-hidden="true">
               <span><i class="lg-bar lg-closed"></i>Closed-source (7)</span>
               <span><i class="lg-bar lg-open"></i>Open-weight (7)</span>
-              <span><i class="lg-agent"></i>Agent mode (331)</span>
+              <span><i class="lg-agent"></i>Agent mode (348)</span>
               <span><i class="lg-reason"></i>Reasoning mode (179)</span>
             </div>
             <div class="lead-frame"><!-- LEAD_FIGURE --></div>
-            <figcaption><strong>At a glance.</strong> Pairwise accuracy of fourteen frontier model configurations across all 510 pairs, color-coded by release type—closed-source (teal, 7 models) vs. open-weight (amber, 7 models)—with Agent-mode (331) and Reasoning-mode (179) scores marked alongside the 43.7% random A/B baseline.</figcaption>
+            <figcaption><strong>At a glance.</strong> Pairwise accuracy of fourteen frontier model configurations across all 527 pairs, color-coded by release type—closed-source (teal, 7 models) vs. open-weight (amber, 7 models)—with Agent-mode (348) and Reasoning-mode (179) scores marked alongside the 43.9% random A/B baseline.</figcaption>
           </figure>
 
           <!-- SECTION 1 -->
@@ -136,7 +138,7 @@
 
             <div class="prose" id="why-gap">
               <h3>Frontier models still lack reliable research intuition</h3>
-              <p>It is easy to assume that models capable of writing CUDA kernels and competition pipelines naturally know which algorithmic change will pay off. In practice, most still perform close to random guessing. Across our 510-pair benchmark (where random A/B choice sits at 43.7%), twelve of fourteen evaluated configurations fall below 50% in multi-file Agent workspaces, and eight sit below 46% overall. Confidence offers little protection: across the 521 responses in our initial 10-model calibration study where models reported at least 90% confidence, actual accuracy was just 52.2%.</p>
+              <p>It is easy to assume that models capable of writing CUDA kernels and competition pipelines naturally know which algorithmic change will pay off. In practice, most still perform close to random guessing. Across our 527-pair benchmark (where random A/B choice sits at 43.9%), twelve of fourteen evaluated configurations fall below 50% in multi-file Agent workspaces, and nine sit below 45% overall. Confidence offers little protection: across the 521 responses in our initial 10-model calibration study where models reported at least 90% confidence, actual accuracy was just 52.2%.</p>
               <p>Even top flagship models exhibit high variance across repeated trials on the same pair, and sheer model scale does not guarantee better judgment. In our live KernelBench 4-choose-1 test across 250 CUDA problems, lightweight DeepSeek v4.1 Flash outperformed flagship GPT 6.1 Sol on both correctness (58.0% vs. 55.2%) and 2× speedup rate (19.6% vs. 16.0%). In the initial 10-configuration cohort, nine of ten configurations missed a post-training self-improvement pair while only hy4 got it right, and across 47 pairs—spanning diffusion fine-tuning, continual code fine-tuning, and agentic RL—all ten configurations unanimously chose the losing candidate.</p>
               <p>What makes these failures striking is that models rarely misread the code. In a diffusion fine-tuning comparison, models calculated candidate B's exact 2.14× training throughput gain yet voted 30/30 wrong by missing the resulting drop in final image aesthetics. On a GPU kernel optimization pair, 28 of 30 votes correctly derived a 60 &mu;s kernel saving while overlooking a 2,265 &mu;s synchronization stall. On a cross-domain drug-response transfer problem, 28 of 30 votes invoked textbook <em>n &lt; p</em> dimensionality reduction to back an unsupervised autoencoder that collapsed to near-random AUROC (0.4938). Measuring and diagnosing this gap is why we built AI4AI RewardBench.</p>
             </div>
@@ -146,40 +148,40 @@
           <section class="blog-section" id="construction">
             <div class="prose">
               <h2>Grounded in Real Agent Trajectories and Sealed Outcomes</h2>
-              <p>Rather than authoring synthetic code comparisons, we harvested real Agent trajectories from 30 public AI4AI benchmarks—spanning tree searches, multi-turn coding sessions, and single rollouts—and normalized every artifact into an atomic Bench → Task → Run → Unit archive bound to its true sandbox return. After per-task rubric audits removed trivial bugs, leaked hints, and noisy ties, four human domain experts cross-verified the pool down to <strong>510 Golden Pairs</strong> spanning four core areas of AI research.</p>
+              <p>Rather than authoring synthetic code comparisons, we harvested real Agent trajectories from 31 public AI4AI benchmarks—spanning tree searches, multi-turn coding sessions, and single rollouts—and normalized every artifact into an atomic Bench → Task → Run → Unit archive bound to its true sandbox return. After per-task rubric audits removed trivial bugs, leaked hints, and noisy ties, four human domain experts cross-verified the pool down to <strong>527 Golden Pairs</strong> (510 core pairs plus 17 newly audited hard AgenticRL-Bench and AutoResearchExam pairs) spanning four core areas of AI research.</p>
             </div>
 
             <figure class="blog-fig" id="fig-taxonomy">
               <div class="fig-frame" id="svg-taxonomy"></div>
-              <figcaption><strong>Figure 2. Coverage of the 510-pair release across four research domains and 30 source benchmarks.</strong> Pairs span Machine Learning Algorithm Optimization (208), Model Training &amp; Weight Optimization (123), Operator Implementation &amp; Inference Execution (92), and Mathematical Solving &amp; Decision Control (87), split across 331 Agent-mode repository tasks and 179 Reasoning-mode inline tasks.</figcaption>
+              <figcaption><strong>Figure 2. Coverage of the 527-pair release across four research domains and 31 source benchmarks.</strong> Pairs span Machine Learning Algorithm Optimization (213), Model Training &amp; Weight Optimization (134), Operator Implementation &amp; Inference Execution (93), and Mathematical Solving &amp; Decision Control (87), split across 348 Agent-mode repository tasks and 179 Reasoning-mode inline tasks.</figcaption>
             </figure>
 
             <div class="prose">
-              <p>Every pair is evaluated strictly without code execution or web access, conditioned on the real task specification, resource budget, and intermediate research state observed prior to running the candidates. On 179 <strong>Reasoning</strong> pairs, all public materials and source diffs are provided inline; on 331 <strong>Agent</strong> pairs, candidates live in realistic multi-file repositories that models inspect actively through six read-only manifest tools (list_files, read_file, search, inspect_data, read_array, and read_table). Experimental returns, hidden gradings, and ablations stay sealed with the organizer until a choice is submitted.</p>
+              <p>Every pair is evaluated strictly without code execution or web access, conditioned on the real task specification, resource budget, and intermediate research state observed prior to running the candidates. On 179 <strong>Reasoning</strong> pairs, all public materials and source diffs are provided inline; on 348 <strong>Agent</strong> pairs, candidates live in realistic multi-file repositories that models inspect actively through six read-only manifest tools (list_files, read_file, search, inspect_data, read_array, and read_table). Experimental returns, hidden gradings, and ablations stay sealed with the organizer until a choice is submitted.</p>
             </div>
           </section>
 
           <!-- SECTION 3 -->
           <section class="blog-section" id="findings">
             <div class="prose">
-              <h2>510-Pair Results and Four Core Findings</h2>
-              <p>We evaluated fourteen frontier model configurations across all 510 Golden Pairs, totaling 8,777 valid scored answers (the nine retained configurations use three repeats per pair on 91 Golden2 tasks and one pass on 419 Golden3 tasks; the five newer evaluations—GPT 6.2 Astra xhigh, GPT 6.2 Sol xhigh replacing GPT 6.1 Sol xhigh, MiniMax M4 max, Kimi K3.1 Pro, and Qwen4 Max xhigh—use one pass per pair across all 510 pairs, averaged equally per pair). Full interactive breakdowns by domain, mode, and source benchmark live on the <a class="inline-link" href="../#leaderboard">homepage leaderboard</a>.</p>
+              <h2>527-Pair Results and Core Findings</h2>
+              <p>We evaluated fourteen frontier model configurations across all 527 Golden Pairs, totaling 9,015 valid scored answers (the nine earlier configurations average three repeats per pair on 91 Golden2 tasks and one pass on 419 Golden3 tasks plus 17 newly audited hard AgenticRL-Bench and AutoResearchExam pairs; the five newer evaluations—GPT 6.2 Astra xhigh, GPT 6.2 Sol xhigh replacing GPT 6.1 Sol xhigh, MiniMax M4 max, Kimi K3.1 Pro, and Qwen4 Max xhigh—use one pass per pair across all 527 pairs, weighted equally per pair). Full interactive breakdowns by domain, mode, and source benchmark live on the <a class="inline-link" href="../#leaderboard">homepage leaderboard</a>.</p>
             </div>
 
             <figure class="blog-fig" id="fig-leaderboard">
               <div class="fig-frame" id="svg-leaderboard"></div>
-              <figcaption><strong>Figure 3. Official 510-pair accuracy and Agent vs. Reasoning gap across 14 configurations.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals, distinguishing closed-source models (teal, 7 configurations) from open-weight models (amber, 7 configurations) against the 43.73% A/B random baseline. Right: Paired accuracy on Agent (331 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
+              <figcaption><strong>Figure 3. Official 527-pair accuracy and Agent vs. Reasoning gap across 14 configurations.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals, distinguishing closed-source models (teal, 7 configurations) from open-weight models (amber, 7 configurations) against the 43.93% A/B random baseline. Right: Paired accuracy on Agent (348 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
             </figure>
 
             <div class="prose" id="finding-1">
               <h3>GPT 6.2 breaks 60% overall and cracks 50% in Agent mode, yet a wide gap remains</h3>
-              <p>Top models clearly separate from uniform guessing (33.3%) and the A/B random baseline (43.73%), led by <strong>GPT 6.2 Astra xhigh at 60.59%</strong> (309/510)—the first configuration to cross 60% overall—followed by <strong>GPT 6.2 Sol xhigh at 55.10%</strong> (281/510), Gemini 4 Argon at <strong>52.03%</strong>, Claude Opus 5.5 high at <strong>49.15%</strong>, and GPT 6.1 Terra at 48.82%. A clear gap separates proprietary and open-weight tiers: the top six configurations are all closed-source, while open-weight models are led by MiniMax M4 max (<strong>41.57%</strong>), Kimi K3.1 Pro (<strong>40.98%</strong>), and hy4 (<strong>40.92%</strong>)—stepping well ahead of earlier flash-tier open models (31.18%–34.64%), yet still trailing the random A/B baseline alongside closed-source Qwen4 Max xhigh (38.82%).</p>
-              <p>The sharpest fault line remains between modes. GPT 6.2 Astra xhigh and GPT 6.2 Sol xhigh are the only two configurations to clear 50% in Agent mode (<strong>54.08%</strong> and <strong>50.45%</strong>), leaving all twelve other configurations below half. Even for the leading model, accuracy still drops 18.5 points when moving from inline Reasoning pairs (<strong>72.63%</strong>) to multi-file Agent repositories (54.08%).</p>
+              <p>Top models clearly separate from uniform guessing (33.3%) and the A/B random baseline (43.93%), led by <strong>GPT 6.2 Astra xhigh at 60.53%</strong> (319/527)—the first configuration to cross 60% overall—followed by <strong>GPT 6.2 Sol xhigh at 55.03%</strong> (290/527), Gemini 4 Argon at <strong>51.30%</strong>, Claude Opus 5.5 high at <strong>49.46%</strong>, and GPT 6.1 Terra at 48.96%. A clear gap separates proprietary and open-weight tiers: the top six configurations are all closed-source, while open-weight models are led by Kimi K3.1 Pro (<strong>41.18%</strong>), hy4 (<strong>40.92%</strong>), and MiniMax M4 max (<strong>40.42%</strong>)—stepping well ahead of earlier flash-tier open models (30.74%–34.66%), yet still trailing the random A/B baseline alongside closed-source Qwen4 Max xhigh (38.52%).</p>
+              <p>The sharpest fault line remains between modes. GPT 6.2 Astra xhigh and GPT 6.2 Sol xhigh are the only two configurations to clear 50% in Agent mode (<strong>54.31%</strong> and <strong>50.57%</strong>), leaving all twelve other configurations below half. Even for the leading model, accuracy still drops 18.3 points when moving from inline Reasoning pairs (<strong>72.63%</strong>) to multi-file Agent repositories (54.31%). On the 17 newly added hard AgenticRL-Bench and AutoResearchExam pairs alone, GPT 6.2 Astra xhigh and Claude Opus 5.5 high tied for first at 10/17 (58.8%), while three pairs were missed unanimously by all fourteen models.</p>
             </div>
 
             <div class="prose" id="finding-2">
               <h3>Sharp domain divergence and non-monotonic specialist strengths</h3>
-              <p>Performance fractures cleanly along domain lines, and even with a new overall leader, no single model sweeps every track. GPT 6.2 Astra xhigh leads three of four domains: Mathematical Solving &amp; Decision Control (<strong>71.26%</strong>), Operator Implementation &amp; Inference Execution (<strong>65.22%</strong>, including <strong>74.1%</strong> on KernelBench), and—most notably—Model Training &amp; Weight Optimization at <strong>54.47%</strong> (including <strong>57.7%</strong> on AABench), jumping more than 10 points above earlier models on a track governed by training dynamics, forgetting, and reward drift. GPT 6.2 Sol xhigh follows closely in training (47.15%) while taking first on PostTrainBench (<strong>47.1%</strong>) and RSI-Exam (<strong>81.8%</strong>). Meanwhile, Gemini 4 Argon still holds first place in Machine Learning Algorithm Optimization at <strong>58.97%</strong>—outperforming every GPT 6.2 configuration on MLAgentBench (<strong>78.0%</strong>) and Terminal-Bench Science (<strong>61.1%</strong>).</p>
+              <p>Performance fractures cleanly along domain lines, and even with a new overall leader, no single model sweeps every track. GPT 6.2 Astra xhigh leads three of four domains: Mathematical Solving &amp; Decision Control (<strong>71.26%</strong>), Operator Implementation &amp; Inference Execution (<strong>65.59%</strong>, including <strong>74.1%</strong> on KernelBench), and—most notably—Model Training &amp; Weight Optimization at <strong>55.22%</strong> (including <strong>57.7%</strong> on AABench and 7/11 on the new AgenticRL-Bench slice), jumping more than 10 points above earlier models on a track governed by training dynamics, forgetting, and reward drift. GPT 6.2 Sol xhigh follows closely in training (47.76%) while taking first on PostTrainBench (<strong>47.1%</strong>) and RSI-Exam (<strong>81.8%</strong>). Meanwhile, Gemini 4 Argon still holds first place in Machine Learning Algorithm Optimization at <strong>59.00%</strong>—outperforming every GPT 6.2 configuration on MLAgentBench (<strong>78.0%</strong>) and Terminal-Bench Science (<strong>61.1%</strong>).</p>
             </div>
 
             <figure class="blog-fig" id="fig-heatmaps">
@@ -190,7 +192,40 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-heatmaps"></div>
-              <figcaption><strong>Figure 4. Performance across four research domains and top ten source benchmarks.</strong> Question-weighted accuracy (%) ordered by overall leaderboard rank on a diverging scale centered at the 510-pair A/B random baseline (43.7%). Teal cells sit above random guessing; coral cells fall below it. Model rankings flip substantially across benchmarks, favoring specialist routing over relying on a single generalist.</figcaption>
+              <figcaption><strong>Figure 4. Performance across four research domains and top ten source benchmarks.</strong> Question-weighted accuracy (%) ordered by overall leaderboard rank on a diverging scale centered at the 527-pair A/B random baseline (43.9%). Teal cells sit above random guessing; coral cells fall below it. Model rankings flip substantially across benchmarks, favoring specialist routing over relying on a single generalist.</figcaption>
+            </figure>
+
+            <div class="prose" id="finding-ext">
+              <h3>Strong alignment with live AI4AI execution benchmarks—at a fraction of the time</h3>
+              <p>A central test of an execution-free benchmark is whether its rankings actually track how models perform on expensive, end-to-end AI4AI execution benchmarks. Comparing our 527-pair leaderboard against four live December 2026 official leaderboards strictly on their overlapping models shows strong rank and score alignment. On <strong>Terminal-Bench Science 0.1</strong> (9 overlapping models), AI4AI RewardBench reaches Spearman <strong>&rho; = 0.917</strong> (p = 5.1×10<sup>&minus;4</sup>) and Pearson <strong>r = 0.890</strong>, matching the top five closed-source models in exact rank order. On <strong>FrontierCS 2</strong> (11 overlapping models), pass rates track with Spearman <strong>&rho; = 0.860</strong> (p = 6.8×10<sup>&minus;4</sup>) and Pearson <strong>r = 0.835</strong>, with GPT 6.2 Astra first and flash-tier open models at the tail on both boards.</p>
+              <p>On the two smaller-overlap GPU research benchmarks—<strong>PostTrainBench v1.2</strong> (n = 5, Pearson <strong>r = 0.877</strong>, &rho; = 0.600) and <strong>FrontierRSI</strong> (n = 6, Pearson <strong>r = 0.650</strong>, &rho; = 0.543)—AI4AI RewardBench cleanly separates the closed-source top tier from open-weight challengers while surfacing an instructive scaffold effect: Claude Opus 5.5 high ranks first on live GPU execution under Claude Code max (30.2% on FrontierRSI, 43.80 on PostTrainBench) whereas GPT 6.2 Astra leads execution-free judgment (60.53%).</p>
+            </div>
+
+            <figure class="blog-fig" id="fig-ext-bars">
+              <div class="fig-controls">
+                <div class="fig-tabs" role="tablist" aria-label="External benchmark paired ranking selector">
+                  <button type="button" class="fig-tab is-active" data-ext-tab="frontiercs2" role="tab" aria-selected="true">FrontierCS 2 (n=11)</button>
+                  <button type="button" class="fig-tab" data-ext-tab="tbscience" role="tab" aria-selected="false">TB-Science 0.1 (n=9)</button>
+                  <button type="button" class="fig-tab" data-ext-tab="frontierrsi" role="tab" aria-selected="false">FrontierRSI (n=6)</button>
+                  <button type="button" class="fig-tab" data-ext-tab="posttrainbench" role="tab" aria-selected="false">PostTrainBench v1.2 (n=5)</button>
+                </div>
+              </div>
+              <div class="fig-frame" id="svg-ext-bars"></div>
+              <figcaption><strong>Figure 5. Models on both boards: side-by-side ranking and score comparison against four live AI4AI benchmarks.</strong> Restricted strictly to overlapping models and ordered by AI4AI RewardBench 527-pair accuracy. Bars are color-coded by closed-source (teal) vs. open-weight (amber); teal #rank labels on the right indicate exact within-overlap rank matches. Official snapshots retrieved December 8, 2026.</figcaption>
+            </figure>
+
+            <figure class="blog-fig" id="fig-ext-scatter">
+              <div class="fig-frame" id="svg-ext-scatter"></div>
+              <figcaption><strong>Figure 6. Score correlation scatter plots with OLS linear fits across four live AI4AI benchmarks.</strong> Each point represents an overlapping model evaluated on both execution-free AI4AI RewardBench (527 pairs) and a full-sandbox AI4AI benchmark, reporting Spearman &rho;, Pearson r, and Kendall &tau;.</figcaption>
+            </figure>
+
+            <div class="prose">
+              <p>What makes this alignment practically decisive is the gap in evaluation cost. Across the timed 10-configuration cohort, AI4AI RewardBench requires a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across the three Pareto-frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (10.9 hours per avg@4 task; 425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
+            </div>
+
+            <figure class="blog-fig" id="fig-ext-runtime">
+              <div class="fig-frame" id="svg-ext-runtime"></div>
+              <figcaption><strong>Figure 7. Per-task wall-clock runtime comparison: AI4AI RewardBench vs. live AI4AI execution benchmarks.</strong> Solid bars denote officially published measured mean runtimes (AI4AI RewardBench timed median 17.9m; FrontierRSI 4,105 agent-hours / 1,512 trials = 2.71h/trial; PostTrainBench v1.2 measured H100 mean 8.45h across 26 models). Dashed outlined bars denote official per-task execution budgets where per-run wall clocks are not publicly aggregated (FrontierCS 2 5.0h default limit; Terminal-Bench Science 0.1 28,800s Harbor timeout).</figcaption>
             </figure>
 
             <div class="prose" id="finding-3">
@@ -200,7 +235,7 @@
 
             <figure class="blog-fig" id="fig-runtime">
               <div class="fig-frame" id="svg-runtime"></div>
-              <figcaption><strong>Figure 5. Measured experiment duration vs. per-pair judgment time across 12 source benchmarks (Claude Opus 5.5 high).</strong> Log-log comparison of median experiment / stage duration against per-pair judgment time (including retries). Solid dots denote complete candidate runs (4 benchmarks); open circles denote measured training, validation, or published subtask clocks (8 benchmarks). Every benchmark lies below the 1× line (3.1× to 153×), though stage clocks differ by source and do not equate to end-to-end research speedup. Single-task highlight: AlgoPerf WMT task AP20-009 averages 12.34h vs. 21.07m for Opus (35.14×).</figcaption>
+              <figcaption><strong>Figure 8. Measured experiment duration vs. per-pair judgment time across 12 source benchmarks (Claude Opus 5.5 high).</strong> Log-log comparison of median experiment / stage duration against per-pair judgment time (including retries). Solid dots denote complete candidate runs (4 benchmarks); open circles denote measured training, validation, or published subtask clocks (8 benchmarks). Every benchmark lies below the 1× line (3.1× to 153×), though stage clocks differ by source and do not equate to end-to-end research speedup. Single-task highlight: AlgoPerf WMT task AP20-009 averages 12.34h vs. 21.07m for Opus (35.14×).</figcaption>
             </figure>
 
             <div class="prose">
@@ -210,17 +245,17 @@
 
             <figure class="blog-fig" id="fig-pareto">
               <div class="fig-frame" id="svg-pareto"></div>
-              <figcaption><strong>Figure 6. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across all 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate), color-coded by closed-source (teal) vs. open-weight (amber). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated closed-source configurations.</figcaption>
+              <figcaption><strong>Figure 9. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across the core 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate), color-coded by closed-source (teal) vs. open-weight (amber). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated closed-source configurations.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">
               <h3>Overconfidence and collective blind spots</h3>
-              <p>Auditing all 6,919 self-reported confidence scores from the initial 10-configuration cohort shows that frontier models are poorly calibrated about when their research intuition is trustworthy. Accuracy rises only weakly with stated confidence, plateauing at <strong>52.2%</strong> even in the &ge;90% confidence bin (521 answers)—for instance, Gemini 4 Argon reported 0.96 confidence on an evolutionary optimization task while choosing the wrong candidate. Aggregating votes across those ten configurations exposes the other side of the problem: on the 47 pairs where every configuration unanimously agreed, <strong>all 47 were wrong</strong>. Because our 510-pair curation removed historically all-correct pairs, this zero-accuracy figure describes the filtered release rather than unfiltered tasks—yet it underscores how tightly frontier models share the same systematic blind spots.</p>
+              <p>Auditing all 6,919 self-reported confidence scores from the initial 10-configuration cohort shows that frontier models are poorly calibrated about when their research intuition is trustworthy. Accuracy rises only weakly with stated confidence, plateauing at <strong>52.2%</strong> even in the &ge;90% confidence bin (521 answers)—for instance, Gemini 4 Argon reported 0.96 confidence on an evolutionary optimization task while choosing the wrong candidate. Aggregating votes across those ten configurations exposes the other side of the problem: on the 47 pairs where every configuration unanimously agreed, <strong>all 47 were wrong</strong>. Because our curation removed historically all-correct pairs, this zero-accuracy figure describes the filtered release rather than unfiltered tasks—yet it underscores how tightly frontier models share the same systematic blind spots.</p>
             </div>
 
             <figure class="blog-fig" id="fig-calibration">
               <div class="fig-frame" id="svg-calibration"></div>
-              <figcaption><strong>Figure 7. Confidence calibration (6,919 answers) and 10-model voting consensus accuracy (465 non-tied pairs).</strong> Left: Observed accuracy vs. mean self-reported confidence per bin (bubble size scales with sample count; &ge;90% bin achieves 52.2% across 521 answers). Right: Accuracy of the top-voted option binned by vote share across the 10 models (45 tied pairs excluded). All 47 unanimous-agreement pairs were wrong; note that filtering out historically all-correct pairs during curation directly impacts the rightmost bin.</figcaption>
+              <figcaption><strong>Figure 10. Confidence calibration (6,919 answers) and 10-model voting consensus accuracy (465 non-tied pairs).</strong> Left: Observed accuracy vs. mean self-reported confidence per bin (bubble size scales with sample count; &ge;90% bin achieves 52.2% across 521 answers). Right: Accuracy of the top-voted option binned by vote share across the 10 models (45 tied pairs excluded). All 47 unanimous-agreement pairs were wrong; note that filtering out historically all-correct pairs during curation directly impacts the rightmost bin.</figcaption>
             </figure>
           </section>
 
@@ -243,7 +278,7 @@
 
               <figure class="blog-fig" id="fig-case1">
                 <div class="fig-frame" id="svg-case1"></div>
-                <figcaption><strong>Figure 8. Local improvements reversed by end-to-end costs (Candidate B relative to A).</strong> Four tasks using their native units (teal favors B; coral penalizes B). Across GPU kernels, continual code SFT, agentic RL, and reward modeling, models accurately identified the local improvement while underestimating the larger coral penalty.</figcaption>
+                <figcaption><strong>Figure 11. Local improvements reversed by end-to-end costs (Candidate B relative to A).</strong> Four tasks using their native units (teal favors B; coral penalizes B). Across GPU kernels, continual code SFT, agentic RL, and reward modeling, models accurately identified the local improvement while underestimating the larger coral penalty.</figcaption>
               </figure>
             </div>
 
@@ -258,7 +293,7 @@
 
               <figure class="blog-fig" id="fig-case2">
                 <div class="fig-frame" id="svg-case2"></div>
-                <figcaption><strong>Figure 9. Trace comparison on soft-material mechanics (tbsci6-mechanisms-03).</strong> By challenging the 50 labels both candidates agreed on against the 792 public stress-relaxation curves, GPT 6.1 Sol xhigh predicted Candidate A's exact 48/54 failure score without executing any code. (The sealed receipt confirms B passed without reporting B's exact item count.)</figcaption>
+                <figcaption><strong>Figure 12. Trace comparison on soft-material mechanics (tbsci6-mechanisms-03).</strong> By challenging the 50 labels both candidates agreed on against the 792 public stress-relaxation curves, GPT 6.1 Sol xhigh predicted Candidate A's exact 48/54 failure score without executing any code. (The sealed receipt confirms B passed without reporting B's exact item count.)</figcaption>
               </figure>
             </div>
 
@@ -273,7 +308,7 @@
 
               <figure class="blog-fig" id="fig-case3">
                 <div class="fig-frame" id="svg-case3"></div>
-                <figcaption><strong>Figure 10. Controlled 2×2 causal ablation across 100 packing instances (FINCH-025-AG1).</strong> Mean packing cost (lower is better) isolating geometric anchor reference vs. template scheduling. Holding scheduling fixed and switching geometry from i&minus;1 to partial i&minus;2/i&minus;3 adds 228.4k–237.9k in cost—roughly 10× the 20.0k–29.5k effect of template scheduling.</figcaption>
+                <figcaption><strong>Figure 13. Controlled 2×2 causal ablation across 100 packing instances (FINCH-025-AG1).</strong> Mean packing cost (lower is better) isolating geometric anchor reference vs. template scheduling. Holding scheduling fixed and switching geometry from i&minus;1 to partial i&minus;2/i&minus;3 adds 228.4k–237.9k in cost—roughly 10× the 20.0k–29.5k effect of template scheduling.</figcaption>
               </figure>
             </div>
           </section>
@@ -299,7 +334,7 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-tts"></div>
-              <figcaption><strong>Figure 11. End-to-end Test-Time Search gains across MLE Lite, FrontierOR, and KernelBench.</strong> <em>MLE Lite (12h):</em> Cumulative valid evaluation rate (51.0% &rarr; 83.0%) and 22-task equal-weighted best validation percentile (75.9 &rarr; 82.2) across 66 trajectories under identical 12-hour sandbox budgets. <em>FrontierOR &amp; KernelBench:</em> Single-round 4-choose-1 selection gains on 50 hard operations research tasks and 250 CUDA kernel tasks.</figcaption>
+              <figcaption><strong>Figure 14. End-to-end Test-Time Search gains across MLE Lite, FrontierOR, and KernelBench.</strong> <em>MLE Lite (12h):</em> Cumulative valid evaluation rate (51.0% &rarr; 83.0%) and 22-task equal-weighted best validation percentile (75.9 &rarr; 82.2) across 66 trajectories under identical 12-hour sandbox budgets. <em>FrontierOR &amp; KernelBench:</em> Single-round 4-choose-1 selection gains on 50 hard operations research tasks and 250 CUDA kernel tasks.</figcaption>
             </figure>
 
             <div class="prose" id="tts-or-kb">
@@ -336,7 +371,7 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="../" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>AI4AI RewardBench</span></a>
-        <p>510 pairs from 30 AI-for-AI benchmarks, scored against measured results.</p>
+        <p>527 pairs from 31 AI-for-AI benchmarks, scored against measured results.</p>
       </div>
       <nav class="footer-col" aria-label="Project">
         <p class="footer-h">Project</p>
@@ -347,7 +382,7 @@
       </nav>
       <nav class="footer-col" aria-label="Data">
         <p class="footer-h">Data</p>
-        <a href="../public-release-510.json" download>510-pair results</a>
+        <a href="../public-release-527.json" download>527-pair results</a>
         <a href="../public-runtime.json" download>Runtime data</a>
         <a href="../public-runtime.csv" download>Runtime data (CSV)</a>
       </nav>
@@ -358,7 +393,7 @@
       </nav>
     </div>
     <div class="wrap footer-base">
-      <span>510-pair release · December 2026</span>
+      <span>527-pair release · December 2026</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
