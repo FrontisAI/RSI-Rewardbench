@@ -52,6 +52,23 @@ class RuntimeTaskTests(unittest.TestCase):
         self.assertEqual({m: round(times[m], 1) for m in frontier},
                          {'gpt-6.2-astra:xhigh': 90.5, 'gpt-6.1-terra': 28.2})
 
+    def test_hy4_pre_dispatch_wait_is_separate_from_active_time(self):
+        with (DATA / 'public-judgment-times-527.csv').open(newline='') as source:
+            pairs = defaultdict(list)
+            for row in csv.DictReader(source):
+                request = float(row['successful_request_seconds'])
+                first_response = float(row['dispatch_to_first_recorded_response_seconds'])
+                wait = float(row['pre_dispatch_wait_seconds'])
+                self.assertGreaterEqual(wait, 0)
+                self.assertTrue(0 <= first_response <= request)
+                if row['configuration_id'] == 'hy4':
+                    pairs[row['pair_id']].append((request, float(row['tool_seconds']), wait))
+        self.assertEqual(len(pairs), 527)
+        minutes = [mean(mean(run[i] for run in repeats) for repeats in pairs.values()) / 60
+                   for i in range(3)]
+        self.assertEqual([round(value, 2) for value in minutes], [10.88, 1.36, 22.31])
+        self.assertAlmostEqual(sum(minutes[:2]), 12.24, places=2)
+
     def test_candidate_inputs_and_measured_stages(self):
         for pair_id, row in self.tasks.items():
             with self.subTest(pair_id=pair_id):

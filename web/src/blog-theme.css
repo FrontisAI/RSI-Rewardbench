@@ -198,6 +198,25 @@
   .lead-legend { gap: 6px 14px; font-size: 12px; }
 }
 
+#svg-pareto [data-configuration] { cursor: pointer; }
+#svg-pareto .is-selected text:last-child { text-decoration: underline; }
+.pareto-detail {
+  padding: 12px 16px;
+  border: 1px solid var(--line-light);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+#fig-pareto:has(.pareto-detail:not([hidden])) .fig-frame { border-radius: 8px 8px 0 0; }
+.pareto-detail label { display: flex; align-items: center; gap: 8px; color: var(--gray); font-size: 13px; }
+.pareto-detail select { min-height: 32px; padding: 3px 6px; border: 1px solid var(--line-light); border-radius: 4px; background: white; color: var(--ink); font: inherit; }
+.pareto-detail dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; }
+.pareto-detail dt { color: var(--gray); font-size: 12px; }
+.pareto-detail dd { margin: 3px 0 0; color: var(--ink); font: 500 15px var(--font-mono); }
+.pareto-detail dl > div:first-child dd { color: #0a717c; }
+@media (max-width: 680px) {
+  .pareto-detail dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- Hover: rows and heatmap cells ---------- */
 .fig-frame { position: relative; }
 .row-g, .lf-row, .hm-cell, .hm-col, .hm-rowlabel { transition: opacity .18s ease; }

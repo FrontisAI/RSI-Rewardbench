@@ -88,24 +88,28 @@ function leadFigure(release, compact = false) {
 }
 
 // Figure 10 uses the same pair weights as the leaderboard, including repeated judgments.
-function meanJudgmentSeconds() {
+function meanJudgmentTimings() {
   const boards = release510.boards.all.all.rows;
   const timings = new Map(boards.map(model => [model.id, new Map()]));
   const [header, ...lines] = read('data/public-judgment-times-527.csv').trimEnd().split(/\r?\n/);
-  if (header !== 'configuration_id,pair_id,repeat,successful_requests,retained_tool_calls,successful_request_seconds,tool_seconds') {
+  if (header !== 'configuration_id,pair_id,repeat,successful_requests,retained_tool_calls,successful_request_seconds,tool_seconds,pre_dispatch_wait_seconds,dispatch_to_first_recorded_response_seconds') {
     throw new Error('Unexpected judgment timing columns');
   }
   for (const line of lines) {
-    const [model, pair, repeat, , , requestTime, toolTime] = line.split(',');
+    const [model, pair, repeat, calls, , api, tool, wait, first] = line.split(',');
     const pairs = timings.get(model);
-    const seconds = Number(requestTime) + Number(toolTime);
-    if (!pairs || !catalog.has(pair) || !Number.isFinite(seconds) || seconds <= 0) {
+    const timing = {
+      apiSeconds: Number(api), toolSeconds: Number(tool), preDispatchSeconds: Number(wait),
+      firstResponseSeconds: Number(first), calls: Number(calls)
+    };
+    if (!pairs || !catalog.has(pair) || Object.values(timing).some(v => !Number.isFinite(v) || v < 0)
+        || timing.apiSeconds <= 0 || timing.firstResponseSeconds > timing.apiSeconds || timing.calls < 1) {
       throw new Error(`Invalid judgment timing for ${model} / ${pair}`);
     }
     if (!pairs.has(pair)) pairs.set(pair, new Map());
     const repeats = pairs.get(pair);
     if (repeats.has(repeat)) throw new Error(`Duplicate timing for ${model} / ${pair} / ${repeat}`);
-    repeats.set(repeat, seconds);
+    repeats.set(repeat, timing);
   }
   const mean = values => values.reduce((total, value) => total + value, 0) / values.length;
   return Object.fromEntries(boards.map(model => {
@@ -113,11 +117,18 @@ function meanJudgmentSeconds() {
     if (pairs.length !== catalog.size || pairs.reduce((sum, repeats) => sum + repeats.size, 0) !== model.valid) {
       throw new Error(`Timing coverage differs from the leaderboard for ${model.name}`);
     }
-    return [model.id, mean(pairs.map(repeats => mean([...repeats.values()])))];
+    const average = field => mean(pairs.map(repeats => mean([...repeats.values()].map(r => r[field]))));
+    return [model.id, {
+      apiSeconds: average('apiSeconds'), toolSeconds: average('toolSeconds'),
+      preDispatchSeconds: average('preDispatchSeconds'), firstResponseSeconds: average('firstResponseSeconds'),
+      calls: average('calls')
+    }];
   }));
 }
 
-const blogJson = inlineData({ release510, runtime, stats: blogStats, judgmentSeconds: meanJudgmentSeconds() });
+const judgmentTimings = meanJudgmentTimings();
+const judgmentSeconds = Object.fromEntries(Object.entries(judgmentTimings).map(([id, t]) => [id, t.apiSeconds + t.toolSeconds]));
+const blogJson = inlineData({ release510, runtime, stats: blogStats, judgmentSeconds, judgmentTimings });
 const blogHtml = read('web/src/blog.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/blog.css'), read('web/src/theme.css'), read('web/src/blog-theme.css')].join('\n'))
   .replace('<!-- LEAD_FIGURE -->', () => leadFigure(release510) + leadFigure(release510, true))
@@ -128,6 +139,14 @@ for (const [, script] of blogHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) new
 
 mkdirSync(resolve(root, 'dist/blog'), { recursive: true });
 writeFileSync(resolve(root, 'dist/blog/index.html'), blogHtml);
+const timingSummary = ['configuration_id,official_pairs,valid_judgments,mean_active_minutes_per_pair,mean_successful_request_minutes_per_pair,mean_tool_elapsed_minutes_per_pair,mean_excluded_pre_dispatch_minutes_on_successful_calls_per_pair,mean_dispatch_to_first_recorded_response_minutes_per_pair,mean_first_recorded_response_to_completion_minutes_per_pair,mean_successful_calls_per_pair'];
+for (const model of release510.boards.all.all.rows) {
+  const t = judgmentTimings[model.id];
+  const minutes = [judgmentSeconds[model.id], t.apiSeconds, t.toolSeconds, t.preDispatchSeconds,
+    t.firstResponseSeconds, t.apiSeconds - t.firstResponseSeconds].map(s => (s / 60).toFixed(4));
+  timingSummary.push([model.id, catalog.size, model.valid, ...minutes, t.calls.toFixed(4)].join(','));
+}
+writeFileSync(resolve(root, 'dist/model-timing-audit-527.csv'), timingSummary.join('\n') + '\n');
 writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(dataset, null, 2) + '\n');
 for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-527.json', 'public-tasks-527.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json', 'public-judgment-times-527.csv']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));

@@ -1152,10 +1152,28 @@
       'qwen3.8-flash': [6, -9, 'start'],
       'glm-5.3-flash': [0, 18, 'middle']
     };
+    const picker = document.getElementById('pareto-model');
+    picker.replaceChildren(...points.map(p => new Option(p.name, p.id)));
+    const formatTime = (seconds, inMinutes) => inMinutes ? (seconds / 60).toFixed(2) + ' min' : seconds.toFixed(1) + ' s';
+    function selectModel(id) {
+      const timing = DATA.judgmentTimings[id];
+      const active = DATA.judgmentSeconds[id];
+      const inMinutes = active >= 120;
+      picker.value = id;
+      document.getElementById('pareto-active').textContent = formatTime(active, inMinutes);
+      document.getElementById('pareto-api').textContent = formatTime(timing.apiSeconds, inMinutes);
+      document.getElementById('pareto-tools').textContent = formatTime(timing.toolSeconds, inMinutes);
+      document.getElementById('pareto-wait').textContent = formatTime(timing.preDispatchSeconds, timing.preDispatchSeconds >= 120);
+      for (const point of svg.querySelectorAll('[data-configuration]')) {
+        point.classList.toggle('is-selected', point.dataset.configuration === id);
+      }
+    }
+    picker.addEventListener('change', () => selectModel(picker.value));
     for (const p of points) {
       const px = x(p.seconds), py = y(p.accuracy), onFrontier = frontier.includes(p);
       const palette = isOpenModel(p) ? OPEN_PALETTE.open : OPEN_PALETTE.closed;
       const group = el('g', { 'data-configuration': p.id });
+      group.addEventListener('click', () => selectModel(p.id));
       group.appendChild(el('title', {}, p.name + ' · ' + (p.accuracy * 100).toFixed(2) + '% · ' + p.seconds.toFixed(1) + ' s'));
       if (onFrontier) group.appendChild(el('circle', { cx: px, cy: py, r: 9, fill: 'white', stroke: C.emerald }));
       group.appendChild(el('circle', { cx: px, cy: py, r: 5, fill: palette.dot, stroke: 'white', 'stroke-width': 1.3 }));
@@ -1164,6 +1182,8 @@
       svg.appendChild(group);
     }
     mount('svg-pareto', svg);
+    selectModel('hy4');
+    document.getElementById('pareto-detail').hidden = false;
   }
 
   // =========================================================================

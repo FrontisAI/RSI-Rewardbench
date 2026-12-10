@@ -245,11 +245,21 @@
             <div class="prose">
               <p>This asymmetry is the core reason AI4AI RewardBench exists. When a real experiment consumes hours or days of GPU time while pre-execution screening takes minutes, an automated research loop does not need a perfect oracle to see real leverage: every point of accuracy gained in those few minutes preempts dead-end runs and multiplies how many promising ideas a fixed compute budget can test.</p>
               <p>Two of the 14 configurations lie on the accuracy–speed frontier. GPT 6.1 Terra default was the fastest, averaging <strong>28.2 seconds</strong> per pair at <strong>48.96%</strong> accuracy. GPT 6.2 Astra xhigh had the highest accuracy, <strong>60.53%</strong>, at <strong>90.5 seconds</strong> per pair. Each of the other 12 configurations took longer on average than Astra and scored lower.</p>
+              <p>For hy4, successful API calls took 10.88 minutes per pair and tools took 1.36 minutes. Its 12.24-minute average excludes a further 22.31 minutes spent waiting for those calls to be sent. GLM 5.3 Flash averaged 19.25 minutes per pair, including 16.75 minutes for API calls and 2.50 minutes for tools.</p>
             </div>
 
             <figure class="blog-fig" id="fig-pareto">
               <div class="fig-frame" id="svg-pareto"></div>
-              <figcaption><strong>Figure 10. Accuracy and active judgment time on the 527 official pairs.</strong> Each point is one model configuration. We average valid repeats within each pair, then give every pair equal weight. Time includes successful model requests and tool execution on the path to the scored answer. Local queues, failed requests, backoff and timeout waits are excluded. Points farther right are faster. The line connects the two configurations on the Pareto frontier.</figcaption>
+              <div class="pareto-detail" id="pareto-detail" hidden>
+                <label>Model <select id="pareto-model" aria-controls="pareto-times"></select></label>
+                <dl id="pareto-times" aria-live="polite" aria-atomic="true">
+                  <div><dt>Active time per pair</dt><dd id="pareto-active"></dd></div>
+                  <div><dt>Successful API calls</dt><dd id="pareto-api"></dd></div>
+                  <div><dt>Tools</dt><dd id="pareto-tools"></dd></div>
+                  <div><dt>Pre-dispatch wait (excluded)</dt><dd id="pareto-wait"></dd></div>
+                </dl>
+              </div>
+              <figcaption><strong>Figure 10. Accuracy and active judgment time on the 527 official pairs.</strong> Select a model to inspect its timing. Each pair has equal weight after averaging its valid repeats. Active time includes successful API calls and elapsed tool time, including network transit, any provider-side waits and tool scheduling. It excludes pre-dispatch waits, failed requests, retry backoff and timeout waits. The line connects the two configurations on the Pareto frontier. <a class="inline-link" href="../model-timing-audit-527.csv" download>Model timings (CSV)</a>.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">
