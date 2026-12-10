@@ -20,6 +20,7 @@
   };
 
   function duration(seconds) {
+    if (seconds < 1) return (seconds * 1000).toFixed(1) + ' ms';
     if (seconds < 60) return seconds.toFixed(1) + 's';
     const total = Math.round(seconds >= 3600 ? seconds / 60 : seconds);
     const major = Math.floor(total / 60), minor = total % 60;
@@ -28,16 +29,26 @@
   }
 
   function speed(experiment, judgment) {
-    if (experiment === judgment) return 'equal time';
     const faster = experiment > judgment;
-    return (faster ? experiment / judgment : judgment / experiment).toFixed(1) + '× ' + (faster ? 'faster' : 'slower');
+    const ratio = (faster ? experiment / judgment : judgment / experiment).toFixed(1);
+    if (ratio === '1.0') return '≈ equal time';
+    return ratio + '× ' + (faster ? 'faster' : 'slower');
   }
 
-  const cohortTitles = { golden2: 'Earlier 135-pair release', release510: 'Current 510-pair release' };
+  const cohortTitles = { golden2: 'Earlier 135-pair release', release510: '510-pair release' };
   const modelButtons = [...document.querySelectorAll('[data-runtime-model]')];
+  const visibleModels = modelButtons.map(button => data.models.find(m => m.id === button.dataset.runtimeModel));
   const readout = $('#runtime-readout');
-  const points = new Map(data.points.map(p => [p.model + '/' + p.bench, p]));
-  let model = data.models[0];
+  const benchmarks = new Map(data.benchmarks.map(b => [b.name, b]));
+  const points = new Map(data.points.map(point => {
+    const bench = benchmarks.get(point.bench);
+    return [point.model + '/' + point.bench, {
+      ...point,
+      experiment_seconds: point.experiment_seconds ?? bench.experiment_seconds,
+      pairs: (point.pair_ids ?? bench.pair_ids).length
+    }];
+  }));
+  let model = visibleModels[0];
   let pinned = data.benchmarks.find(b => b.name === 'MLAgentBench') || data.benchmarks[0];
   let preview = null;
   let frame;
@@ -107,16 +118,19 @@
       n.key.classList.toggle('is-inspected', n.bench === bench);
       for (const button of [n.g, n.key]) button.setAttribute('aria-pressed', String(n.bench === pinned));
     }
-    const x = frame.x(bench.experiment_seconds), y = frame.y(point.judgment_seconds);
+    const x = frame.x(point.experiment_seconds), y = frame.y(point.active_judgment_seconds);
     cross.setAttribute('d', 'M ' + frame.left + ' ' + y + ' H ' + x + ' V ' + frame.bottom);
     const title = html('div', 'rt-readout-title');
     title.append(html('strong', '', bench.name), html('span', '', model.label));
     const metrics = html('div', 'rt-readout-metrics');
-    for (const [k, v] of [['Experiment', duration(bench.experiment_seconds)], ['Judgment', duration(point.judgment_seconds)]]) {
-      const metric = html('span'); metric.append(k + ' ', html('b', '', v)); metrics.append(metric);
+    const values = [['Experiment', point.experiment_seconds], ['Judgment', point.active_judgment_seconds]];
+    for (const [label, seconds] of values) {
+      const metric = html('span');
+      metric.append(label + ' ', html('b', '', duration(seconds)));
+      metrics.append(metric);
     }
-    metrics.append(html('b', 'readout-speedup', speed(bench.experiment_seconds, point.judgment_seconds)));
-    const coverage = bench.pairs + ' of ' + bench.cohort_pairs + (bench.cohort_pairs === 1 ? ' pair' : ' pairs');
+    metrics.append(html('b', 'readout-speedup', speed(point.experiment_seconds, point.active_judgment_seconds)));
+    const coverage = point.pairs + ' of ' + bench.cohort_pairs + (bench.cohort_pairs === 1 ? ' pair' : ' pairs');
     const sample = coverage + ' · ' + cohortTitles[bench.cohort] + ' · ' + point.judgments + (point.judgments === 1 ? ' judgment' : ' judgments');
     readout.replaceChildren(title, metrics, html('p', 'rt-readout-scope', bench.scope_label), html('p', 'rt-readout-sample', sample));
   }
@@ -156,24 +170,24 @@
     const compact = width < 720;
     const height = compact ? 352 : 445;
     const left = compact ? 47 : 65, right = width - (compact ? 10 : 24), top = 19, bottom = height - 56;
-    const xMin = 230, xMax = 54000, yMin = 7, yMax = 21600;
+    const xMin = 230, xMax = 32000, yMin = 10, yMax = 2400;
     const x = sec => left + Math.log(sec/xMin) / Math.log(xMax/xMin) * (right-left);
     const y = sec => bottom - Math.log(sec/yMin) / Math.log(yMax/yMin) * (bottom-top);
     frame = {x, y, left, right, top, bottom};
     svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    svg.setAttribute('aria-label', model.label + ', median times for ' + data.benchmarks.length + ' benchmarks');
+    svg.setAttribute('aria-label', model.label + ', median judgment times for ' + data.benchmarks.length + ' benchmarks');
     axes.replaceChildren();
     const line = (cls,x1,y1,x2,y2) => axes.append(svgNode('line',{class:cls,x1,y1,x2,y2}));
     const txt = (cls,cx,cy,anchor,str) => {
       const t = svgNode('text',{class:cls,x:cx,y:cy,'text-anchor':anchor},str); axes.append(t); return t;
     };
-    const xTicks = compact ? [[300,'5m'],[1800,'30m'],[10800,'3h'],[36000,'10h']] :
-      [[300,'5m'],[600,'10m'],[1800,'30m'],[3600,'1h'],[10800,'3h'],[36000,'10h']];
+    const xTicks = compact ? [[300,'5m'],[1800,'30m'],[10800,'3h'],[21600,'6h']] :
+      [[300,'5m'],[600,'10m'],[1800,'30m'],[3600,'1h'],[10800,'3h'],[21600,'6h']];
     for (const [s,t] of xTicks) {
       line('rt-grid',x(s),top,x(s),bottom);
       txt('rt-tick-text',x(s),bottom+20,'middle',t);
     }
-    for (const [s,t] of [[10,'10s'],[60,'1m'],[600,'10m'],[3600,'1h'],[10800,'3h']]) {
+    for (const [s,t] of [[15,'15s'],[60,'1m'],[180,'3m'],[600,'10m'],[1800,'30m']]) {
       line('rt-grid',left,y(s),right,y(s));
       txt('rt-tick-text',left-7,y(s)+4,'end',t);
     }
@@ -193,10 +207,10 @@
     }
     for (const n of chartNodes) {
       const p = points.get(model.id + '/' + n.bench.name);
-      n.x = x(n.bench.experiment_seconds); n.y = y(p.judgment_seconds);
+      n.x = x(p.experiment_seconds); n.y = y(p.active_judgment_seconds);
       blocked.push([n.x-6,n.y-6,n.x+6,n.y+6]);
       n.g.style.transform = 'translate('+n.x+'px,'+n.y+'px)';
-      const description = n.bench.name + ', experiment ' + duration(n.bench.experiment_seconds) + ', ' + model.label + ' judgment ' + duration(p.judgment_seconds);
+      const description = n.bench.name + ', experiment ' + duration(p.experiment_seconds) + ', ' + model.label + ' judgment ' + duration(p.active_judgment_seconds);
       n.g.setAttribute('aria-label', description);
       n.key.setAttribute('aria-label', description);
       n.title.textContent = description;
@@ -209,24 +223,25 @@
   const exampleModels = new Map();
   if (spotlight) {
     $('#runtime-example-time').textContent = duration(spotlight.experiment_seconds);
-    for (const m of data.models) {
-      const p = spotlight.points.find(row => row.model === m.id);
+    for (const m of visibleModels) {
+      const point = spotlight.points.find(row => row.model === m.id);
+      const seconds = point.active_judgment_seconds;
       const item = html('div');
-      const dd = html('dd');
-      dd.append(html('strong','',duration(p.judgment_seconds)), html('span','',speed(spotlight.experiment_seconds,p.judgment_seconds)));
-      item.append(html('dt','',m.label),dd);
+      const value = html('dd');
+      value.append(html('strong', '', duration(seconds)), html('span', '', speed(spotlight.experiment_seconds, seconds)));
+      item.append(html('dt', '', m.label), value);
       $('#runtime-example-models').append(item);
-      exampleModels.set(m.id,item);
+      exampleModels.set(m.id, item);
     }
     $('#runtime-spotlight').hidden = false;
   }
 
   function selectModel(id) {
-    model = data.models.find(m => m.id === id);
+    model = visibleModels.find(m => m.id === id);
     preview = null;
     modelButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.runtimeModel === id)));
-    exampleModels.forEach((element,key) => element.classList.toggle('is-current', key === id));
     $('#runtime-current').textContent = model.label;
+    exampleModels.forEach((item, key) => item.classList.toggle('is-current', key === id));
     draw();
   }
   modelButtons.forEach(b => b.addEventListener('click', () => selectModel(b.dataset.runtimeModel)));

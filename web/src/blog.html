@@ -36,7 +36,7 @@
     </a>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="../#leaderboard">Leaderboard</a>
-      <a href="../#alignment">Alignment</a>
+      <a href="#finding-ext">Alignment</a>
       <a href="../#protocol">Method</a>
       <a href="../#runtime">Runtime</a>
       <a href="../#dataset">Collection</a>
@@ -230,12 +230,12 @@
 
             <div class="prose" id="finding-3">
               <h3>Clear time leverage—and a three-model Pareto frontier</h3>
-              <p>Across 12 long-running source benchmarks (44 matched pairs, 448 recorded model judgments), pre-execution comparison finishes substantially faster than running even a single candidate experiment. On an AlgoPerf WMT translation task, candidates averaged <strong>12.34 hours</strong> to first hit target validation accuracy, whereas Claude Opus 5.5 high judged the pair in <strong>21.07 minutes</strong> (a <strong>35.14×</strong> time ratio), followed by Gemini 4 Argon at 29.40 minutes (25.18×) and GPT 6.1 Sol xhigh at 54.65 minutes (13.55×).</p>
+              <p>On the AlgoPerf WMT translation task, candidates averaged <strong>12.34 hours</strong> to reach the validation target. Judging the pair took GPT 6.2 Astra <strong>2 min 56 s</strong>, GPT 6.1 Sol 3 min 3 s, Claude Opus 5.5 14 min 20 s and Gemini 4 Argon 20 min 29 s. Each time includes the successful model calls and the tool execution used for the scored answer.</p>
             </div>
 
             <figure class="blog-fig" id="fig-runtime">
               <div class="fig-frame" id="svg-runtime"></div>
-              <figcaption><strong>Figure 8. Measured experiment duration vs. per-pair judgment time across 12 source benchmarks (Claude Opus 5.5 high).</strong> Log-log comparison of median experiment / stage duration against per-pair judgment time (including retries). Solid dots denote complete candidate runs (4 benchmarks); open circles denote measured training, validation, or published subtask clocks (8 benchmarks). Every benchmark lies below the 1× line (3.1× to 153×), though stage clocks differ by source and do not equate to end-to-end research speedup. Single-task highlight: AlgoPerf WMT task AP20-009 averages 12.34h vs. 21.07m for Opus (35.14×).</figcaption>
+              <figcaption><strong>Figure 8. Candidate experiment time and active judgment time for Claude Opus 5.5 high.</strong> Each point gives the medians on matched pairs from one of 12 benchmarks. Solid markers denote a complete candidate run. Open markers denote a measured stage or subtask. Local queues, failed requests and timeout waits are excluded from judgment time.</figcaption>
             </figure>
 
             <div class="prose">
@@ -376,7 +376,7 @@
       <nav class="footer-col" aria-label="Project">
         <p class="footer-h">Project</p>
         <a href="../#leaderboard">Leaderboard</a>
-        <a href="../#findings">Findings</a>
+        <a href="#findings">Findings</a>
         <a href="../#explorer">Case explorer</a>
         <a href="#top">This post</a>
       </nav>

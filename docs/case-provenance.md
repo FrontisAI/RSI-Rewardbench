@@ -1,6 +1,8 @@
 # Case provenance
 
-The case explorer contains three curated examples from the frozen Golden2 input and 45 observed model–repeat records: five models × three delivery or historical repeats for each case. It includes 44 accepted final explanations and one historical Claude Sonnet refusal. These are selected examples, not a representative performance sample.
+The homepage presents three Golden2 cases from AABench, KernelBench and nanoGPT. Each has three recorded runs for each of five models. Across the 45 runs, 44 have accepted final explanations and one records a Claude Sonnet refusal. [Golden2 case data](../data/public-cases.json)
+
+The separate blog case file covers KBV3N-083, tbsci6-mechanisms-03 and FINCH-025-AG1. It contains the first valid indexed answer for each of the 14 official configurations on each case. [Blog case data](../data/public-cases-527.json)
 
 ## Included task evidence
 

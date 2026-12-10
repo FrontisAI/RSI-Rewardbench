@@ -1,4 +1,4 @@
-"""Render the four README figures from public-runtime.json with matplotlib."""
+"""Render the model timing figures from public-runtime.json with matplotlib."""
 import json
 from pathlib import Path
 
@@ -46,24 +46,29 @@ def label_positions(ax, coordinates):
 
 
 def render(data, model):
-    benches = data["benchmarks"]
-    judge = {p["bench"]: p["judgment_seconds"] for p in data["points"]
-             if p["model"] == model["id"]}
+    points = {p["bench"]: p for p in data["points"] if p["model"] == model["id"]}
+    benches = []
+    for bench in data["benchmarks"]:
+        point = points[bench["name"]]
+        benches.append({**bench,
+                        "experiment_seconds": point.get("experiment_seconds", bench["experiment_seconds"]),
+                        "pairs": len(point.get("pair_ids", bench["pair_ids"]))})
+    judge = {name: p["active_judgment_seconds"] for name, p in points.items()}
     fig = plt.figure(figsize=(14.0, 8.2), dpi=115, facecolor=BG)
     ax = fig.add_axes([.085, .29, .48, .48], facecolor=BG)
     for spine in ax.spines.values():
         spine.set_color(GREY)
-    ax.set(xscale="log", yscale="log", xlim=(250, 32000), ylim=(6, 24000))
+    ax.set(xscale="log", yscale="log", xlim=(250, 32000), ylim=(7, 2400))
     ax.set_xticks([300, 600, 1800, 3600, 10800, 21600],
                   ["5 m", "10 m", "30 m", "1 h", "3 h", "6 h"])
-    ax.set_yticks([10, 60, 600, 3600, 14400], ["10 s", "1 m", "10 m", "1 h", "4 h"])
+    ax.set_yticks([10, 60, 180, 600, 1800], ["10 s", "1 m", "3 m", "10 m", "30 m"])
     ax.xaxis.set_minor_locator(NullLocator())
     ax.yaxis.set_minor_locator(NullLocator())
     ax.tick_params(colors=WHITE, length=0, pad=6, labelsize=10)
     ax.grid(color=GREY, linewidth=.65)
     ax.set_axisbelow(True)
     ax.set_xlabel("One candidate’s experiment time", color=WHITE, fontsize=12, labelpad=12)
-    ax.set_ylabel("Time to judge the pair", color=WHITE, fontsize=12, labelpad=9)
+    ax.set_ylabel("Active judgment time per pair", color=WHITE, fontsize=12, labelpad=9)
     ax.plot([250, 24000], [250, 24000], color=WHITE, lw=1, dashes=(4, 5))
     coords = [(b["experiment_seconds"], judge[b["name"]]) for b in benches]
     for n, (b, point, offset) in enumerate(zip(benches, coords, label_positions(ax, coords)), 1):
@@ -102,7 +107,7 @@ def render(data, model):
               frameon=False, labelcolor=WHITE, fontsize=9, borderpad=0,
               columnspacing=1.1, handlelength=1.5, handletextpad=.45)
     c = data["spotlight"]
-    y = next(p["judgment_seconds"] for p in c["points"] if p["model"] == model["id"])
+    y = next(p["active_judgment_seconds"] for p in c["points"] if p["model"] == model["id"])
     x = c["experiment_seconds"]
     fig.add_artist(Line2D([.045, .955], [.14, .14], lw=.8, color=GREY, transform=fig.transFigure))
     fig.text(.045, .090, f"{c['bench']}  /  {c['pair_id']}", fontsize=14,

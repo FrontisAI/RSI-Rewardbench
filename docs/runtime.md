@@ -1,8 +1,8 @@
 # Real experiment time vs. judgment time
 
-Each point compares the time it took to run one candidate with the time a model spent judging a pair of candidates on the same tasks. Switch between Gemini 4 Argon, GPT 6.1 Terra default, Claude Opus 5.5 high and GPT 6.1 Sol xhigh to see how the judgment times change. A point below the dashed diagonal means the model finished sooner. [Interactive chart](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime)
+Each benchmark point compares one candidate’s measured experiment time with the active time to judge the same pairs. For Gemini 4 Argon, GPT 6.2 Astra xhigh, Opus 5.5 high and GPT 6.1 Sol xhigh, the judgment clock adds the successful model calls and the tools used along the path to the scored response. [Interactive chart](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime)
 
-The twelve benchmark points cover **44 pairs and 448 judgments**. The original six points use 31 pairs from the 135-pair release. The six additions use 13 pairs from the 510-pair release. Every model uses the same pairs. AP20-009 appears separately as a single-pair example and already counts toward AlgoPerf. [Public timing data](../data/public-runtime.json) · [CSV](../data/public-runtime.csv)
+The benchmark medians cover 12 sources, 44 distinct pairs and 375 judgments across the four displayed models. Gemini, Opus and Sol each have 112 judgments on 44 pairs. Astra has one judgment on each of 39 overlapping pairs. The downloadable data also includes the historical Terra cohort. The individual-task download includes additional matched candidate runs. [Benchmark medians](../data/public-runtime.csv) · [Individual task data](../data/public-runtime-tasks.json)
 
 The README figures can be regenerated from the public JSON with `python3 scripts/render_runtime.py` in an environment with Matplotlib installed.
 
@@ -30,19 +30,32 @@ Coverage fractions for the six additions use the number of pairs from each sourc
 ## How the chart aggregates time
 
 - **Experiment time.** For each pair, average the recorded execution times of candidates A and B. Take the median of those pair averages within the benchmark. MLSBench uses the published environment–seed measurements described above.
-- **Judgment time.** Pool the recorded durations of individual judgments from the same pairs and take their median. Each model has 93 judgments on the original 31 pairs. The 13 additions contribute 19 more per model, from three Golden2 pairs with three repeats each and ten Golden3 pairs with one repeat each.
-- **Retries and queues.** A judgment clock counts the durations of its original and recovery attempts once each. This includes waiting within the job, transport, backoff, model responses and tool interactions. The gap between evaluation batches is excluded.
-- **Time ratio.** Divide the plotted experiment median by the plotted judgment median. Above 1×, judging the pair took less time than running one candidate through the named stage. The ratio describes time under the observed hardware and service conditions. Agreement with the benchmark labels is measured in the leaderboard.
+- **Judgment time.** Start each model call at the runner’s dispatch event, after it obtains a local concurrency permit, and stop at receipt of the successful response. Sum those intervals over the path to the scored answer, including any earlier turns retained on recovery. Add actual execution of the tools used on that path, counting each invocation once. First compute the active time for each scored run, then take the median of the runs on the matched pairs for each benchmark. [Per-judgment timing records](../data/public-runtime-request-times.csv)
+- **Excluded time.** The active clock omits failed transport attempts, local API queues, backoff, idle gaps, timeout waits and discarded branches. The client measures successful calls end to end. It cannot isolate network transit or provider-internal queueing across all four configurations. The tool clock measures execution as observed by the runner.
+- **Sample sizes.** Each historical model contributes 93 judgments on the original timing set and 19 on the additional 13 pairs. Astra contributes one judgment per matched pair. The two axes use the same pairs for each model.
+- **Ratio.** Divide the median measured experiment time by the median active judgment time. A ratio above 1 means judging was faster on these measurements. Sample sizes, execution stages and serving environments vary across benchmarks.
 
-MLAgentBench contains both repeat schedules. With repeats pooled, training time divided by judgment time is 8.39× for Gemini, 116.05× for Terra, 23.39× for Opus and 13.68× for Sol. If each pair receives equal weight by first taking its own median judgment time, the corresponding ratios are 4.47×, 39.23×, 4.08× and 11.49×.
+## GPT 6.2 Astra coverage
+
+The official 527-pair index matches 39 of the 44 timing-study IDs to valid Astra responses. Both axes use the same IDs. AABench covers 14 of the historical 15 pairs, PostTrainBench covers 2 of 3, and nanoGPT covers 2 of 5. The matched candidate-time medians for these points are 938.7 s, 3,402.9 s and 570.3 s, respectively. The other nine benchmarks have full coverage.
+
+The 39 scored trajectories contain 228 successful calls. Adding retained tool execution gives a median judgment time of **1 min 44 s**, with the longest taking **5 min 29 s**. For reproduction, the archived job-time fields in the downloads include failed attempts, queueing and waits. Twenty-five Astra judgments included an attempt that reached the two-hour timeout. [Astra timing audit](../data/public-runtime-astra-audit.csv)
+
+## Individual timed tasks
+
+We checked all 31 official sources for paired candidate timings. The individual-task download covers **250 official pairs across 19 benchmarks**, with 1,286 timed judgments from the four displayed configurations. For the other 12 sources, the available records covered shared matches, individual operations, development progress or incomplete candidate runs. The download includes seven sources beyond the original benchmark plot, covering MLGym, RSI-Exam, Terminal-Bench Science, AutoResearchExam, Finch, ALE EvoTrace and EoH. The original 12-point scatterplot continues to use its matched timing-study sample. For example, its MLE-Bench point covers six pairs, while the download includes 89 MLE-Bench pairs with measured scoring-worker runs. [Candidate clocks, source hashes and judgment timings](../data/public-runtime-tasks.json)
+
+Each pair record gives the measured stage, the candidate time and each model’s median judgment time. Divide the candidate time by the judgment time to recover the ratio. Both candidate times must be observed. MLS15-002 uses its published pooled median across 18 environment-and-seed runs. The other records average the two candidate clocks. For ALE EvoTrace and Finch the measured stage covers the sequential inputs processed by the candidate. For Terminal-Bench Science the stage is final verification. Reported computation budgets and sums of concurrent workers’ elapsed times do not provide a candidate wall clock.
+
+ARE-108 and ARL25-002 have timing records for Gemini, Astra and Opus. Every other pair in the download has timing records for all four models.
 
 ## A single pair from AlgoPerf
 
-On **AP20-009**, a WMT translation task, candidate A took 11.26 hours and candidate B took 13.42 hours to first meet the validation target. Their mean was **12.34 hours**. All four judgments finished sooner. Across all three AlgoPerf pairs, Terra's median judgment took 204.78 minutes and the median experiment took 129.20 minutes, so this WMT example gives a different result from the benchmark aggregate.
+On **AP20-009**, a WMT translation task, candidate A took 11.26 hours and candidate B took 13.42 hours to reach the validation target. Their mean was **12.34 hours**. Astra’s ten successful calls took 2 min 49 s and its 24 tool calls took another 7 s.
 
-| Model | Judgment on AP20-009 | Experiment / judgment |
-| --- | ---: | ---: |
-| Gemini 4 Argon | 29.40 min | 25.18× |
-| GPT 6.1 Terra default | 204.42 min | 3.62× |
-| Claude Opus 5.5 high | 21.07 min | 35.14× |
-| GPT 6.1 Sol xhigh | 54.65 min | 13.55× |
+| Model | Active judgment time |
+| --- | ---: |
+| Gemini 4 Argon | 20 min 29 s |
+| GPT 6.2 Astra xhigh | 2 min 56 s |
+| Claude Opus 5.5 high | 14 min 20 s |
+| GPT 6.1 Sol xhigh | 3 min 3 s |

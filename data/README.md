@@ -1,14 +1,11 @@
 # Public benchmark data
 
-## 510-pair release
+## Official 527-pair release
 
-`public-release-510.json` contains aggregate scores for 10 displayed configurations
-on the frozen 510-pair intersection. Golden2 contributes 91 pairs with three
-planned repetitions per pair, and Golden3 contributes 419 with one. Each pair
-has equal weight. The board contains 6,919 valid judgments across 6,920 planned
-repetitions. Sonnet's filtered repetition is excluded when averaging its pair.
-Each of the 510 pairs had at least one observed error among the historical
-evaluation configurations. Category and mode scores describe this selected cohort.
+`public-release-510.json` retains its original filename for compatibility and contains the current 527-pair results. The 14 configurations have 9,015 valid answers across 9,016 scheduled answers. Golden2 contributes 91 pairs, Golden3 contributes 419, and the final extension adds 17. Each pair has equal weight.
+
+- [Task catalog](public-tasks-527.json) covers all 527 official pair IDs and 31 source benchmarks.
+- [Blog case data](public-cases-527.json) contains one scored response per model for three examples discussed in the blog, with the selected response file’s SHA-256.
 
 The `boards` object is indexed by scope (`all`, `ml`, `training`, `systems`,
 `solving`) and then by mode (`all`, `agent`, `reasoning`). Accuracies and
@@ -19,7 +16,7 @@ probability. Random A/B and always-A use the gold-label frequencies for
 the selected slice. Category entries include their source benchmarks and
 Agent/Reasoning counts.
 
-To rebuild using the organizer's source exports, run the following from the repository root.
+To rebuild the historical 510-pair base using the organizer's source exports, run the following from the repository root.
 
 ```sh
 python3 scripts/prepare_release510.py /path/to/golden1-3-release-583
@@ -27,7 +24,11 @@ python3 scripts/prepare_release510.py /path/to/golden1-3-release-583
 
 ## Runtime study
 
-`public-runtime.json` and `public-runtime.csv` describe the experiment and judgment clocks for four model configurations. The twelve benchmark points per model use 31 pairs from the earlier 135-pair collection and 13 additional pairs from the 510-pair collection. Each model contributed 112 judgments. The benchmark median must reach five minutes of measured candidate time. The public data also identifies AP20-009, a single WMT translation pair included in AlgoPerf. [Timing definitions and sample sizes](../docs/runtime.md)
+`public-runtime.json` and `public-runtime.csv` describe the clocks for five model configurations, including archived Terra. The four historical models each contributed 112 judgments across 44 pairs. GPT 6.2 Astra contributed 39 judgments, one for each pair also included in the official 527-pair release. For a partial benchmark, the point’s pair IDs and candidate-time median override the full historical sample for both axes. The benchmark median must reach five minutes of measured candidate time. The public data also identifies AP20-009, a single WMT translation pair included in AlgoPerf. The homepage uses active judgment time, which sums the successful model calls and the tools used for the scored answer. The download includes that total, its two components and the archived job clock. [Per-judgment timing records](public-runtime-request-times.csv)
+
+The Astra audit breaks each of the 39 judgments into successful API calls, failed calls, measured local waits and other job time. [Per-pair audit](public-runtime-astra-audit.csv) · [Timing definitions and sample sizes](../docs/runtime.md)
+
+The [individual task data](public-runtime-tasks.json) covers 250 official pairs from 19 sources. Each entry includes its candidate timings, their source fingerprints, the measured stage and per-run judgment components. Each model cell is the median of those runs. MLE-Bench contributes 89 pairs with comparable worker timestamps. Terminal-Bench Science contributes all 30 official pairs with measured final-verifier intervals.
 
 ## Golden2 archive
 

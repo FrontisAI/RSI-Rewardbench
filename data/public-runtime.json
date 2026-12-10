@@ -1,26 +1,28 @@
 {
-  "schema_version": "1.1",
-  "updated_at": "2026-12-03",
+  "schema_version": "1.4",
+  "updated_at": "2026-12-10",
   "title": "Selected typical benchmarks",
   "selection": {
     "min_benchmark_median_seconds": 300,
     "timed_pairs": 44,
     "benchmark_count": 12,
-    "description": "Selected examples with measured candidate or stage medians of at least five minutes. The figure combines the original Golden2 timing study with six additional sources from the 510-pair release.",
+    "description": "Selected examples with measured candidate or stage medians of at least five minutes. The figure combines the original Golden2 timing study with six additional sources from the 510-pair release. The historical cohort covers all 44 timed pairs. Astra covers the 39 pairs included in the 527-pair leaderboard.",
     "cohorts": {
       "golden2": {
         "label": "Golden2 archive",
         "total_pairs": 135,
         "timed_pairs": 31,
         "benchmarks": 6,
-        "judgments_per_model": 93
+        "judgments_per_model": 93,
+        "astra_judgments": 26
       },
       "release510": {
         "label": "510-pair release",
         "total_pairs": 510,
         "timed_pairs": 13,
         "benchmarks": 6,
-        "judgments_per_model": 19
+        "judgments_per_model": 19,
+        "astra_judgments": 13
       }
     }
   },
@@ -44,6 +46,11 @@
       "id": "gpt-6.1-sol",
       "label": "Sol · xhigh",
       "asset": "gpt-6.1-sol"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "label": "GPT 6.2 Astra · xhigh",
+      "asset": "gpt-6.2-astra"
     }
   ],
   "benchmarks": [
@@ -325,301 +332,531 @@
       "model": "gemini-4-argon",
       "bench": "AABench",
       "judgment_seconds": 603.3187167644501,
-      "judgments": 45
+      "judgments": 45,
+      "successful_request_seconds": 328.1189019680023,
+      "active_judgment_seconds": 433.7616751194
     },
     {
       "model": "gemini-4-argon",
       "bench": "MLE-Bench",
       "judgment_seconds": 354.24832224845886,
-      "judgments": 18
+      "judgments": 18,
+      "successful_request_seconds": 162.8601223230362,
+      "active_judgment_seconds": 202.48264181613922
     },
     {
       "model": "gemini-4-argon",
       "bench": "MLSBench",
       "judgment_seconds": 479.8804979324341,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 233.94634199142456,
+      "active_judgment_seconds": 307.24062943458557
     },
     {
       "model": "gemini-4-argon",
       "bench": "NatureBench",
       "judgment_seconds": 382.1614475250244,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 192.85036754608154,
+      "active_judgment_seconds": 249.11238288879395
     },
     {
       "model": "gemini-4-argon",
       "bench": "PostTrainBench",
       "judgment_seconds": 531.570273399353,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 260.0732388496399,
+      "active_judgment_seconds": 353.9338493347168
     },
     {
       "model": "gemini-4-argon",
       "bench": "nanoGPT",
       "judgment_seconds": 159.15292763710022,
-      "judgments": 15
+      "judgments": 15,
+      "successful_request_seconds": 70.2744927406311,
+      "active_judgment_seconds": 70.2744927406311
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "AABench",
       "judgment_seconds": 98.11364102363586,
-      "judgments": 45
+      "judgments": 45,
+      "successful_request_seconds": 44.41450500488281,
+      "active_judgment_seconds": 44.447309732437134
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "MLE-Bench",
       "judgment_seconds": 18.718624591827393,
-      "judgments": 18
+      "judgments": 18,
+      "successful_request_seconds": 18.472309827804565,
+      "active_judgment_seconds": 18.493504643440247
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "MLSBench",
       "judgment_seconds": 44.959354877471924,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 32.30682682991028,
+      "active_judgment_seconds": 32.31697130203247
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "NatureBench",
       "judgment_seconds": 26.04074716567993,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 22.360260248184204,
+      "active_judgment_seconds": 22.400747537612915
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "PostTrainBench",
       "judgment_seconds": 51.497032165527344,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 28.814711570739746,
+      "active_judgment_seconds": 28.836830854415894
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "nanoGPT",
       "judgment_seconds": 15.001338005065918,
-      "judgments": 15
+      "judgments": 15,
+      "successful_request_seconds": 14.727344989776611,
+      "active_judgment_seconds": 14.727344989776611
     },
     {
       "model": "claude-opus-5-5",
       "bench": "AABench",
       "judgment_seconds": 110.47450184822083,
-      "judgments": 45
+      "judgments": 45,
+      "successful_request_seconds": 110.11428213119507,
+      "active_judgment_seconds": 110.13118195533752
     },
     {
       "model": "claude-opus-5-5",
       "bench": "MLE-Bench",
       "judgment_seconds": 47.26882755756378,
-      "judgments": 18
+      "judgments": 18,
+      "successful_request_seconds": 47.064308404922485,
+      "active_judgment_seconds": 47.06705403327942
     },
     {
       "model": "claude-opus-5-5",
       "bench": "MLSBench",
       "judgment_seconds": 131.58978009223938,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 131.34648323059082,
+      "active_judgment_seconds": 131.3561978340149
     },
     {
       "model": "claude-opus-5-5",
       "bench": "NatureBench",
       "judgment_seconds": 266.1124849319458,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 265.89648270606995,
+      "active_judgment_seconds": 265.90345549583435
     },
     {
       "model": "claude-opus-5-5",
       "bench": "PostTrainBench",
       "judgment_seconds": 73.70529794692993,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 73.43183422088623,
+      "active_judgment_seconds": 73.45737600326538
     },
     {
       "model": "claude-opus-5-5",
       "bench": "nanoGPT",
       "judgment_seconds": 23.148106336593628,
-      "judgments": 15
+      "judgments": 15,
+      "successful_request_seconds": 22.957208156585693,
+      "active_judgment_seconds": 22.957208156585693
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "AABench",
       "judgment_seconds": 611.4090564250946,
-      "judgments": 45
+      "judgments": 45,
+      "successful_request_seconds": 474.5590443611145,
+      "active_judgment_seconds": 474.5961241722107
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "MLE-Bench",
       "judgment_seconds": 95.01015913486481,
-      "judgments": 18
+      "judgments": 18,
+      "successful_request_seconds": 61.49157166481018,
+      "active_judgment_seconds": 61.50923240184784
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "MLSBench",
       "judgment_seconds": 336.19083285331726,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 234.24571585655212,
+      "active_judgment_seconds": 234.27500200271606
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "NatureBench",
       "judgment_seconds": 239.6583001613617,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 191.7622046470642,
+      "active_judgment_seconds": 191.76726746559143
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "PostTrainBench",
       "judgment_seconds": 536.1056208610535,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 423.47157740592957,
+      "active_judgment_seconds": 423.5169951915741
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "nanoGPT",
       "judgment_seconds": 157.27202367782593,
-      "judgments": 15
+      "judgments": 15,
+      "successful_request_seconds": 126.85712790489197,
+      "active_judgment_seconds": 126.85712790489197
     },
     {
       "model": "gemini-4-argon",
       "bench": "MLAgentBench",
       "judgment_seconds": 149.55157828330994,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 56.73838543891907,
+      "active_judgment_seconds": 56.73838543891907
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "MLAgentBench",
       "judgment_seconds": 10.809818029403687,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 10.559930324554443,
+      "active_judgment_seconds": 10.559930324554443
     },
     {
       "model": "claude-opus-5-5",
       "bench": "MLAgentBench",
       "judgment_seconds": 53.63785910606384,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 53.44914197921753,
+      "active_judgment_seconds": 53.44914197921753
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "MLAgentBench",
       "judgment_seconds": 91.69564890861511,
-      "judgments": 9
+      "judgments": 9,
+      "successful_request_seconds": 54.081130027770996,
+      "active_judgment_seconds": 54.081130027770996
     },
     {
       "model": "gemini-4-argon",
       "bench": "AIRS-Bench",
       "judgment_seconds": 158.49017024040222,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 55.480072259902954,
+      "active_judgment_seconds": 55.480072259902954
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "AIRS-Bench",
       "judgment_seconds": 11.671720266342163,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 11.500623941421509,
+      "active_judgment_seconds": 11.500623941421509
     },
     {
       "model": "claude-opus-5-5",
       "bench": "AIRS-Bench",
       "judgment_seconds": 26.216667890548706,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 26.036622047424316,
+      "active_judgment_seconds": 26.036622047424316
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "AIRS-Bench",
       "judgment_seconds": 156.82756209373474,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 124.0275239944458,
+      "active_judgment_seconds": 124.0275239944458
     },
     {
       "model": "gemini-4-argon",
       "bench": "AlgoPerf",
       "judgment_seconds": 1667.7532625198364,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 1021.3162219524384,
+      "active_judgment_seconds": 1150.0100383758545
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "AlgoPerf",
       "judgment_seconds": 12286.833407640457,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 29.837353706359863,
+      "active_judgment_seconds": 29.878446340560913
     },
     {
       "model": "claude-opus-5-5",
       "bench": "AlgoPerf",
       "judgment_seconds": 1090.3493943214417,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 395.4267888069153,
+      "active_judgment_seconds": 740.0201849937439
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "AlgoPerf",
       "judgment_seconds": 2627.154352426529,
-      "judgments": 3
+      "judgments": 3,
+      "successful_request_seconds": 155.4974238872528,
+      "active_judgment_seconds": 155.59956097602844
     },
     {
       "model": "gemini-4-argon",
       "bench": "HPO-RL-Bench",
       "judgment_seconds": 275.6024217605591,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 102.61272883415222,
+      "active_judgment_seconds": 102.61272883415222
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "HPO-RL-Bench",
       "judgment_seconds": 2907.743855714798,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 11.262513637542725,
+      "active_judgment_seconds": 11.262513637542725
     },
     {
       "model": "claude-opus-5-5",
       "bench": "HPO-RL-Bench",
       "judgment_seconds": 327.0408363342285,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 157.30524945259094,
+      "active_judgment_seconds": 157.30524945259094
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "HPO-RL-Bench",
       "judgment_seconds": 597.7277843952179,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 142.34400272369385,
+      "active_judgment_seconds": 142.34400272369385
     },
     {
       "model": "gemini-4-argon",
       "bench": "AgenticRL-Bench",
       "judgment_seconds": 2046.8387221097946,
-      "judgments": 2
+      "judgments": 2,
+      "successful_request_seconds": 1241.7615557909012,
+      "active_judgment_seconds": 1436.963334441185
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "AgenticRL-Bench",
       "judgment_seconds": 12737.530018925667,
-      "judgments": 2
+      "judgments": 2,
+      "successful_request_seconds": 37.842464208602905,
+      "active_judgment_seconds": 37.93103861808777
     },
     {
       "model": "claude-opus-5-5",
       "bench": "AgenticRL-Bench",
       "judgment_seconds": 1227.4958040714264,
-      "judgments": 2
+      "judgments": 2,
+      "successful_request_seconds": 439.5339637994766,
+      "active_judgment_seconds": 884.5505948066711
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "AgenticRL-Bench",
       "judgment_seconds": 3060.4370181560516,
-      "judgments": 2
+      "judgments": 2,
+      "successful_request_seconds": 234.2606030702591,
+      "active_judgment_seconds": 234.38423657417297
     },
     {
       "model": "gemini-4-argon",
       "bench": "Parameter Golf",
       "judgment_seconds": 1857.2227284908295,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 1032.317931175232,
+      "active_judgment_seconds": 1238.3329014778137
     },
     {
       "model": "gpt-6.1-terra",
       "bench": "Parameter Golf",
       "judgment_seconds": 9717.692942857742,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 32.21594309806824,
+      "active_judgment_seconds": 34.2022488117218
     },
     {
       "model": "claude-opus-5-5",
       "bench": "Parameter Golf",
       "judgment_seconds": 1447.2316462993622,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 700.9736125469208,
+      "active_judgment_seconds": 975.0641751289368
     },
     {
       "model": "gpt-6.1-sol",
       "bench": "Parameter Golf",
       "judgment_seconds": 1441.5886323451996,
-      "judgments": 1
+      "judgments": 1,
+      "successful_request_seconds": 173.59023189544678,
+      "active_judgment_seconds": 177.17705821990967
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "AABench",
+      "judgment_seconds": 7760.937777757645,
+      "judgments": 14,
+      "pair_ids": [
+        "AAB15-P002",
+        "AAB15-P004",
+        "AAB15-P005",
+        "AAB15-P007",
+        "AAB15-P008",
+        "AAB15-P009",
+        "AAB15-P011",
+        "AAB15-P012",
+        "AAB15-P013",
+        "AAB15-P015",
+        "AAB15-P016",
+        "AAB15-P018",
+        "AAB15-P019",
+        "AAB15-P020"
+      ],
+      "experiment_seconds": 938.6511616517464,
+      "successful_request_seconds": 156.03044509887695,
+      "active_judgment_seconds": 170.95370984077454
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "MLE-Bench",
+      "judgment_seconds": 864.3708674907684,
+      "judgments": 6,
+      "successful_request_seconds": 37.09322440624237,
+      "active_judgment_seconds": 46.75916624069214
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "MLSBench",
+      "judgment_seconds": 7311.018018722534,
+      "judgments": 1,
+      "successful_request_seconds": 76.20761775970459,
+      "active_judgment_seconds": 83.77555418014526
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "NatureBench",
+      "judgment_seconds": 1061.719570159912,
+      "judgments": 1,
+      "successful_request_seconds": 81.72489619255066,
+      "active_judgment_seconds": 92.53617286682129
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "PostTrainBench",
+      "judgment_seconds": 7417.569468379021,
+      "judgments": 2,
+      "pair_ids": [
+        "PTB-P097",
+        "PTB-P103"
+      ],
+      "experiment_seconds": 3402.8702249999997,
+      "successful_request_seconds": 78.88020074367523,
+      "active_judgment_seconds": 91.62895894050598
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "nanoGPT",
+      "judgment_seconds": 59.321826577186584,
+      "judgments": 2,
+      "pair_ids": [
+        "NG15-P007",
+        "NG15-P021"
+      ],
+      "experiment_seconds": 570.2525847424968,
+      "successful_request_seconds": 34.80612373352051,
+      "active_judgment_seconds": 34.80612373352051
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "MLAgentBench",
+      "judgment_seconds": 602.1181654930115,
+      "judgments": 5,
+      "successful_request_seconds": 33.744601011276245,
+      "active_judgment_seconds": 33.744601011276245
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "AIRS-Bench",
+      "judgment_seconds": 60.08381175994873,
+      "judgments": 1,
+      "successful_request_seconds": 45.5557496547699,
+      "active_judgment_seconds": 45.5557496547699
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "AlgoPerf",
+      "judgment_seconds": 7753.475529432297,
+      "judgments": 3,
+      "successful_request_seconds": 164.74297499656677,
+      "active_judgment_seconds": 174.6156508922577
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "HPO-RL-Bench",
+      "judgment_seconds": 860.8938910961151,
+      "judgments": 1,
+      "successful_request_seconds": 114.58714556694031,
+      "active_judgment_seconds": 114.58714556694031
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "AgenticRL-Bench",
+      "judgment_seconds": 7707.448346495628,
+      "judgments": 2,
+      "successful_request_seconds": 126.12582039833069,
+      "active_judgment_seconds": 132.02880907058716
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "bench": "Parameter Golf",
+      "judgment_seconds": 7767.199412345886,
+      "judgments": 1,
+      "successful_request_seconds": 128.18427205085754,
+      "active_judgment_seconds": 128.23540329933167
     }
   ],
   "definitions": {
-    "x": "Median across pairs of the mean of candidate A and B measured times. MLSBench uses 18 published environment-by-seed durations.",
-    "y": "Median duration across all recorded judgments on the matched pairs. Golden2 pairs contribute three judgments and Golden3 pairs contribute one. Durations accumulate original and recovery attempts.",
+    "x": "Median across pairs of the mean of candidate A and B measured times. MLSBench uses 18 published environment-by-seed durations. A point with its own pair_ids and experiment_seconds uses that matched subset for both axes.",
     "partial": "Each benchmark identifies the measured stage. Training, checkpoint, validation-target and held-out verification clocks describe those stages only.",
-    "limits": "Judgment includes recorded retries and queueing. Batches, hardware and settings differ. Time alone does not establish equivalent accuracy or downstream research gains."
+    "successful_request_seconds": "For each judgment, sum the seconds from the runner’s request_sent event to receipt of the successful response for every model turn leading to the scored answer, including turns retained across recovery attempts. Dispatch occurs after the local concurrency gate. These intervals include network transit and any wait at the provider. A benchmark point is the median of these per-judgment totals on its matched pairs.",
+    "astra_audit": "The per-pair audit partitions total job seconds into dispatched successful requests, dispatched failed requests, time spent before dispatch at the local concurrency gate for those requests, and all other job time. Two accompanying measurements describe that other time: timeout_tail_seconds spans the end of the last dispatched request through expiration in timed-out attempts, and tool_seconds sums the duration of the tool calls retained in the scored conversation. These two measurements can overlap.",
+    "y": "Median active_judgment_seconds across the matched judgments for this benchmark and model.",
+    "active_judgment_seconds": "Each judgment sums the duration of successful API calls in its scored trajectory, from client dispatch to response completion, and the recorded elapsed durations of its tool executions. Each retained call is counted once, including rounds retained across attempts. The runner executes these tools in sequence between model requests. The benchmark value is the median of the per-judgment sums.",
+    "limits": "Local API dispatch queues, failed transport requests, retry backoff and time spent waiting for a job timeout are excluded from active judgment time. Network transit and provider processing share one observable interval. The tool timer covers the individual invocation, including its I/O.",
+    "judgment_seconds": "Legacy recorded job clock. Golden2 sums recorded attempt durations. Golden3 uses the runner’s final cumulative clock. Astra counts each distinct attempt on the path to the scored response and excludes idle gaps between batches."
   },
   "provenance": {
     "timing_summary_sha256": "e495e5d4ba58382b8f6a068fb083f15a47619c33bb273f6dda341ee2ffd79975",
     "selection_audit_sha256": "d384e726bbb5efdbc623598044cd1473b035084261497c724fff878f941cb505",
-    "extension_timing_audit_sha256": "c32858123b665ebe85f5dccf0e430a4ad4adb33988afc16d2df8982ddc1fe55d"
+    "extension_timing_audit_sha256": "c32858123b665ebe85f5dccf0e430a4ad4adb33988afc16d2df8982ddc1fe55d",
+    "astra_trajectory_index_sha256": "f6a5580cceaad64b083b3ef7de0240afcb0ea3323fd06ac02ffeef1c41ae5bad",
+    "historical_pair_executions_sha256": "06eb3f1d5e5693833b36d003baa17313154c422da1c102f1baefdaf80cde5530",
+    "astra_attempt_clocks_sha256": "5d66f36346c82d235d61c9ab7bdb9f328b7f0edba6119e5a2437f2e6bc738cce",
+    "astra_pair_audit_file": "public-runtime-astra-audit.csv",
+    "astra_pair_audit_sha256": "472589e9a6215153904b0b5c3f17cb2910be8e71ab4806c64cb09259e55c95b1",
+    "request_times_file": "public-runtime-request-times.csv",
+    "request_times_sha256": "9e8620da585a33feb9280ee93dc5fb2f006e849e776c9735d17e7c77113b849c"
   },
   "spotlight": {
     "pair_id": "AP20-009",
@@ -631,22 +868,37 @@
       {
         "model": "gemini-4-argon",
         "judgment_seconds": 1764.2941823005676,
-        "judgments": 1
+        "judgments": 1,
+        "successful_request_seconds": 1075.3564212322235,
+        "active_judgment_seconds": 1228.5639643669128
       },
       {
         "model": "gpt-6.1-terra",
         "judgment_seconds": 12265.449127912521,
-        "judgments": 1
+        "judgments": 1,
+        "successful_request_seconds": 29.837353706359863,
+        "active_judgment_seconds": 29.8711359500885
       },
       {
         "model": "claude-opus-5-5",
         "judgment_seconds": 1264.0488409996033,
-        "judgments": 1
+        "judgments": 1,
+        "successful_request_seconds": 530.2596962451935,
+        "active_judgment_seconds": 860.1969087123871
       },
       {
         "model": "gpt-6.1-sol",
         "judgment_seconds": 3278.7586364746094,
-        "judgments": 1
+        "judgments": 1,
+        "successful_request_seconds": 182.6018102169037,
+        "active_judgment_seconds": 182.7877414226532
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "judgment_seconds": 7820.587198257446,
+        "judgments": 1,
+        "successful_request_seconds": 169.075288772583,
+        "active_judgment_seconds": 176.2125322818756
       }
     ]
   }

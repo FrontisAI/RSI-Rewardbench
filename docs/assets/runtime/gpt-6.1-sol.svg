@@ -47,7 +47,7 @@ L 103.860938 135.792
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="103.860938" y="435.024" transform="rotate(-0 103.860938 435.024)">5 m</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="103.860938" y="432.781656" transform="rotate(-0 103.860938 432.781656)">5 m</text>
      </g>
     </g>
     <g id="xtick_2">
@@ -58,7 +58,7 @@ L 172.980938 135.792
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="172.980938" y="435.024" transform="rotate(-0 172.980938 435.024)">10 m</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="172.980938" y="432.781656" transform="rotate(-0 172.980938 432.781656)">10 m</text>
      </g>
     </g>
     <g id="xtick_3">
@@ -69,7 +69,7 @@ L 282.533546 135.792
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="282.533546" y="435.024" transform="rotate(-0 282.533546 435.024)">30 m</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="282.533546" y="432.781656" transform="rotate(-0 282.533546 432.781656)">30 m</text>
      </g>
     </g>
     <g id="xtick_4">
@@ -80,7 +80,7 @@ L 351.653546 135.792
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="351.653546" y="435.024" transform="rotate(-0 351.653546 435.024)">1 h</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="351.653546" y="432.782438" transform="rotate(-0 351.653546 432.782438)">1 h</text>
      </g>
     </g>
     <g id="xtick_5">
@@ -91,7 +91,7 @@ L 461.206154 135.792
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="461.206154" y="435.024" transform="rotate(-0 461.206154 435.024)">3 h</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="461.206154" y="432.782438" transform="rotate(-0 461.206154 432.782438)">3 h</text>
      </g>
     </g>
     <g id="xtick_6">
@@ -102,76 +102,76 @@ L 530.326154 135.792
      </g>
      <g id="line2d_12"/>
      <g id="text_6">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="530.326154" y="435.024" transform="rotate(-0 530.326154 435.024)">6 h</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="530.326154" y="432.782438" transform="rotate(-0 530.326154 432.782438)">6 h</text>
      </g>
     </g>
     <g id="text_7">
-     <text style="font-size: 12px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="327.6" y="461.752" transform="rotate(-0 327.6 461.752)">One candidate’s experiment time</text>
+     <text style="font-size: 12px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="327.6" y="456.302906" transform="rotate(-0 327.6 456.302906)">One candidate’s experiment time</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_13">
-      <path d="M 85.68 401.730054
-L 569.52 401.730054
+      <path d="M 85.68 401.868017
+L 569.52 401.868017
 " clip-path="url(#p83fa2f09d2)" style="fill: none; stroke: #3d4145; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_8">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="406.650054" transform="rotate(-0 79.68 406.650054)">10 s</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="405.666845" transform="rotate(-0 79.68 405.666845)">10 s</text>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_15">
-      <path d="M 85.68 340.509019
-L 569.52 340.509019
+      <path d="M 85.68 314.881038
+L 569.52 314.881038
 " clip-path="url(#p83fa2f09d2)" style="fill: none; stroke: #3d4145; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_9">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="345.429019" transform="rotate(-0 79.68 345.429019)">1 m</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="318.679866" transform="rotate(-0 79.68 318.679866)">1 m</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_17">
-      <path d="M 85.68 261.834039
-L 569.52 261.834039
+      <path d="M 85.68 261.545216
+L 569.52 261.545216
 " clip-path="url(#p83fa2f09d2)" style="fill: none; stroke: #3d4145; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_10">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="266.754039" transform="rotate(-0 79.68 266.754039)">10 m</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="265.344044" transform="rotate(-0 79.68 265.344044)">3 m</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_19">
-      <path d="M 85.68 200.613004
-L 569.52 200.613004
+      <path d="M 85.68 203.094314
+L 569.52 203.094314
 " clip-path="url(#p83fa2f09d2)" style="fill: none; stroke: #3d4145; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_20"/>
      <g id="text_11">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="205.533004" transform="rotate(-0 79.68 205.533004)">1 h</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="206.893142" transform="rotate(-0 79.68 206.893142)">10 m</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_21">
-      <path d="M 85.68 153.245946
-L 569.52 153.245946
+      <path d="M 85.68 149.758492
+L 569.52 149.758492
 " clip-path="url(#p83fa2f09d2)" style="fill: none; stroke: #3d4145; stroke-width: 0.65; stroke-linecap: square"/>
      </g>
      <g id="line2d_22"/>
      <g id="text_12">
-      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="158.165946" transform="rotate(-0 79.68 158.165946)">4 h</text>
+      <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="79.68" y="153.55732" transform="rotate(-0 79.68 153.55732)">30 m</text>
      </g>
     </g>
     <g id="text_13">
-     <text style="font-size: 12px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="45.416625" y="277.488" transform="rotate(-90 45.416625 277.488)">Time to judge the pair</text>
+     <text style="font-size: 12px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="42.153438" y="277.488" transform="rotate(-90 42.153438 277.488)">Active judgment time per pair</text>
     </g>
    </g>
    <g id="line2d_23">
-    <path d="M 85.68 291.747151
-L 540.832608 135.792
+    <path d="M 85.68 245.596883
+L 540.832608 24.005276
 " clip-path="url(#p83fa2f09d2)" style="fill: none; stroke-dasharray: 4,5; stroke-dashoffset: 0; stroke: #f0f2f4"/>
    </g>
    <g id="patch_3">
@@ -209,12 +209,12 @@ z
 " style="stroke: #00c1d4; stroke-width: 1.6"/>
     </defs>
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m7e4d55f487" x="191.743199" y="261.190429" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m7e4d55f487" x="191.743199" y="214.477228" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-2">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m7e4d55f487" x="140.439293" y="324.804015" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m7e4d55f487" x="140.439293" y="313.674965" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-3">
@@ -232,89 +232,89 @@ z
 " style="stroke: #00c1d4; stroke-width: 1.6"/>
     </defs>
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="523.339844" y="281.62594" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="523.339844" y="248.75084" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-4">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m7e4d55f487" x="225.918698" y="293.190643" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m7e4d55f487" x="225.918698" y="258.47086" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-5">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="338.656433" y="265.681315" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="338.656433" y="220.005455" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-6">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m7e4d55f487" x="168.130034" y="307.583522" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m7e4d55f487" x="168.130034" y="278.532062" style="fill: #00c1d4; stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-7">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="246.530014" y="326.017286" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="246.530014" y="319.923233" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-8">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="183.835799" y="307.68022" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="183.835799" y="279.627214" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-9">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="428.138907" y="211.377072" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="428.138907" y="268.617307" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-10">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="280.488415" y="261.96368" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="280.488415" y="272.940009" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-11">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="382.094518" y="206.161089" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="382.094518" y="248.728209" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="bench-12">
     <g clip-path="url(#p83fa2f09d2)">
-     <use xlink:href="#m6076bfc07e" x="374.855649" y="231.883253" style="stroke: #00c1d4; stroke-width: 1.6"/>
+     <use xlink:href="#m6076bfc07e" x="374.855649" y="262.312634" style="stroke: #00c1d4; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="text_14">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="202.743199" y="273.304429" transform="rotate(-0 202.743199 273.304429)">1</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="202.743199" y="225.815119" transform="rotate(-0 202.743199 225.815119)">1</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="151.439293" y="336.918015" transform="rotate(-0 151.439293 336.918015)">2</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="151.439293" y="325.012856" transform="rotate(-0 151.439293 325.012856)">2</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="534.339844" y="293.73994" transform="rotate(-0 534.339844 293.73994)">3</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="534.339844" y="260.088731" transform="rotate(-0 534.339844 260.088731)">3</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="236.918698" y="305.304643" transform="rotate(-0 236.918698 305.304643)">4</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="236.918698" y="269.808751" transform="rotate(-0 236.918698 269.808751)">4</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="349.656433" y="277.795315" transform="rotate(-0 349.656433 277.795315)">5</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="349.656433" y="231.343346" transform="rotate(-0 349.656433 231.343346)">5</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="158.130034" y="300.697522" transform="rotate(-0 158.130034 300.697522)">6</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="158.130034" y="270.869953" transform="rotate(-0 158.130034 270.869953)">6</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="257.530014" y="338.131286" transform="rotate(-0 257.530014 338.131286)">7</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="257.530014" y="331.261124" transform="rotate(-0 257.530014 331.261124)">7</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="194.835799" y="319.79422" transform="rotate(-0 194.835799 319.79422)">8</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="194.835799" y="290.965105" transform="rotate(-0 194.835799 290.965105)">8</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="439.138907" y="223.491072" transform="rotate(-0 439.138907 223.491072)">9</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="439.138907" y="279.955198" transform="rotate(-0 439.138907 279.955198)">9</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="291.488415" y="274.07768" transform="rotate(-0 291.488415 274.07768)">10</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="291.488415" y="284.2779" transform="rotate(-0 291.488415 284.2779)">10</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="393.094518" y="218.275089" transform="rotate(-0 393.094518 218.275089)">11</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="393.094518" y="260.0661" transform="rotate(-0 393.094518 260.0661)">11</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="385.855649" y="243.997253" transform="rotate(-0 385.855649 243.997253)">12</text>
+    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #f0f2f4" x="385.855649" y="273.650525" transform="rotate(-0 385.855649 273.650525)">12</text>
    </g>
    <g id="legend_1">
     <g id="line2d_24">
@@ -332,11 +332,11 @@ z
 " style="stroke: #00c1d4"/>
      </defs>
      <g>
-      <use xlink:href="#m5d197dca72" x="96.93" y="491.73624" style="fill: #00c1d4; stroke: #00c1d4"/>
+      <use xlink:href="#m5d197dca72" x="96.93" y="489.718834" style="fill: #00c1d4; stroke: #00c1d4"/>
      </g>
     </g>
     <g id="text_26">
-     <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="107.73" y="494.88624" transform="rotate(-0 107.73 494.88624)">Complete run</text>
+     <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="107.73" y="492.868834" transform="rotate(-0 107.73 492.868834)">Complete run</text>
     </g>
     <g id="line2d_25">
      <defs>
@@ -353,20 +353,20 @@ z
 " style="stroke: #00c1d4; stroke-width: 1.5"/>
      </defs>
      <g>
-      <use xlink:href="#me226f550e9" x="182.647969" y="491.73624" style="stroke: #00c1d4; stroke-width: 1.5"/>
+      <use xlink:href="#me226f550e9" x="185.723438" y="489.718834" style="stroke: #00c1d4; stroke-width: 1.5"/>
      </g>
     </g>
     <g id="text_27">
-     <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="193.447969" y="494.88624" transform="rotate(-0 193.447969 494.88624)">Measured stage or subtask</text>
+     <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="196.523438" y="492.868834" transform="rotate(-0 196.523438 492.868834)">Measured stage or subtask</text>
     </g>
     <g id="line2d_26">
-     <path d="M 321.720469 491.73624
-L 328.470469 491.73624
-L 335.220469 491.73624
+     <path d="M 328.2075 489.718834
+L 334.9575 489.718834
+L 341.7075 489.718834
 " style="fill: none; stroke-dasharray: 4,5; stroke-dashoffset: 0; stroke: #f0f2f4"/>
     </g>
     <g id="text_28">
-     <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="339.270469" y="494.88624" transform="rotate(-0 339.270469 494.88624)">Equal time</text>
+     <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="345.7575" y="492.868834" transform="rotate(-0 345.7575 492.868834)">Equal time</text>
     </g>
    </g>
   </g>
@@ -414,7 +414,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="160.5888" transform="rotate(-0 898.128 160.5888)">12.1 m</text>
   </g>
   <g id="text_40">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="160.5888" transform="rotate(-0 962.64 160.5888)">10.2 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="160.5888" transform="rotate(-0 962.64 160.5888)">7.9 m</text>
   </g>
   <g id="text_41">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="182.4336" transform="rotate(-0 614.88 182.4336)">02</text>
@@ -429,7 +429,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="182.4336" transform="rotate(-0 898.128 182.4336)">7.2 m</text>
   </g>
   <g id="text_45">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="182.4336" transform="rotate(-0 962.64 182.4336)">1.6 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="182.4336" transform="rotate(-0 962.64 182.4336)">1.0 m</text>
   </g>
   <g id="text_46">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="204.2784" transform="rotate(-0 614.88 204.2784)">03</text>
@@ -444,7 +444,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="204.2784" transform="rotate(-0 898.128 204.2784)">5.59 h</text>
   </g>
   <g id="text_50">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="204.2784" transform="rotate(-0 962.64 204.2784)">5.6 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="204.2784" transform="rotate(-0 962.64 204.2784)">3.9 m</text>
   </g>
   <g id="text_51">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="226.1232" transform="rotate(-0 614.88 226.1232)">04</text>
@@ -459,7 +459,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="226.1232" transform="rotate(-0 898.128 226.1232)">17.0 m</text>
   </g>
   <g id="text_55">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="226.1232" transform="rotate(-0 962.64 226.1232)">4.0 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="226.1232" transform="rotate(-0 962.64 226.1232)">3.2 m</text>
   </g>
   <g id="text_56">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="247.968" transform="rotate(-0 614.88 247.968)">05</text>
@@ -474,7 +474,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="247.968" transform="rotate(-0 898.128 247.968)">52.7 m</text>
   </g>
   <g id="text_60">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="247.968" transform="rotate(-0 962.64 247.968)">8.9 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="247.968" transform="rotate(-0 962.64 247.968)">7.1 m</text>
   </g>
   <g id="text_61">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="269.8128" transform="rotate(-0 614.88 269.8128)">06</text>
@@ -489,7 +489,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="269.8128" transform="rotate(-0 898.128 269.8128)">9.5 m</text>
   </g>
   <g id="text_65">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="269.8128" transform="rotate(-0 962.64 269.8128)">2.6 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="269.8128" transform="rotate(-0 962.64 269.8128)">2.1 m</text>
   </g>
   <g id="text_66">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="291.6576" transform="rotate(-0 614.88 291.6576)">07</text>
@@ -504,7 +504,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="291.6576" transform="rotate(-0 898.128 291.6576)">20.9 m</text>
   </g>
   <g id="text_70">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="291.6576" transform="rotate(-0 962.64 291.6576)">1.5 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="291.6576" transform="rotate(-0 962.64 291.6576)">54.1 s</text>
   </g>
   <g id="text_71">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="313.5024" transform="rotate(-0 614.88 313.5024)">08</text>
@@ -519,7 +519,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="313.5024" transform="rotate(-0 898.128 313.5024)">11.2 m</text>
   </g>
   <g id="text_75">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="313.5024" transform="rotate(-0 962.64 313.5024)">2.6 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="313.5024" transform="rotate(-0 962.64 313.5024)">2.1 m</text>
   </g>
   <g id="text_76">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="335.3472" transform="rotate(-0 614.88 335.3472)">09</text>
@@ -534,7 +534,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="335.3472" transform="rotate(-0 898.128 335.3472)">2.15 h</text>
   </g>
   <g id="text_80">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="335.3472" transform="rotate(-0 962.64 335.3472)">43.8 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="335.3472" transform="rotate(-0 962.64 335.3472)">2.6 m</text>
   </g>
   <g id="text_81">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="357.192" transform="rotate(-0 614.88 357.192)">10</text>
@@ -549,7 +549,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="357.192" transform="rotate(-0 898.128 357.192)">29.4 m</text>
   </g>
   <g id="text_85">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="357.192" transform="rotate(-0 962.64 357.192)">10.0 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="357.192" transform="rotate(-0 962.64 357.192)">2.4 m</text>
   </g>
   <g id="text_86">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="379.0368" transform="rotate(-0 614.88 379.0368)">11</text>
@@ -564,7 +564,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="379.0368" transform="rotate(-0 898.128 379.0368)">1.36 h</text>
   </g>
   <g id="text_90">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="379.0368" transform="rotate(-0 962.64 379.0368)">51.0 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="379.0368" transform="rotate(-0 962.64 379.0368)">3.9 m</text>
   </g>
   <g id="text_91">
    <text style="font-size: 9px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="614.88" y="400.8816" transform="rotate(-0 614.88 400.8816)">12</text>
@@ -579,7 +579,7 @@ L 962.64 507.744
    <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="898.128" y="400.8816" transform="rotate(-0 898.128 400.8816)">1.26 h</text>
   </g>
   <g id="text_95">
-   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="400.8816" transform="rotate(-0 962.64 400.8816)">24.0 m</text>
+   <text style="font-size: 11px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="400.8816" transform="rotate(-0 962.64 400.8816)">3.0 m</text>
   </g>
   <g id="text_96">
    <text style="font-weight: 700; font-size: 14px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="45.36" y="537.264" transform="rotate(-0 45.36 537.264)">AlgoPerf  /  AP20-009</text>
@@ -588,10 +588,10 @@ L 962.64 507.744
    <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #f0f2f4" x="45.36" y="560.2896" transform="rotate(-0 45.36 560.2896)">One WMT pair included in the AlgoPerf point</text>
   </g>
   <g id="text_98">
-   <text style="font-size: 14px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="536.0832" transform="rotate(-0 962.64 536.0832)">12.34 h to first hit target     /     54.6 m to judge</text>
+   <text style="font-size: 14px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="536.0832" transform="rotate(-0 962.64 536.0832)">12.34 h to first hit target     /     3.0 m to judge</text>
   </g>
   <g id="text_99">
-   <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="560.2896" transform="rotate(-0 962.64 560.2896)">Experiment / judgment   13.55×</text>
+   <text style="font-size: 10px; font-family: 'Space Grotesk', 'Inter', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #f0f2f4" x="962.64" y="560.2896" transform="rotate(-0 962.64 560.2896)">Experiment / judgment   243.02×</text>
   </g>
  </g>
  <defs>

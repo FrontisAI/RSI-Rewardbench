@@ -14,6 +14,7 @@
     {
       "id": "AAB15-P016",
       "pair_id": "AAB15-P016",
+      "show_limitations": false,
       "title": "How much calibration-mean repair should survive pruning?",
       "bench": "AABench",
       "mode": "agent",

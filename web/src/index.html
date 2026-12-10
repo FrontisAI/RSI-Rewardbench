@@ -36,7 +36,6 @@
     </a>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
-      <a href="#alignment" data-nav="alignment">Alignment</a>
       <a href="#protocol" data-nav="protocol">Method</a>
       <a href="#runtime" data-nav="runtime">Runtime</a>
       <a href="#dataset" data-nav="dataset">Collection</a>
@@ -78,62 +77,54 @@
           </div>
         </div>
 
-        <div class="decision-figure" id="decision-figure" data-schematic-mode="agent" aria-label="Two candidate approaches are compared using task context and evidence to produce a judgment of A, B or tie.">
-          <div class="corner-tick tl" aria-hidden="true">+</div>
-          <div class="corner-tick tr" aria-hidden="true">+</div>
-          <div class="corner-tick bl" aria-hidden="true">+</div>
-          <div class="corner-tick br" aria-hidden="true">+</div>
+        <figure class="decision-figure" id="decision-figure" aria-labelledby="decision-question">
+          <figcaption class="decision-heading">
+            <a class="decision-source" href="blog/#case-1">KernelBench · L40S GPU <span aria-hidden="true">↗</span></a>
+            <h2 id="decision-question">Which runs faster end to end?</h2>
+          </figcaption>
 
-          <div class="figure-header">
-            <span class="figure-kicker">THE RESEARCH DECISION · FIG. 01</span>
-            <div class="schematic-toggle" role="group" aria-label="Preview evaluation mode">
-              <button type="button" data-schematic="agent" aria-pressed="true">Agent</button>
-              <button type="button" data-schematic="reasoning" aria-pressed="false">Reasoning</button>
+          <div class="decision-pair">
+            <div class="decision-candidate">
+              <span class="decision-label">Candidate A</span>
+              <strong>Scattered reads</strong>
+              <div class="memory-strip scattered" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="decision-candidate">
+              <span class="decision-label">Candidate B</span>
+              <strong>Coalesced reads + sync</strong>
+              <div class="memory-strip coalesced" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
           </div>
+          <svg class="decision-join" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M49 0v4q0 7 7 7h88q7 0 7-7V0 M100 11v13"/>
+            <path class="decision-signal" pathLength="1" d="M49 0v4q0 7 7 7h44v13"/>
+            <path class="decision-signal" pathLength="1" d="M151 0v4q0 7-7 7h-44v13"/>
+          </svg>
 
-          <div class="context-line">
-            <span>TASK</span>
-            <span class="sep" aria-hidden="true">/</span>
-            <span>RESOURCES</span>
-            <span class="sep" aria-hidden="true">/</span>
-            <span>STATE</span>
-          </div>
-
-          <div class="candidate-lines">
-            <div class="candidate-card">
-              <div class="candidate-head"><b>A</b><span class="cand-tag">CANDIDATE</span></div>
-              <span class="cand-sub">Approach &amp; artifacts</span>
-              <div class="code-strata" aria-hidden="true"><i></i><i></i><i></i></div>
-            </div>
-            <div class="candidate-card">
-              <div class="candidate-head"><b>B</b><span class="cand-tag">CANDIDATE</span></div>
-              <span class="cand-sub">Approach &amp; artifacts</span>
-              <div class="code-strata" aria-hidden="true"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-
-          <div class="schematic-flow">
-            <svg class="flow-lines" viewBox="0 0 420 118" preserveAspectRatio="none" aria-hidden="true">
-              <path class="flow-base" d="M104 0 V46 L210 86 M316 0 V46 L210 86 M210 86 V118"/>
-              <path class="flow-pulse flow-pulse-a" d="M104 0 V46 L210 86 V118"/>
-              <path class="flow-pulse flow-pulse-b" d="M316 0 V46 L210 86 V118"/>
-              <circle class="flow-ring" cx="210" cy="86" r="10"/>
-              <circle class="flow-core" cx="210" cy="86" r="4"/>
-            </svg>
-            <div class="flow-mode-pill" id="schematic-caption">READ-ONLY MANIFEST TOOLS · NO EXECUTION</div>
-          </div>
-
-          <div class="judge-line">
+          <div class="decision-vote">
             <div>
-              <span class="tiny-label">EVIDENCE → JUDGMENT</span>
-              <span class="judge-sub" id="schematic-sub">Inspect files, trace artifacts, decide</span>
+              <strong>Model prediction</strong>
+              <small>GPT 6.1 Sol judges without running code.</small>
             </div>
-            <strong>A <em>/</em> B <em>/</em> tie</strong>
+            <div class="decision-options" aria-hidden="true"><span>A</span><b>B</b><span>Tie</span></div>
+            <span class="sr-only">The model chose B from A, B or tie.</span>
           </div>
 
-          <p class="figure-caption">The judge sees the task context and both candidates, but no execution results.</p>
-        </div>
+          <div class="decision-result">
+            <div class="decision-seal" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8.5" rx="2"/><path d="M7 8.5v-3a3 3 0 0 1 6 0v3"/></svg>
+              Sandbox result sealed until prediction
+            </div>
+            <div class="decision-evidence">
+              <div class="decision-result-heading">
+                <strong>Measured latency</strong><span>Lower wins ↓</span>
+              </div>
+              <div class="latency-row"><b>A</b><span class="latency-track"><i style="width: 10.83%"></i></span><span>275 μs</span></div>
+              <div class="latency-row"><b>B</b><span class="latency-track"><i style="width: 100%"></i></span><span>2,540 μs</span></div>
+              <p class="decision-verdict"><strong>A wins.</strong> The model’s prediction was incorrect.</p>
+            </div>
+          </div>
+        </figure>
       </div>
 
       <div class="wrap stat-strip">
@@ -169,7 +160,6 @@
             <p class="eyebrow">LEADERBOARD</p>
             <h2>Accuracy by model configuration</h2>
           </div>
-          <p>Fourteen configurations on 527 pairs. Select a category, mode, or release type to filter, or a row to see scores by source benchmark.</p>
         </div>
 
         <div class="board-categories" id="board-categories" role="group" aria-label="Leaderboard category"></div>
@@ -231,17 +221,12 @@
                 <th scope="col" class="score-heading">
                   <button type="button" id="sort-score" aria-label="Sort accuracy ascending">ACCURACY <span>↓</span></button>
                 </th>
-                <th scope="col" class="numeric">VALID / PLANNED <span>answers</span></th>
                 <th scope="col" class="expand-col"><span class="sr-only">Per-benchmark breakdown</span></th>
               </tr>
             </thead>
             <tbody id="leaderboard-body"></tbody>
           </table>
         </div>
-
-        <p class="scoring-note">
-          Each pair has equal weight across all 527 pairs. The nine earlier configurations average three repeats per pair on Golden2 (with repeats 1 and 3 scored for Claude Sonnet on AAB15-P016) and one on Golden3 plus 17 newly audited hard AgenticRL-Bench and AutoResearchExam pairs; the five newer additions (GPT 6.2 Astra, GPT 6.2 Sol, MiniMax M4, Kimi K3.1 Pro, and Qwen4 Max) use one pass per pair (avg@1) across all 527 pairs.
-        </p>
 
         <div class="baseline-row">
           <div class="baseline-intro">
@@ -259,93 +244,6 @@
             <strong id="baseline-fixed">—</strong>
             <span>Always choose A</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MAIN RESULTS -->
-    <section class="section results-strip" id="findings" aria-labelledby="findings-heading">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">FINDINGS</p>
-            <h2 id="findings-heading">What the results show</h2>
-          </div>
-          <p>Four headline results from 9,015 scored answers across 527 pairs. The blog post covers each one in detail, with traces and ablations.</p>
-        </div>
-        <div class="results-grid">
-          <div class="result-item">
-            <span class="result-value">60.5%</span>
-            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Best model</span><span class="rv-t"><i style="width:60.5%"></i></span><span class="rv-v">60.5</span></div><div class="rv-row"><span class="rv-l">Random A/B</span><span class="rv-t"><i style="width:43.9%"></i></span><span class="rv-v">43.9</span></div></div>
-            <p><strong>Highest accuracy</strong>, GPT 6.2 Astra (xhigh), followed by GPT 6.2 Sol (xhigh) at 55.0%. Picking A or B at random gives 43.9%.</p>
-          </div>
-          <div class="result-item">
-            <span class="result-value">54.3%</span>
-            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">Agent best</span><span class="rv-t"><i style="width:54.3%"></i></span><span class="rv-v">54.3</span></div><div class="rv-row"><span class="rv-l">Reasoning best</span><span class="rv-t"><i style="width:72.6%"></i></span><span class="rv-v">72.6</span></div></div>
-            <p><strong>Best score on Agent-mode pairs</strong> (GPT 6.2 Astra; GPT 6.2 Sol reaches 50.6%). Twelve of 14 configurations remain below 50%.</p>
-          </div>
-          <div class="result-item">
-            <span class="result-value">ρ = 0.92</span>
-            <div class="rviz" aria-hidden="true"><div class="rv-row on"><span class="rv-l">TB-Sci (n=9)</span><span class="rv-t"><i style="width:91.7%"></i></span><span class="rv-v">.92</span></div><div class="rv-row on"><span class="rv-l">FCS 2 (n=11)</span><span class="rv-t"><i style="width:86.0%"></i></span><span class="rv-v">.86</span></div></div>
-            <p><strong>Rank correlation with live AI4AI benchmarks</strong> (Terminal-Bench Science 0.1 and FrontierCS 2) on strictly overlapping models.</p>
-          </div>
-          <div class="result-item">
-            <span class="result-value">9–28×</span>
-            <div class="rviz rv-log" aria-hidden="true"><div class="rv-axis"><span class="rv-range" style="left:31.9%;width:16.5%"></span><i style="left:0"></i><i style="left:33.33%"></i><i style="left:66.67%"></i><i style="left:100%"></i></div><div class="rv-ticks"><span style="left:0">1×</span><span style="left:33.33%">10×</span><span style="left:66.67%">100×</span><span style="left:100%">1000×</span></div></div>
-            <p><strong>Faster per task than live AI4AI benchmarks</strong> (17.9m median and 0 GPU-hours vs. 2.7h–8.5h/task on FrontierRSI, FrontierCS 2, TB-Science &amp; PostTrainBench).</p>
-          </div>
-        </div>
-        <p class="results-note">Pairs that every model had answered correctly in earlier runs were removed during curation, which lowers scores overall. See the <a href="#protocol">method notes</a> and the <a href="blog/#findings">blog post</a>.</p>
-      </div>
-    </section>
-
-    <!-- EXTERNAL VALIDITY: ALIGNMENT & RUNTIME VS. LIVE AI4AI BENCHMARKS -->
-    <section class="section surface alignment-section" id="alignment" aria-labelledby="alignment-heading">
-      <div class="wrap">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">EXTERNAL VALIDITY</p>
-            <h2 id="alignment-heading">Alignment and runtime vs. live AI4AI benchmarks</h2>
-          </div>
-          <p>Comparing AI4AI RewardBench (527 pairs, execution-free) against four major December 2026 AI4AI execution leaderboards on strictly overlapping models.</p>
-        </div>
-
-        <div class="align-card">
-          <div class="align-card-head">
-            <div>
-              <p class="tiny-label">MODELS ON BOTH BOARDS</p>
-              <h3>Side-by-side ranking and score comparison</h3>
-            </div>
-            <div class="segmented align-tabs" role="tablist" aria-label="Select external benchmark">
-              <button type="button" class="active" data-home-ext-tab="frontiercs2" role="tab" aria-selected="true">FrontierCS 2 <span>n=11</span></button>
-              <button type="button" data-home-ext-tab="tbscience" role="tab" aria-selected="false">TB-Science 0.1 <span>n=9</span></button>
-              <button type="button" data-home-ext-tab="frontierrsi" role="tab" aria-selected="false">FrontierRSI <span>n=6</span></button>
-              <button type="button" data-home-ext-tab="posttrainbench" role="tab" aria-selected="false">PostTrainBench v1.2 <span>n=5</span></button>
-            </div>
-          </div>
-          <div class="align-svg-wrap" id="home-svg-ext-bars"></div>
-        </div>
-
-        <div class="align-card">
-          <div class="align-card-head">
-            <div>
-              <p class="tiny-label">SCORE CORRELATION</p>
-              <h3>Regression scatter across all four live leaderboards</h3>
-            </div>
-            <span class="align-meta">Official leaderboard snapshots · Dec 8, 2026</span>
-          </div>
-          <div class="align-svg-wrap" id="home-svg-ext-scatter"></div>
-        </div>
-
-        <div class="align-card">
-          <div class="align-card-head">
-            <div>
-              <p class="tiny-label">EVALUATION COST &amp; SPEED</p>
-              <h3>Average per-task wall-clock runtime ratio</h3>
-            </div>
-            <span class="align-meta">AI4AI RewardBench: 17.9m median · 0 GPU-hours</span>
-          </div>
-          <div class="align-svg-wrap" id="home-svg-ext-runtime"></div>
         </div>
       </div>
     </section>
@@ -386,7 +284,7 @@
     <!-- 01 / MEASUREMENT & METHOD -->
     <section id="protocol" class="section surface protocol-section">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="section-heading section-heading-stacked">
           <div>
             <p class="eyebrow">METHOD</p>
             <h2>How the score is computed</h2>
@@ -419,22 +317,18 @@
           <div class="protocol-details">
             <details open>
               <summary><span class="q-num">01</span><span class="q-title">What do these results establish?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>The 527 pairs come from 31 source benchmarks—510 core pairs plus 17 newly audited hard AgenticRL-Bench and AutoResearchExam pairs. This release displays 14 model configurations (7 closed-source, 7 open-weight), including GPT 6.2 Astra xhigh and GPT 6.2 Sol xhigh replacing GPT 6.1 Sol xhigh.</p>
+              <p>The scores show how often 14 model configurations (7 closed-source and 7 open-weight) predict the measured outcome across 527 pairs from 31 benchmarks.</p>
             </details>
             <details>
               <summary><span class="q-num">02</span><span class="q-title">How are the two modes evaluated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>On 179 Reasoning pairs, the model receives the public materials inline. On 348 Agent pairs, it inspects files with read-only tools. Both modes use fixed A/B order and withhold the reference label. GPT 6.2 Astra, GPT 6.2 Sol, and Qwen4 Max use xhigh effort; MiniMax M4 uses max; Opus 5.5 uses high.</p>
+              <p>On 179 Reasoning pairs, the model receives the public materials inline. On 348 Agent pairs, it inspects files with read-only tools. Both modes use fixed A/B order and withhold the reference label.</p>
             </details>
             <details>
-              <summary><span class="q-num">03</span><span class="q-title">Which runs are compared?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>For the nine earlier configurations, Golden2 contributes 91 pairs with three scheduled answers each (with repeat 2 filtered for Claude Sonnet 5.5 on AAB15-P016), Golden3 contributes 419 pairs with one answer each, and Core17 adds 17 newly audited pairs at one valid pass each. The five newer configurations use avg@1 across all 527 pairs, totaling 9,015 scored answers across 9,016 scheduled answers.</p>
-            </details>
-            <details>
-              <summary><span class="q-num">04</span><span class="q-title">How are the category scores calculated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <summary><span class="q-num">03</span><span class="q-title">How are the category scores calculated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
               <p>Each pair belongs to one of four categories. Select a category to average the pair scores within it. The Agent and Reasoning filters narrow that same set. Overall accuracy weights each pair equally across all categories.</p>
             </details>
             <details>
-              <summary><span class="q-num">05</span><span class="q-title">What are the known limitations?</span><span class="q-icon" aria-hidden="true">+</span></summary>
+              <summary><span class="q-num">04</span><span class="q-title">What are the known limitations?</span><span class="q-icon" aria-hidden="true">+</span></summary>
               <p>Pair selection used historical model results. Pairs for which every recorded answer was correct were removed before selecting the common set. Read the ranking in that context. Effort settings, recovery budgets and the distribution of reference labels also affect interpretation.</p>
             </details>
           </div>
@@ -445,18 +339,18 @@
     <!-- 03 / REAL EXPERIMENT TIME VS JUDGMENT TIME -->
     <section id="runtime" class="section runtime-section" aria-labelledby="runtime-heading">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="section-heading section-heading-stacked">
           <div>
             <p class="eyebrow">RUNTIME</p>
             <h2 id="runtime-heading">Experiment time and judgment time</h2>
           </div>
-          <p>Time to run one candidate compared with time to judge the pair. Four models, 448 judgments, 44 pairs from 12 long-running benchmarks: six from the earlier 135-pair study and six from the 510-pair release.</p>
+          <p>The scatterplot shows medians on matched pairs from the original 12-benchmark timing study. For all four models, judgment time includes successful calls from dispatch to response and the tools used to reach the scored answer. It excludes local queues, failed requests and timeout waits.</p>
         </div>
 
         <div class="runtime-toolbar">
           <div class="runtime-models" role="group" aria-label="Runtime comparison model">
             <button type="button" data-runtime-model="gemini-4-argon" aria-pressed="true">Gemini 4 Argon</button>
-            <button type="button" data-runtime-model="gpt-6.1-terra" aria-pressed="false">Terra <span>default</span></button>
+            <button type="button" data-runtime-model="gpt-6.2-astra" aria-pressed="false">GPT 6.2 Astra <span>xhigh</span></button>
             <button type="button" data-runtime-model="claude-opus-5-5" aria-pressed="false">Opus 5.5 <span>high</span></button>
             <button type="button" data-runtime-model="gpt-6.1-sol" aria-pressed="false">Sol <span>xhigh</span></button>
           </div>
@@ -472,7 +366,7 @@
             <span><i class="rt-symbol filled" aria-hidden="true"></i>Complete candidate run</span>
             <span><i class="rt-symbol" aria-hidden="true"></i>Measured stage or subtask</span>
           </div>
-          <p id="runtime-caption" class="runtime-caption">Both axes use a logarithmic scale. Benchmarks shown have a median experiment time of at least five minutes. Below the equal-time line, judging took less time. Select a benchmark to see which stage and how many pairs were timed.</p>
+          <p id="runtime-caption" class="runtime-caption">Both axes use a logarithmic scale. Below the equal-time line, judging the pair took less time than running one candidate. Select a benchmark to inspect its measured stage.</p>
           <div class="runtime-key" id="runtime-benchmark-key" aria-label="Select a benchmark"></div>
         </div>
 
@@ -493,12 +387,12 @@
     <!-- 04 / THE COLLECTION -->
     <section id="dataset" class="dataset-section section surface">
       <div class="wrap">
-        <div class="section-heading">
+        <div class="section-heading section-heading-stacked">
           <div>
             <p class="eyebrow">COLLECTION</p>
             <h2>Where the pairs come from</h2>
           </div>
-          <p id="collection-intro">Select a category to see its source benchmarks.</p>
+          <p id="collection-intro">Explore 527 pairs from 31 benchmarks. Select a category to see its sources.</p>
         </div>
 
         <div class="collection-grid">
@@ -529,12 +423,12 @@
             <p class="eyebrow">CASES AND TASKS</p>
             <h2>Case studies and task catalog</h2>
           </div>
-          <p>Full model explanations and tool-use traces for three cases, and a searchable catalog of the 135 pairs in the earlier release.</p>
+          <p>Inspect model responses and supporting evidence for three Golden2 cases, or browse all 527 pairs in the task catalog.</p>
         </div>
 
         <div class="explorer-tabs" role="group" aria-label="Explorer view">
           <button type="button" class="active" data-explorer="cases" aria-pressed="true">Case studies <span id="case-count"></span></button>
-          <button type="button" data-explorer="catalog" aria-pressed="false">Task catalog <span>135</span></button>
+          <button type="button" data-explorer="catalog" aria-pressed="false">Task catalog <span id="catalog-total">527</span></button>
         </div>
 
         <div id="cases-view">
@@ -588,21 +482,21 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="#top" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>AI4AI RewardBench</span></a>
-        <p>Leaderboard and collection: 527-pair release. Case studies and task catalog: the earlier 135-pair release.</p>
+        <p>527 official pairs across 31 benchmarks.</p>
       </div>
       <nav class="footer-col" aria-label="Project">
         <p class="footer-h">Project</p>
         <a href="#leaderboard">Leaderboard</a>
-        <a href="#findings">Findings</a>
         <a href="#protocol">Method</a>
         <a href="blog/">Blog post</a>
       </nav>
       <nav class="footer-col" aria-label="Data">
         <p class="footer-h">Data</p>
         <a href="public-release-527.json" download>527-pair results</a>
-        <a href="public-tasks.json" download>Archived task details</a>
+        <a href="public-tasks-527.json" download>527-pair task catalog</a>
+        <a href="public-runtime-tasks.json" download>250-pair timing data</a>
         <a href="public-benchmark.json" download>135-pair scores &amp; resources</a>
-        <a href="public-cases.json" download>Curated cases</a>
+        <a href="public-cases.json" download>Case studies and responses</a>
       </nav>
       <nav class="footer-col" aria-label="Code">
         <p class="footer-h">Code</p>

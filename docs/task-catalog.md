@@ -1,4 +1,8 @@
-# English task details
+# Task catalog
+
+The catalog covers all 527 official pairs across 31 benchmarks. Each entry gives an English title and a question or task summary drawn from its public input package. Entries also show the available comparison rule, candidate descriptions and conditions. Pair IDs, relative filenames and source hashes link the English descriptions back to the original material. [Download the catalog](../data/public-tasks-527.json)
+
+## Archived 135-pair catalog
 
 `data/public-tasks.json` provides English details for every one of the 135 frozen Golden2 pairs. Join `tasks[].pair_id` to the benchmark catalog. It adds task-specific titles, background, comparison statements, decision rules, candidate descriptions, conditions and selected input-file references. It does not change the source questions, candidate order, reference labels or recorded scores.
 

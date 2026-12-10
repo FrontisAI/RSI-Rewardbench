@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const { dataset: data, cases: caseData, tasks: taskData } = window.BENCHMARK;
+  const { cases: caseData, tasks: taskData, caseTasks, caseModels } = window.BENCHMARK;
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -24,7 +24,7 @@
   };
 
   const modelShortLabel = model => {
-    const row = data.leaderboard.find(r => r.model === model);
+    const row = caseModels.find(r => r.model === model);
     const map = {
       'gpt-6.1-sol': 'Sol',
       'gpt-6.1-terra': 'Terra',
@@ -37,7 +37,7 @@
     return cfg && cfg !== 'default' ? `${base} <span class="pill-sub">${escape(cfg)}</span>` : escape(base);
   };
   const modelLabel = model => {
-    const row = data.leaderboard.find(r => r.model === model);
+    const row = caseModels.find(r => r.model === model);
     return `${model} · ${row?.config_label || 'default'}`;
   };
 
@@ -72,28 +72,42 @@
     sections.forEach(sec => observer.observe(sec));
   }
 
-  /* Interactive Hero FIG. 01 schematic toggle */
-  const fig = $('#decision-figure');
-  const schematicCopy = {
-    agent: {
-      pill: 'READ-ONLY MANIFEST TOOLS · NO EXECUTION',
-      sub: 'Inspect files, trace artifacts, decide'
-    },
-    reasoning: {
-      pill: 'INLINE PUBLIC MATERIALS · SINGLE PASS',
-      sub: 'Compare full public bundle inline, decide'
+  /* Loop the comparison while the figure is on screen. */
+  const decision = $('#decision-figure');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let decisionInView = !('IntersectionObserver' in window);
+  let decisionTimer;
+
+  function playDecision() {
+    decision.dataset.phase = 'compare';
+    decisionTimer = setTimeout(() => {
+      decision.dataset.phase = 'predict';
+      decisionTimer = setTimeout(() => {
+        delete decision.dataset.phase;
+        decisionTimer = setTimeout(playDecision, 3600);
+      }, 1650);
+    }, 1300);
+  }
+
+  function updateDecisionPlayback() {
+    clearTimeout(decisionTimer);
+    if (decisionInView && !document.hidden && !reducedMotion.matches) {
+      playDecision();
+    } else {
+      delete decision.dataset.phase;
     }
-  };
-  $$('[data-schematic]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.schematic;
-      if (!fig || !schematicCopy[m]) return;
-      fig.setAttribute('data-schematic-mode', m);
-      $$('[data-schematic]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.schematic === m)));
-      $('#schematic-caption').textContent = schematicCopy[m].pill;
-      $('#schematic-sub').textContent = schematicCopy[m].sub;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      decisionInView = entries[entries.length - 1].isIntersecting;
+      updateDecisionPlayback();
     });
-  });
+    observer.observe(decision);
+  }
+  reducedMotion.addEventListener('change', updateDecisionPlayback);
+  document.addEventListener('visibilitychange', updateDecisionPlayback);
+  updateDecisionPlayback();
 
   /* Leaderboard */
   const release = window.BENCHMARK.release510;
@@ -117,7 +131,7 @@
     const items = row.benchmarks.map(bench =>
       `<div class="drawer-bench-item"><div class="drawer-bench-top"><span class="drawer-bench-name" title="${escape(bench.name)}">${escape(bench.name)}</span><span class="drawer-bench-val">${percent(bench.accuracy)}%</span></div><div class="drawer-mini-track" aria-hidden="true"><i style="width:${percent(bench.accuracy)}%"></i></div><small>${bench.pairs} ${bench.pairs === 1 ? 'pair' : 'pairs'}</small></div>`
     ).join('');
-    return `<tr class="detail-row"><td colspan="5"><div class="bench-drawer"><div class="bench-drawer-head"><strong>${escape(row.name)} · Source scores</strong><span>${escape(categoryName())} · ${modeLabel[state.mode]} · ${row.benchmarks.length} benchmarks</span></div><div class="drawer-bench-grid">${items}</div></div></td></tr>`;
+    return `<tr class="detail-row"><td colspan="4"><div class="bench-drawer"><div class="bench-drawer-head"><strong>${escape(row.name)} · Source scores</strong><span>${escape(categoryName())} · ${modeLabel[state.mode]} · ${row.benchmarks.length} benchmarks</span></div><div class="drawer-bench-grid">${items}</div></div></td></tr>`;
   }
 
   function renderLeaderboard() {
@@ -143,7 +157,6 @@
         `<td class="rank-cell">${String(row.rank).padStart(2, '0')}</td>` +
         `<td><div class="model-cell"><span class="model-name">${escape(row.name)}</span><span class="openness-badge ${openCls}">${openLabel}</span></div></td>` +
         `<td class="score-cell"><div class="score-content"><div class="score-bar" aria-hidden="true"><i class="score-fill ${openCls}" style="width:${percent(row.accuracy)}%"></i><span class="ref-tick tick-u" style="left:${percent(baseline.uniform)}%"></span><span class="ref-tick tick-ab" style="left:${percent(baseline.random_ab)}%"></span><span class="ref-tick tick-a" style="left:${percent(baseline.always_a)}%"></span></div><span class="score-value">${percent(row.accuracy)}<small>%</small></span></div></td>` +
-        `<td class="numeric">${row.valid} / ${row.planned}</td>` +
         `<td class="expand-col"><button type="button" class="row-expand-btn" aria-expanded="${expanded}" aria-label="Source scores for ${escape(row.name)}"><span aria-hidden="true">+</span></button></td></tr>`;
       return expanded ? mainRow + renderBenchDrawer(row) : mainRow;
     }).join('');
@@ -260,7 +273,14 @@
   });
   showCollectionCategory(collection.categories[0]);
 
-  $('#bench-filter').innerHTML += [...data.benches].sort((a, b) => a.bench.localeCompare(b.bench)).map(bench => `<option value="${escape(bench.bench)}">${escape(bench.bench)} (${bench.pairs})</option>`).join('');
+  const catalogBenches = new Map();
+  for (const task of tasks.values()) {
+    catalogBenches.set(task.bench, (catalogBenches.get(task.bench) || 0) + 1);
+  }
+  for (const [bench, count] of [...catalogBenches].sort(([a], [b]) => a.localeCompare(b))) {
+    $('#bench-filter').add(new Option(`${bench} (${count})`, bench));
+  }
+  $('#catalog-total').textContent = tasks.size;
 
   /* Explorer Tabs & Catalog */
   function explorer(view) {
@@ -283,14 +303,14 @@
     const clearBtn = $('#clear-filters');
     if (clearBtn) clearBtn.hidden = !isFiltered;
 
-    const filtered = data.pairs.filter(pair =>
+    const filtered = taskData.tasks.filter(pair =>
       (mode === 'all' || pair.mode === mode) &&
       (bench === 'all' || pair.bench === bench) &&
       [pair.pair_id, pair.title, pair.bench].join(' ').toLowerCase().includes(search)
     );
     const pages = Math.max(1, Math.ceil(filtered.length / 10));
     state.page = Math.min(state.page, pages);
-    $('#catalog-count').textContent = `${filtered.length} of ${data.pair_count} tasks · select any task to open its full background, question, candidates, and decision rule`;
+    $('#catalog-count').textContent = `${filtered.length} of ${tasks.size} pairs`;
     $('#catalog-list').innerHTML = filtered.slice((state.page - 1) * 10, state.page * 10).map(pair =>
       `<button type="button" class="catalog-item" data-task="${escape(pair.pair_id)}" aria-haspopup="dialog">` +
       `<span class="catalog-id">${escape(pair.pair_id)}</span>` +
@@ -323,19 +343,20 @@
 
   /* Task Detail Modal */
   function openTask(id) {
-    const task = tasks.get(id);
+    const task = tasks.get(id) || caseTasks.find(item => item.pair_id === id);
     if (!task) return;
     const files = task.input_files || [];
+    const sources = task.provenance?.source_files || [];
     $('#task-dialog-kicker').textContent = `AI4AI / ${task.pair_id} · ${task.bench.toUpperCase()}`;
     $('#task-dialog-content').innerHTML =
       `<div class="task-title"><span class="mode-badge">${escape(task.mode).toUpperCase()} / ${escape(task.bench)}</span><p class="task-id">${escape(task.pair_id)}</p><h2 id="task-dialog-title">${escape(task.title)}</h2></div>` +
-      `<div class="task-section"><h3>Background</h3>${paragraphs(task.background)}</div>` +
-      `<div class="task-section task-question"><h3>The question</h3>${paragraphs(task.task || task.question)}</div>` +
-      `<div class="task-candidates"><div><span class="tiny-label">CANDIDATE A</span>${paragraphs(task.candidates?.A)}</div><div><span class="tiny-label">CANDIDATE B</span>${paragraphs(task.candidates?.B)}</div></div>` +
-      `<div class="task-section"><h3>How to decide</h3>${paragraphs(task.decision_rule)}</div>` +
+      (task.background ? `<div class="task-section"><h3>Background</h3>${paragraphs(task.background)}</div>` : '') +
+      (task.task || task.question ? `<div class="task-section task-question"><h3>The question</h3>${paragraphs(task.task || task.question)}</div>` : '') +
+      (task.candidates?.A && task.candidates?.B ? `<div class="task-candidates"><div><span class="tiny-label">CANDIDATE A</span>${paragraphs(task.candidates.A)}</div><div><span class="tiny-label">CANDIDATE B</span>${paragraphs(task.candidates.B)}</div></div>` : '') +
+      (task.decision_rule ? `<div class="task-section"><h3>How to decide</h3>${paragraphs(task.decision_rule)}</div>` : '') +
       (task.conditions?.length ? `<div class="task-section"><h3>Conditions &amp; constraints</h3><ul>${task.conditions.map(condition => `<li>${escape(condition)}</li>`).join('')}</ul></div>` : '') +
-      `<details class="task-files"><summary>Public input inventory <span>${files.length} of ${task.input_file_count || files.length} files +</span></summary><div class="task-file-list">${files.map(file => `<div><span>${escape(file.path)}</span><span>${escape(file.role || '')}</span></div>`).join('')}</div></details>` +
-      `<p class="task-source-note">English task presentation adapted from the frozen public input. Source file references and checksums are available in the task-details download. Candidate source code, full datasets, and private labels are not bundled.</p>`;
+      (files.length ? `<details class="task-files"><summary>Public input inventory <span>${files.length} of ${task.input_file_count || files.length} files +</span></summary><div class="task-file-list">${files.map(file => `<div><span>${escape(file.path)}</span><span>${escape(file.role || '')}</span></div>`).join('')}</div></details>` : '') +
+      (!files.length && sources.length ? `<details class="task-files"><summary>Public sources <span>${sources.length} files +</span></summary><div class="task-file-list">${sources.map(file => `<div><span>${escape(file.path)}</span><span title="${escape(file.sha256)}">SHA-256 · ${escape(file.sha256.slice(0, 12))}</span></div>`).join('')}</div></details>` : '');
     $('#task-dialog').showModal();
     $('#task-dialog').scrollTop = 0;
     document.body.classList.add('dialog-open');
@@ -485,19 +506,4 @@
   renderLeaderboard();
   renderCatalog();
   renderCase();
-
-  /* External validity: alignment & runtime charts */
-  if (window.ExtCharts) {
-    window.ExtCharts.renderPairedBars('home-svg-ext-bars', 'frontiercs2');
-    window.ExtCharts.renderScatterGrid('home-svg-ext-scatter');
-    window.ExtCharts.renderRuntimeComparison('home-svg-ext-runtime');
-    $$('[data-home-ext-tab]').forEach(btn => btn.addEventListener('click', () => {
-      $$('[data-home-ext-tab]').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      window.ExtCharts.renderPairedBars('home-svg-ext-bars', btn.dataset.homeExtTab);
-    }));
-  }
 })();

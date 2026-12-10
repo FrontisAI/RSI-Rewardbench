@@ -29,7 +29,7 @@
 /* Charts and numbers animate once when they scroll into view. Without JS, or with reduced motion, everything is shown as is. */
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('.blog-fig .fig-frame, .lead-frame, .results-grid, .table-scroll, .stat-strip');
+  const targets = document.querySelectorAll('.blog-fig .fig-frame, .lead-frame, .table-scroll, .stat-strip');
   if (!targets.length) return;
   const countUp = root => {
     root.querySelectorAll('[data-count]').forEach(node => {

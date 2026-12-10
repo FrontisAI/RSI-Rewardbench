@@ -4,18 +4,16 @@ AI4AI RewardBench evaluates whether a model can judge competing algorithmic solu
 
 [Homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/) · [Repository](https://github.com/fuyu12345/ai4ai-rewardbench-v2) · [Evaluation protocol](docs/protocol.md) · [Data notes](data/README.md)
 
-The leaderboard and collection cover 510 common pairs from 30 source benchmarks. The ten displayed configurations have 6,919 scored answers. The timing study covers twelve selected sources across two releases. The case explorer and task catalog use the earlier 135-pair release.
+The leaderboard covers 527 pairs from 31 source benchmarks. Fourteen configurations contributed 9,015 scored responses across 9,016 scheduled answers. The [task catalog](data/public-tasks-527.json) covers all 527 pairs. The [case explorer](data/public-cases.json) shows how five models judged examples from AABench, KernelBench and nanoGPT in the earlier Golden2 study.
 
 | Category | Pairs |
 | --- | ---: |
-| Machine Learning Algorithm Optimization | 208 |
-| Model Training and Weight Optimization | 123 |
-| Operator Implementation and Inference Execution | 92 |
+| Machine Learning Algorithm Optimization | 213 |
+| Model Training and Weight Optimization | 134 |
+| Operator Implementation and Inference Execution | 93 |
 | Mathematical Solving and Decision Control | 87 |
 
-Golden2 contributes 91 pairs with three scheduled repeats. Golden3 contributes 419 pairs with one repeat. The 331 Agent and 179 Reasoning pairs each receive equal weight. Every pair had coverage from all eleven original configurations before the default Sol row was omitted. The release excludes pairs where all available historical answers were correct.
-
-The [aggregate release data](data/public-release-510.json) contains the overall and category leaderboards, both evaluation modes and the source benchmark breakdowns. For the preserved examples, see the [135-pair catalog](data/public-tasks.json).
+Each of the 348 Agent pairs and 179 Reasoning pairs has equal weight in the overall score. The [aggregate release data](data/public-release-510.json) contains overall, category, mode and source-benchmark results.
 
 ## Earlier 135-pair release
 
@@ -23,19 +21,19 @@ The frozen collection was initially evaluated on 10–11 November 2026, with the
 
 ## Time cost on selected typical benchmarks
 
-The chart compares running one candidate with judging its A/B pair on **12 selected typical benchmarks**. The original six points cover 31 pairs from the 135-pair release. Six additions cover 13 pairs from the 510-pair release. Each model uses the same 44 pairs. The horizontal axis measures candidate execution or the indicated stage, and the vertical axis measures one judgment including recorded waits and retries. Both axes use logarithmic scales.
+The chart compares the recorded duration of one candidate’s experiment or evaluation stage with the active time to judge its pair. Across 12 benchmarks, the original time study has 44 timed pairs. GPT 6.2 Astra covers the 39 in the official leaderboard. For each model, the two axes use the same pairs. The judgment time sums successful model calls and the tool execution used for the scored answer, excluding local queues, failed requests and timeout waits.
 
-MLAgentBench contributes 5 pairs with measured training times. AIRS-Bench contributes the Yelp task AIRS-014. The other additions cover every AlgoPerf, HPO-RL-Bench, AgenticRL-Bench and Parameter Golf pair in the 510-pair release. On **AlgoPerf AP20-009**, the two candidates averaged 12.34 hours to first meet the validation target, while the four judgments took 21 to 204 minutes. This example is one of the three pairs in the AlgoPerf point.
+On the WMT translation task AP20-009, candidates averaged 12.34 hours to reach the validation target. Active judgment time was 2 min 56 s for Astra, 3 min 3 s for Sol, 14 min 20 s for Opus and 20 min 29 s for Gemini. The individual-task download covers 250 pairs from 19 benchmarks. [Individual task data](data/public-runtime-tasks.json)
 
-[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime) · [Sample sizes, clock definitions and single-pair results](docs/runtime.md) · [Download the values](data/public-runtime.csv)
+[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime) · [Sample sizes, clock definitions and single-pair results](docs/runtime.md) · [Download the benchmark medians](data/public-runtime.csv) · [Per-judgment timing records](data/public-runtime-request-times.csv)
 
 ### Gemini 4 Argon
 
 ![Gemini 4 Argon: measured time on twelve selected typical benchmarks](docs/assets/runtime/gemini-4-argon.png)
 
-### Terra · default
+### GPT 6.2 Astra · xhigh
 
-![Terra default: measured time on twelve selected typical benchmarks](docs/assets/runtime/gpt-6.1-terra.png)
+![GPT 6.2 Astra xhigh: measured time on 39 pairs across twelve benchmarks](docs/assets/runtime/gpt-6.2-astra.png)
 
 ### Opus 5.5 · high
 
@@ -68,16 +66,17 @@ Page links and downloads use relative paths so the site works under `/ai4ai-rewa
 ## What is included
 
 - `data/public-benchmark.json`: 135 task metadata records, benchmark counts, model scores, mode and benchmark breakdowns, cumulative resource metrics, baseline definitions, and source fingerprints.
-- `data/public-cases.json`: three case studies with source references, 45 inspected model–repeat records, and 44 saved final explanations, including the documented refusal. Model predictions are not reference labels.
-- `data/public-tasks.json`: English presentations of all 135 tasks, including background, question, candidates, constraints, decision rule, and public input inventory.
-- `data/public-runtime.json` and `.csv` give matched times for four models on twelve selected benchmarks. The JSON also includes the AlgoPerf single-pair example.
+- `data/public-tasks-527.json` contains the official task catalog.
+- `data/public-cases.json` supplies the case explorer with three Golden2 examples, 44 saved final explanations and one recorded refusal. Model predictions are not reference labels.
+- Archived `data/public-tasks.json`: English presentations of all 135 tasks, including background, question, candidates, constraints, decision rule, and public input inventory.
+- `data/public-runtime.json` and `.csv` give matched times for four displayed models and the historical Terra cohort on twelve selected benchmarks. The JSON also includes the AlgoPerf single-pair example.
 - `web/src/`: the HTML template, styles, and browser interactions.
 - `scripts/build.mjs` and `scripts/serve.mjs`: dependency-free static build and local server.
 - `scripts/prepare_data.py`: allowlisted export and exact-rational aggregate scoring from an authorized frozen handoff.
 - `tests/`: score, coverage, ranking, task-catalog completeness, rationale attribution and publication-boundary checks.
 - `docs/`: the [protocol](docs/protocol.md), [case provenance](docs/case-provenance.md), and [homepage references](docs/references.md).
 
-Full candidate packages, datasets, private reference labels, organizer evidence, and the complete raw trajectory collection are **not included**. The clickable task catalog contains adapted/translated task statements and source-referenced descriptions. Case evidence distinguishes authored observations from actual final model explanations, evidence claims, uncertainties, and selected public assistant messages. Unreturned or encrypted intermediate reasoning is not reconstructed. It is not a full raw-log replay.
+The case explorer links each accepted choice and final explanation to its saved response. Agent cases also show the model’s recorded inspection steps. The task catalog draws on the public side of the release. Full candidate packages and raw provider responses are kept in the source archive.
 
 ## Historical scoring details for the 135-pair release
 

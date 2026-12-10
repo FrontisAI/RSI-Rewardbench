@@ -809,7 +809,7 @@
       transform: `rotate(-90, 20, ${(gy0 + gy1) / 2})`,
     });
 
-    const opusPts = new Map(runtime.points.filter(p => p.model === 'claude-opus-5-5').map(p => [p.bench, p.judgment_seconds]));
+    const opusPts = new Map(runtime.points.filter(p => p.model === 'claude-opus-5-5').map(p => [p.bench, p.active_judgment_seconds]));
     const offsets = {
       'MLE-Bench': [10, 0, 'start'],
       'nanoGPT': [-10, 2, 'end'],

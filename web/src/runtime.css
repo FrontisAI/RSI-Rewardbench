@@ -184,6 +184,10 @@
   .runtime-example-models > div:nth-child(3) { border-left: 0; }
   .runtime-example-models > div:nth-child(n+3) { border-top: 1px solid var(--line-dark); }
 }
+@media (max-width: 480px) {
+  .runtime-example-models { grid-template-columns: 1fr; }
+  .runtime-example-models > div + div { border-left: 0; border-top: 1px solid var(--line-dark); }
+}
 @media (prefers-reduced-motion: reduce) {
   .rt-point-group { transition: none; }
 }

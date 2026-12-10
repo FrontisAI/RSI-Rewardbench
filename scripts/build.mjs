@@ -7,21 +7,39 @@ const read = p => readFileSync(resolve(root, p), 'utf8');
 const dataset = JSON.parse(read('data/public-benchmark.json'));
 const release510 = JSON.parse(read('data/public-release-510.json'));
 const cases = JSON.parse(read('data/public-cases.json'));
-const tasks = JSON.parse(read('data/public-tasks.json'));
+const tasks = JSON.parse(read('data/public-tasks-527.json'));
+const archivedTasks = JSON.parse(read('data/public-tasks.json'));
 const runtime = JSON.parse(read('data/public-runtime.json'));
 const blogStats = JSON.parse(read('data/blog-stats.json'));
 
-const taskById = new Map(tasks.tasks.map(task => [task.pair_id, task]));
+const taskById = new Map(archivedTasks.tasks.map(task => [task.pair_id, task]));
 if (taskById.size !== dataset.pair_count || dataset.pairs.some(pair => !taskById.has(pair.pair_id))) {
   throw new Error('Task detail coverage does not match the benchmark catalog');
 }
 for (const pair of dataset.pairs) pair.title = taskById.get(pair.pair_id).title;
 
-const json = JSON.stringify({ dataset, release510, cases, tasks, runtime, blogStats }).replaceAll('<', '\\u003c');
+const catalog = new Map(tasks.tasks.map(task => [task.pair_id, task]));
+if (catalog.size !== tasks.tasks.length || catalog.size !== release510.pair_count) {
+  throw new Error('Task catalog must contain one entry per official pair');
+}
+const caseTasks = cases.cases.map(study => {
+  const task = taskById.get(study.pair_id);
+  if (!task || task.bench !== study.bench || task.mode !== study.mode) {
+    throw new Error(`Missing Golden2 task details for case ${study.pair_id}`);
+  }
+  return task;
+}).filter(task => !catalog.has(task.pair_id));
+const caseModels = dataset.leaderboard
+  .filter(row => cases.models.includes(row.model))
+  .map(({ model, config_label }) => ({ model, config_label }));
+
+const json = JSON.stringify({
+  release510, cases, tasks, runtime, caseTasks, caseModels
+}).replaceAll('<', '\\u003c');
 const html = read('web/src/index.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css'), read('web/src/theme.css')].join('\n'))
   .replace('/* INLINE_DATA */', () => `window.BENCHMARK = ${json};`)
-  .replace('/* INLINE_APP */', () => [read('web/src/ext-charts.js'), read('web/src/app.js'), read('web/src/runtime.js'), read('web/src/nav.js')].join('\n'));
+  .replace('/* INLINE_APP */', () => [read('web/src/app.js'), read('web/src/runtime.js'), read('web/src/nav.js')].join('\n'));
 
 for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(script);
 
@@ -74,7 +92,7 @@ for (const [, script] of blogHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) new
 mkdirSync(resolve(root, 'dist/blog'), { recursive: true });
 writeFileSync(resolve(root, 'dist/blog/index.html'), blogHtml);
 writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(dataset, null, 2) + '\n');
-for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-runtime.json', 'public-runtime.csv']) {
+for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-527.json', 'public-tasks-527.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));
 }
 copyFileSync(resolve(root, 'data', 'public-release-510.json'), resolve(root, 'dist', 'public-release-527.json'));
