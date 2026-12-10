@@ -19,6 +19,39 @@ class RuntimeTaskTests(unittest.TestCase):
         assert len(cls.tasks) == len(rows)
         cls.catalog = {t['pair_id']: t for t in json.loads((DATA / 'public-tasks-527.json').read_text())['tasks']}
 
+    def test_official_judgment_times_match_task_traces_and_frontier(self):
+        with (DATA / 'public-judgment-times-527.csv').open(newline='') as source:
+            records = list(csv.DictReader(source))
+        by_model = defaultdict(lambda: defaultdict(dict))
+        for row in records:
+            repeats = by_model[row['configuration_id']][row['pair_id']]
+            repeat = int(row['repeat'])
+            self.assertNotIn(repeat, repeats)
+            self.assertGreater(float(row['successful_request_seconds']), 0)
+            self.assertGreaterEqual(float(row['tool_seconds']), 0)
+            repeats[repeat] = float(row['successful_request_seconds']) + float(row['tool_seconds'])
+        release = json.loads((DATA / 'public-release-510.json').read_text())
+        board = {r['id']: r for r in release['boards']['all']['all']['rows']}
+        self.assertEqual(set(by_model), set(board))
+        times = {}
+        for model, pairs in by_model.items():
+            self.assertEqual(set(pairs), set(self.catalog))
+            self.assertEqual(sum(map(len, pairs.values())), board[model]['valid'])
+            times[model] = mean(mean(repeats.values()) for repeats in pairs.values())
+        self.assertEqual(set(by_model['claude-sonnet-5-5']['AAB15-P016']), {1, 3})
+        for pair_id, task in self.tasks.items():
+            for run in task['runs']:
+                model = 'gpt-6.2-astra:xhigh' if run['model'] == 'gpt-6.2-astra' else run['model']
+                if model in board:
+                    self.assertAlmostEqual(by_model[model][pair_id][run['repeat']],
+                                           run['active_judgment_seconds'], places=5)
+        frontier = {m for m in board if not any(
+            times[n] <= times[m] and board[n]['accuracy'] >= board[m]['accuracy']
+            and (times[n] < times[m] or board[n]['accuracy'] > board[m]['accuracy'])
+            for n in board)}
+        self.assertEqual({m: round(times[m], 1) for m in frontier},
+                         {'gpt-6.2-astra:xhigh': 90.5, 'gpt-6.1-terra': 28.2})
+
     def test_candidate_inputs_and_measured_stages(self):
         for pair_id, row in self.tasks.items():
             with self.subTest(pair_id=pair_id):

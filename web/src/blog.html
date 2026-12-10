@@ -224,7 +224,7 @@
             </figure>
 
             <div class="prose">
-              <p>What makes this alignment practically decisive is the gap in evaluation cost. Across the timed 10-configuration cohort, AI4AI RewardBench requires a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across the three Pareto-frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (10.9 hours per avg@4 task; 425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
+              <p>What makes this alignment practically decisive is the gap in evaluation cost. In the earlier 510-pair, 10-configuration wall-clock study, AI4AI RewardBench recorded a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across that study’s three frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (10.9 hours per avg@4 task; 425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
             </div>
 
             <figure class="blog-fig" id="fig-ext-runtime">
@@ -233,7 +233,7 @@
             </figure>
 
             <div class="prose" id="finding-3">
-              <h3>Clear time leverage—and a three-model Pareto frontier</h3>
+              <h3>Experiment time and the accuracy–speed frontier</h3>
               <p>On the AlgoPerf WMT translation task, candidates averaged <strong>12.34 hours</strong> to reach the validation target. Judging the pair took GPT 6.2 Astra <strong>2 min 56 s</strong>, GPT 6.1 Sol 3 min 3 s, Claude Opus 5.5 14 min 20 s and Gemini 4 Argon 20 min 29 s. Each time includes the successful model calls and the tool execution used for the scored answer.</p>
             </div>
 
@@ -244,12 +244,12 @@
 
             <div class="prose">
               <p>This asymmetry is the core reason AI4AI RewardBench exists. When a real experiment consumes hours or days of GPU time while pre-execution screening takes minutes, an automated research loop does not need a perfect oracle to see real leverage: every point of accuracy gained in those few minutes preempts dead-end runs and multiplies how many promising ideas a fixed compute budget can test.</p>
-              <p>At the same time, accuracy without speed misses half the equation—a model that deliberates longer than the sandbox takes to run the candidate defeats the purpose of screening. Across the initial timed 10-configuration 510-pair cohort, three configurations form the empirical accuracy–latency Pareto frontier: Claude Opus 5.5 high (10.63 min, 49.15%), Gemini 4 Argon (15.48 min, 52.03%), and GPT 6.1 Sol xhigh (20.21 min, 55.42%), whereas GPT 6.1 Terra averages 79.4 minutes once archive retries and queueing are included. Measuring accuracy and latency side by side turns the benchmark into a direct test of how reliably—and how fast—a model can anticipate expensive real-world outcomes before committing compute.</p>
+              <p>Two of the 14 configurations lie on the accuracy–speed frontier. GPT 6.1 Terra default was the fastest, averaging <strong>28.2 seconds</strong> per pair at <strong>48.96%</strong> accuracy. GPT 6.2 Astra xhigh had the highest accuracy, <strong>60.53%</strong>, at <strong>90.5 seconds</strong> per pair. Each of the other 12 configurations took longer on average than Astra and scored lower.</p>
             </div>
 
             <figure class="blog-fig" id="fig-pareto">
               <div class="fig-frame" id="svg-pareto"></div>
-              <figcaption><strong>Figure 10. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across the core 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate), color-coded by closed-source (teal) vs. open-weight (amber). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated closed-source configurations.</figcaption>
+              <figcaption><strong>Figure 10. Accuracy and active judgment time on the 527 official pairs.</strong> Each point is one model configuration. We average valid repeats within each pair, then give every pair equal weight. Time includes successful model requests and tool execution on the path to the scored answer. Local queues, failed requests, backoff and timeout waits are excluded. Points farther right are faster. The line connects the two configurations on the Pareto frontier.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">

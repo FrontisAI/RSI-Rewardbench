@@ -87,7 +87,37 @@ function leadFigure(release, compact = false) {
   return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ${rows.length} model configurations on ${release.pair_count} pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
 
-const blogJson = inlineData({ release510, runtime, stats: blogStats });
+// Figure 10 uses the same pair weights as the leaderboard, including repeated judgments.
+function meanJudgmentSeconds() {
+  const boards = release510.boards.all.all.rows;
+  const timings = new Map(boards.map(model => [model.id, new Map()]));
+  const [header, ...lines] = read('data/public-judgment-times-527.csv').trimEnd().split(/\r?\n/);
+  if (header !== 'configuration_id,pair_id,repeat,successful_requests,retained_tool_calls,successful_request_seconds,tool_seconds') {
+    throw new Error('Unexpected judgment timing columns');
+  }
+  for (const line of lines) {
+    const [model, pair, repeat, , , requestTime, toolTime] = line.split(',');
+    const pairs = timings.get(model);
+    const seconds = Number(requestTime) + Number(toolTime);
+    if (!pairs || !catalog.has(pair) || !Number.isFinite(seconds) || seconds <= 0) {
+      throw new Error(`Invalid judgment timing for ${model} / ${pair}`);
+    }
+    if (!pairs.has(pair)) pairs.set(pair, new Map());
+    const repeats = pairs.get(pair);
+    if (repeats.has(repeat)) throw new Error(`Duplicate timing for ${model} / ${pair} / ${repeat}`);
+    repeats.set(repeat, seconds);
+  }
+  const mean = values => values.reduce((total, value) => total + value, 0) / values.length;
+  return Object.fromEntries(boards.map(model => {
+    const pairs = [...timings.get(model.id).values()];
+    if (pairs.length !== catalog.size || pairs.reduce((sum, repeats) => sum + repeats.size, 0) !== model.valid) {
+      throw new Error(`Timing coverage differs from the leaderboard for ${model.name}`);
+    }
+    return [model.id, mean(pairs.map(repeats => mean([...repeats.values()])))];
+  }));
+}
+
+const blogJson = inlineData({ release510, runtime, stats: blogStats, judgmentSeconds: meanJudgmentSeconds() });
 const blogHtml = read('web/src/blog.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/blog.css'), read('web/src/theme.css'), read('web/src/blog-theme.css')].join('\n'))
   .replace('<!-- LEAD_FIGURE -->', () => leadFigure(release510) + leadFigure(release510, true))
@@ -99,7 +129,7 @@ for (const [, script] of blogHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)) new
 mkdirSync(resolve(root, 'dist/blog'), { recursive: true });
 writeFileSync(resolve(root, 'dist/blog/index.html'), blogHtml);
 writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(dataset, null, 2) + '\n');
-for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-527.json', 'public-tasks-527.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json']) {
+for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-527.json', 'public-tasks-527.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json', 'public-judgment-times-527.csv']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));
 }
 copyFileSync(resolve(root, 'data', 'public-release-510.json'), resolve(root, 'dist', 'public-release-527.json'));

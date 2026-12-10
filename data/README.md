@@ -7,6 +7,8 @@
 - [Task catalog](public-tasks-527.json) covers all 527 official pair IDs and 31 source benchmarks.
 - [Blog case data](public-cases-527.json) contains one scored response per model for three examples discussed in the blog, with the selected response file’s SHA-256.
 
+Figure 10 uses [per-judgment timing records](public-judgment-times-527.csv) for all 9,015 scored answers. Each row identifies an official configuration, pair and repeat, with separate durations for successful API requests and retained tools. The model clock starts at client dispatch and ends on receipt of the successful response. Network transit and provider-side waiting are included in that interval. Recoveries are traced to the scored response, excluding discarded turns, failed transports, local queueing, backoff and timeout waits. The build averages valid repeats within each pair and then averages the 527 pair means for each configuration. Accuracy comes from the same official leaderboard rows.
+
 The `boards` object is indexed by scope (`all`, `ml`, `training`, `systems`,
 `solving`) and then by mode (`all`, `agent`, `reasoning`). Accuracies and
 baselines are ratios between 0 and 1. Each board includes its denominator,

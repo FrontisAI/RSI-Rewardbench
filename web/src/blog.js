@@ -1098,103 +1098,71 @@
   }
 
   // =========================================================================
-  // 7. FIG 07 — 510-PAIR PARETO EFFICIENCY FRONTIER
-  // =========================================================================
+  // Figure 10 — official accuracy and active judgment time, with equal pair weight.
   function renderPareto() {
-    const W = 920, H = 410;
-    const svg = makeSvg(W, H, '510-pair accuracy vs mean judgment time Pareto frontier');
-    const pad = { l: 68, r: 30, t: 36, b: 62 };
-    const gx0 = pad.l, gx1 = W - pad.r, gy0 = pad.t, gy1 = H - pad.b;
+    const W = 920, H = 452;
+    const left = 69, right = 891, top = 50, bottom = 390;
+    const points = release510.boards.all.all.rows.map(row => ({
+      ...row, seconds: DATA.judgmentSeconds[row.id]
+    }));
+    const frontier = points.filter(p => !points.some(q =>
+      q.seconds <= p.seconds && q.accuracy >= p.accuracy &&
+      (q.seconds < p.seconds || q.accuracy > p.accuracy)
+    )).sort((a, b) => a.seconds - b.seconds);
+    const x = seconds => left + (right - left) * Math.log(1620 / seconds) / Math.log(1620 / 21);
+    const y = accuracy => bottom - (bottom - top) * (accuracy * 100 - 28) / 36;
+    const svg = makeSvg(W, H, 'Accuracy and mean active judgment time for all 14 official configurations on 527 pairs');
+    const desc = points.map(p => p.name + ', ' + (p.accuracy * 100).toFixed(2) + '%, ' + p.seconds.toFixed(1) + ' seconds');
+    svg.appendChild(el('desc', {}, desc.join('. ')));
 
-    // Reversed log x-axis: 100 min (left) -> 8 min (right, faster)
-    const xOf = m => gx0 + ((Math.log10(100) - Math.log10(m)) / (Math.log10(100) - Math.log10(8))) * (gx1 - gx0);
-    const yOf = a => gy1 - ((a - 27) / (60 - 27)) * (gy1 - gy0);
-
-    // Top-left legend: Closed vs. Open-weight + Pareto frontier
-    svg.appendChild(el('circle', { cx: gx0 + 12, cy: gy0 - 14, r: 4.5, fill: OPEN_PALETTE.closed.dot }));
-    txt(svg, gx0 + 22, gy0 - 10, 'Closed-source', { size: 11.8, fill: C.muted });
-    svg.appendChild(el('circle', { cx: gx0 + 122, cy: gy0 - 14, r: 4.5, fill: OPEN_PALETTE.open.dot }));
-    txt(svg, gx0 + 132, gy0 - 10, 'Open-weight', { size: 11.8, fill: C.muted });
-    svg.appendChild(el('line', { x1: gx0 + 224, y1: gy0 - 14, x2: gx0 + 244, y2: gy0 - 14, stroke: C.emerald, 'stroke-width': 2 }));
-    txt(svg, gx0 + 250, gy0 - 10, 'Pareto frontier', { size: 11.8, fill: C.muted });
-
-    // Quiet directional cue top-right (no boxed badge)
-    txt(svg, gx1 - 4, gy0 - 10, 'Faster & more accurate ↗', { mono: true, size: 11.8, weight: 600, anchor: 'end', fill: C.emerald });
-
-    for (const t of [80, 60, 40, 30, 20, 15, 10]) {
-      const px = xOf(t);
-      svg.appendChild(el('line', { x1: px, y1: gy0, x2: px, y2: gy1, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, px, gy1 + 20, `${t}m`, { mono: true, size: 12.8, anchor: 'middle', fill: C.slate });
+    for (const [x0, label, color] of [[left, 'Closed-source', OPEN_PALETTE.closed.dot], [left + 126, 'Open-weight', OPEN_PALETTE.open.dot]]) {
+      svg.appendChild(el('circle', { cx: x0 + 5, cy: 20, r: 4.5, fill: color }));
+      txt(svg, x0 + 16, 24, label, { size: 13, fill: C.slate });
     }
-    for (const a of [30, 35, 40, 45, 50, 55, 60]) {
-      const py = yOf(a);
-      svg.appendChild(el('line', { x1: gx0, y1: py, x2: gx1, y2: py, stroke: C.grid, 'stroke-width': 1 }));
-      txt(svg, gx0 - 10, py + 4, `${a}%`, { mono: true, size: 12.8, anchor: 'end', fill: C.slate });
+    svg.appendChild(el('line', { x1: left + 252, y1: 20, x2: left + 272, y2: 20, stroke: C.emerald, 'stroke-width': 2 }));
+    txt(svg, left + 281, 24, 'Pareto frontier', { size: 13, fill: C.slate });
+
+    for (const [seconds, label] of [[1200, '20m'], [600, '10m'], [300, '5m'], [120, '2m'], [60, '1m'], [30, '30s']]) {
+      const px = x(seconds);
+      svg.appendChild(el('line', { x1: px, y1: top, x2: px, y2: bottom, stroke: C.grid }));
+      txt(svg, px, bottom + 21, label, { mono: true, size: 13, anchor: 'middle', fill: C.slate });
     }
-    svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
-    svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
-    txt(svg, (gx0 + gx1) / 2, gy1 + 44, 'Mean wall-clock judgment time per pair (minutes, reversed log scale — right is faster)', { size: 13.0, anchor: 'middle', fill: C.slate });
-    txt(svg, 20, (gy0 + gy1) / 2, '510-pair accuracy (%)', { size: 13.0, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 20, ${(gy0 + gy1) / 2})` });
-
-    const pts = stats.efficiency;
-    const frontIdx = pts
-      .map((m, i) => ({ m, i }))
-      .filter(({ m }) => !pts.some(o => o !== m && o.minutes <= m.minutes && o.accuracy >= m.accuracy))
-      .sort((a, b) => a.m.minutes - b.m.minutes)
-      .map(x => x.i);
-
-    const frontSet = new Set(frontIdx);
-    const polyPts = frontIdx.map(i => `${xOf(pts[i].minutes).toFixed(1)},${yOf(pts[i].accuracy * 100).toFixed(1)}`).join(' ');
-    svg.appendChild(el('polyline', { class: 'a-draw', pathLength: 1, points: polyPts, fill: 'none', stroke: C.emerald, 'stroke-width': 2, 'stroke-linecap': 'round' }));
-
-    const labels = {
-      'gpt-6.1-sol:xhigh': ['Sol xhigh', '55.4% · 20.2m', -12, -16, 'end'],
-      'gemini-4-argon': ['Gemini 4 Argon', '52.0% · 15.5m', 12, -18, 'start'],
-      'claude-opus-5-5': ['Opus 5.5 high', '49.2% · 10.6m', 8, -17, 'start'],
-      'gpt-6.1-terra': ['Terra default (79.4m)', null, 10, -10, 'start'],
-      'claude-sonnet-5-5': ['Sonnet 5.5', null, -10, 16, 'end'],
-      'hy4': ['hy4', null, 10, -10, 'start'],
-      'qwen3.8-flash': ['Qwen3.8 Flash', null, -10, -12, 'end'],
-      'glm-5.3-flash': ['GLM 5.3 Flash', null, -12, 14, 'end'],
-      'kimi-k2.6': ['Kimi K2.6', null, 12, -8, 'start'],
-      'deepseek-v4.1-flash': ['DeepSeek v4.1 Flash', null, 10, 15, 'start'],
-    };
-
-    pts.forEach((m, i) => {
-      const px = xOf(m.minutes), py = yOf(m.accuracy * 100);
-      const isF = frontSet.has(i);
-      const open = isOpenModel(m.id);
-      const pal = open ? OPEN_PALETTE.open : OPEN_PALETTE.closed;
-      if (isF) {
-        svg.appendChild(el('circle', {
-          class: 'a-pop', style: `--i:${i}`,
-          cx: px, cy: py, r: 9.5,
-          fill: 'none', stroke: pal.dot, 'stroke-width': 1.2, opacity: 0.38,
-        }));
-      }
-      svg.appendChild(el('circle', {
-        class: 'a-pop', style: `--i:${i}`,
-        cx: px, cy: py, r: isF ? 6.2 : 4.8,
-        fill: pal.dot, stroke: '#ffffff', 'stroke-width': 1.8,
-      }));
-      const [txtLbl, subLbl, dx, dy, anc] = labels[m.id] || [m.id, null, 8, -8, 'start'];
-      haloText(svg, px + dx, py + dy, txtLbl, {
-        size: isF ? 11.5 : 10.8,
-        weight: isF ? 600 : 500,
-        anchor: anc,
-        fill: isF ? '#0a5f68' : (open ? pal.ink : C.slate),
-      });
-      if (subLbl) {
-        haloText(svg, px + dx, py + dy + 13, subLbl, {
-          mono: true,
-          size: 11.4,
-          weight: 600,
-          anchor: anc,
-          fill: C.cyan,
-        });
-      }
+    for (const percent of [30, 35, 40, 45, 50, 55, 60]) {
+      const py = y(percent / 100);
+      svg.appendChild(el('line', { x1: left, y1: py, x2: right, y2: py, stroke: C.grid }));
+      txt(svg, left - 9, py + 4, percent + '%', { mono: true, size: 13, anchor: 'end', fill: C.slate });
+    }
+    svg.appendChild(el('path', { d: 'M' + left + ' ' + top + 'V' + bottom + 'H' + right, stroke: C.border, fill: 'none' }));
+    txt(svg, (left + right) / 2, bottom + 46, 'Mean active judgment time per pair (log scale, faster to the right)', { anchor: 'middle', fill: C.slate });
+    txt(svg, 19, (top + bottom) / 2, 'Accuracy on 527 pairs', {
+      anchor: 'middle', fill: C.slate, transform: 'rotate(-90 19 ' + (top + bottom) / 2 + ')'
     });
+    svg.appendChild(el('polyline', {
+      points: frontier.map(p => x(p.seconds) + ',' + y(p.accuracy)).join(' '),
+      fill: 'none', stroke: C.emerald, 'stroke-width': 2
+    }));
 
+    // Offset nearby labels without changing the measured positions.
+    const offsets = {
+      'gpt-6.2-astra:xhigh': [0, -13, 'middle'],
+      'gpt-6.1-terra': [-10, 19, 'end'],
+      'gemini-4-argon': [-9, -8, 'end'],
+      'hy4': [-9, 4, 'end'],
+      'kimi-k3.1-pro': [-10, -8, 'end'],
+      'qwen3.8-flash': [6, -9, 'start'],
+      'glm-5.3-flash': [0, 18, 'middle']
+    };
+    for (const p of points) {
+      const px = x(p.seconds), py = y(p.accuracy), onFrontier = frontier.includes(p);
+      const palette = isOpenModel(p) ? OPEN_PALETTE.open : OPEN_PALETTE.closed;
+      const group = el('g', { 'data-configuration': p.id });
+      group.appendChild(el('title', {}, p.name + ' · ' + (p.accuracy * 100).toFixed(2) + '% · ' + p.seconds.toFixed(1) + ' s'));
+      if (onFrontier) group.appendChild(el('circle', { cx: px, cy: py, r: 9, fill: 'white', stroke: C.emerald }));
+      group.appendChild(el('circle', { cx: px, cy: py, r: 5, fill: palette.dot, stroke: 'white', 'stroke-width': 1.3 }));
+      const [dx, dy, anchor] = offsets[p.id] || [9, 4, 'start'];
+      haloText(group, px + dx, py + dy, p.name, { size: 13, weight: onFrontier ? 650 : 500, anchor, fill: onFrontier ? C.emerald : C.slate });
+      svg.appendChild(group);
+    }
     mount('svg-pareto', svg);
   }
 
