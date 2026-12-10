@@ -33,9 +33,16 @@ const caseModels = dataset.leaderboard
   .filter(row => cases.models.includes(row.model))
   .map(({ model, config_label }) => ({ model, config_label }));
 
-const json = JSON.stringify({
+// Apply the public display name when embedding data in the two pages.
+function inlineData(data) {
+  return JSON.stringify(data, (key, value) =>
+    (key === 'name' || key === 'bench') && value === 'AABench' ? 'AI4AIbench' : value
+  ).replaceAll('<', '\\u003c');
+}
+
+const json = inlineData({
   release510, cases, tasks, runtime, caseTasks, caseModels
-}).replaceAll('<', '\\u003c');
+});
 const html = read('web/src/index.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css'), read('web/src/theme.css')].join('\n'))
   .replace('/* INLINE_DATA */', () => `window.BENCHMARK = ${json};`)
@@ -80,7 +87,7 @@ function leadFigure(release, compact = false) {
   return `<svg class="lead-svg${compact ? ' lead-compact' : ' lead-wide'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Accuracy of ${rows.length} model configurations on ${release.pair_count} pairs, with Agent-mode and Reasoning-mode accuracy marked for each" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
 }
 
-const blogJson = JSON.stringify({ release510, runtime, stats: blogStats }).replaceAll('<', '\\u003c');
+const blogJson = inlineData({ release510, runtime, stats: blogStats });
 const blogHtml = read('web/src/blog.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/blog.css'), read('web/src/theme.css'), read('web/src/blog-theme.css')].join('\n'))
   .replace('<!-- LEAD_FIGURE -->', () => leadFigure(release510) + leadFigure(release510, true))

@@ -91,7 +91,6 @@
             <div class="post-links">
               <a href="../#leaderboard">Leaderboard</a>
               <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">Code</a>
-              <a href="../public-release-510.json" download>Data (JSON)</a>
               <a href="../#explorer">Case explorer</a>
             </div>
           </header>
@@ -186,7 +185,7 @@
 
             <div class="prose" id="finding-2">
               <h3>Sharp domain divergence and non-monotonic specialist strengths</h3>
-              <p>Performance fractures cleanly along domain lines, and even with a new overall leader, no single model sweeps every track. GPT 6.2 Astra xhigh leads three of four domains: Mathematical Solving &amp; Decision Control (<strong>71.26%</strong>), Operator Implementation &amp; Inference Execution (<strong>65.59%</strong>, including <strong>74.1%</strong> on KernelBench), and—most notably—Model Training &amp; Weight Optimization at <strong>55.22%</strong> (including <strong>57.7%</strong> on AABench and 7/11 on the new AgenticRL-Bench slice), jumping more than 10 points above earlier models on a track governed by training dynamics, forgetting, and reward drift. GPT 6.2 Sol xhigh follows closely in training (47.76%) while taking first on PostTrainBench (<strong>47.1%</strong>) and RSI-Exam (<strong>81.8%</strong>). Meanwhile, Gemini 4 Argon still holds first place in Machine Learning Algorithm Optimization at <strong>59.00%</strong>—outperforming every GPT 6.2 configuration on MLAgentBench (<strong>78.0%</strong>) and Terminal-Bench Science (<strong>61.1%</strong>).</p>
+              <p>Performance fractures cleanly along domain lines, and even with a new overall leader, no single model sweeps every track. GPT 6.2 Astra xhigh leads three of four domains: Mathematical Solving &amp; Decision Control (<strong>71.26%</strong>), Operator Implementation &amp; Inference Execution (<strong>65.59%</strong>, including <strong>74.1%</strong> on KernelBench), and—most notably—Model Training &amp; Weight Optimization at <strong>55.22%</strong> (including <strong>57.7%</strong> on AI4AIbench and 7/11 on the new AgenticRL-Bench slice), jumping more than 10 points above earlier models on a track governed by training dynamics, forgetting, and reward drift. GPT 6.2 Sol xhigh follows closely in training (47.76%) while taking first on PostTrainBench (<strong>47.1%</strong>) and RSI-Exam (<strong>81.8%</strong>). Meanwhile, Gemini 4 Argon still holds first place in Machine Learning Algorithm Optimization at <strong>59.00%</strong>—outperforming every GPT 6.2 configuration on MLAgentBench (<strong>78.0%</strong>) and Terminal-Bench Science (<strong>61.1%</strong>).</p>
             </div>
 
             <figure class="blog-fig" id="fig-heatmaps">
@@ -364,7 +363,7 @@
               <h2>Toward Dependable Research Intuition</h2>
               <p>Generating code is only half of automated scientific discovery. Knowing which candidate hypothesis deserves scarce GPU hours—and spotting silent tensor broadcasts, system-level synchronization bottlenecks, and unverified assumptions before execution—is what determines whether self-improving AI can scale.</p>
               <p>AI4AI RewardBench provides an open, evidence-grounded benchmark to track that capability. Even at 55%–61% accuracy, plugging Preference Models into live test-time search already produces tangible gains across ML engineering, operations research, and GPU kernels. Closing the remaining gap—especially in multi-file Agent workspaces, training-dynamics prediction, and end-to-end performance accounting—is the next frontier for autonomous research.</p>
-              <p>The full leaderboard, domain breakdowns, and interactive case explorer are on the <a class="inline-link" href="../">project homepage</a>, aggregate results are available as <a class="inline-link" href="../public-release-510.json" download>JSON</a>, and the source code is on <a class="inline-link" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">GitHub</a>.</p>
+              <p>The full leaderboard, domain breakdowns, and interactive case explorer are on the <a class="inline-link" href="../">project homepage</a>. The source code is on <a class="inline-link" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">GitHub</a>.</p>
             </div>
           </section>
         </article>
@@ -387,8 +386,8 @@
       </nav>
       <nav class="footer-col" aria-label="Data">
         <p class="footer-h">Data</p>
-        <a href="../public-release-527.json" download>527-pair results</a>
-        <a href="../public-runtime.json" download>Runtime data</a>
+        <a href="../#dataset">Browse the dataset</a>
+        <a href="../#runtime">Runtime comparisons</a>
         <a href="../public-runtime.csv" download>Runtime data (CSV)</a>
       </nav>
       <nav class="footer-col" aria-label="Code">

@@ -1060,7 +1060,7 @@
       'MLE-Bench': [10, 0, 'start'],
       'nanoGPT': [-10, 2, 'end'],
       'AIRS-Bench': [10, 2, 'start'],
-      'AABench': [10, -2, 'start'],
+      'AI4AIbench': [10, -2, 'start'],
       'NatureBench': [-10, 0, 'end'],
       'MLAgentBench': [10, 1, 'start'],
       'HPO-RL-Bench': [10, -3, 'start'],
