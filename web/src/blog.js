@@ -391,7 +391,253 @@
   }
 
   // =========================================================================
-  // 2. FIG 02 — BENCHMARK TAXONOMY (527 PAIRS ACROSS 4 DOMAINS)
+  // 2A. FIG 02 — ANIMATED CURATION PIPELINE (THEME-MATCHED VECTOR SVG)
+  // =========================================================================
+  function renderPipeline() {
+    const host = document.getElementById('svg-pipeline');
+    if (!host) return;
+    const FONT = { display: FONT_DISP, body: FONT_UI, mono: FONT_MONO };
+    const totalPairs = release510.pair_count;
+    host.innerHTML = `<svg id="pipeline-svg" viewBox="0 0 1160 354" role="img" aria-label="Curation pipeline from public agent trajectories through Bench, Task, Run, Unit extraction, AI rubric audit, and human expert review to ${totalPairs} Golden Pairs" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="pl-arr-gray" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 1.2 1.4 L 6.4 4 L 1.2 6.6" fill="none" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+        <marker id="pl-arr-teal" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 1.2 1.4 L 6.4 4 L 1.2 6.6" fill="none" stroke="#0d7b88" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+      <rect width="1160" height="354" fill="#ffffff" />
+      <text x="24" y="38" font-size="21" font-weight="600" fill="#181b1f" letter-spacing="-0.02em" font-family="${FONT.display}">From Public Trajectories to Golden Pairs</text>
+      <text x="1136" y="36" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="0.09em" fill="#7a828c" font-family="${FONT.mono}">AI4AI REWARDBENCH</text>
+      <line x1="24" y1="56" x2="1136" y2="56" stroke="#eceae4" stroke-width="1" />
+
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path id="pl-tr1" d="M 162 127 C 184 127, 182 183, 202 183" stroke="#9aa3ad" stroke-width="1.25" />
+        <path id="pl-tr2" d="M 162 183 L 204 183" stroke="#9aa3ad" stroke-width="1.25" marker-end="url(#pl-arr-gray)" />
+        <path id="pl-tr3" d="M 162 239 C 184 239, 182 183, 202 183" stroke="#9aa3ad" stroke-width="1.25" />
+        <path id="pl-bt" d="M 296 183 L 319 183" stroke="#8b949e" stroke-width="1.3" marker-end="url(#pl-arr-gray)" />
+        <path id="pl-trun1" d="M 396 183 C 412 183, 408 148, 425 148" stroke="#8b949e" stroke-width="1.3" marker-end="url(#pl-arr-gray)" />
+        <path id="pl-trun2" d="M 396 183 C 412 183, 408 218, 425 218" stroke="#8b949e" stroke-width="1.3" marker-end="url(#pl-arr-gray)" />
+        <path id="pl-ru1" d="M 502 148 L 529 148" stroke="#53a4b1" stroke-width="1.35" marker-end="url(#pl-arr-teal)" />
+        <path id="pl-ru2" d="M 502 218 L 529 218" stroke="#d49442" stroke-width="1.35" marker-end="url(#pl-arr-gray)" />
+        <path id="pl-ua" d="M 690 148 C 714 148, 708 183, 732 183" stroke="#2c93a2" stroke-width="1.45" />
+        <path id="pl-ub" d="M 690 218 C 714 218, 708 183, 732 183" stroke="#d98e32" stroke-width="1.45" />
+        <path d="M 720 183 L 733 183" stroke="#0d7b88" stroke-width="1.45" marker-end="url(#pl-arr-teal)" />
+        <path id="pl-pe" d="M 860 183 L 896 183" stroke="#8b949e" stroke-width="1.35" marker-end="url(#pl-arr-gray)" />
+        <path id="pl-eg" d="M 958 183 L 993 183" stroke="#0d7b88" stroke-width="1.4" marker-end="url(#pl-arr-teal)" />
+      </g>
+
+      <g>
+        <rect x="24" y="100" width="146" height="166" rx="10" fill="#fbfaf6" stroke="#e3e1da" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="97" y="92" text-anchor="middle" font-size="11.8" font-weight="600" fill="#5e6670" font-family="${FONT.body}">Public Traces · 3 Formats</text>
+        <g transform="translate(32, 110)">
+          <rect width="130" height="34" rx="7" fill="#ffffff" stroke="#dad8d0" stroke-width="1.1" />
+          <g transform="translate(12, 10)" stroke="#4f5761" stroke-width="1.25" fill="none">
+            <circle cx="6.5" cy="2" r="1.8" fill="#4f5761" />
+            <path d="M6.5 4 V8 M6.5 8 L2.5 11.5 M6.5 8 L10.5 11.5" />
+            <circle cx="2.5" cy="12.5" r="1.5" />
+            <circle cx="10.5" cy="12.5" r="1.5" />
+          </g>
+          <text x="33" y="21.5" font-size="12.5" font-weight="500" fill="#181b1f" font-family="${FONT.body}">Tree Search</text>
+        </g>
+        <g transform="translate(32, 166)">
+          <rect width="130" height="34" rx="7" fill="#e8f5f7" stroke="#5eb4c0" stroke-width="1.2" />
+          <g transform="translate(10, 17)" stroke="#0d7482" stroke-width="1.25" fill="none">
+            <circle cx="2" cy="0" r="1.9" fill="#0d7482" />
+            <line x1="4" y1="0" x2="7.5" y2="0" />
+            <circle cx="9.5" cy="0" r="1.9" />
+            <line x1="11.5" y1="0" x2="14.5" y2="0" />
+            <rect x="14.5" y="-2.4" width="4.2" height="4.8" rx="1" fill="#0d7482" stroke="none" />
+          </g>
+          <text x="33" y="21.5" font-size="12.5" font-weight="600" fill="#0c4c56" font-family="${FONT.body}">Agent Session</text>
+        </g>
+        <g transform="translate(32, 222)">
+          <rect width="130" height="34" rx="7" fill="#ffffff" stroke="#dad8d0" stroke-width="1.1" />
+          <g transform="translate(12, 17)" stroke="#4f5761" stroke-width="1.3" fill="none">
+            <line x1="0" y1="0" x2="13" y2="0" />
+            <path d="M9.5 -3 L13 0 L9.5 3" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="33" y="21.5" font-size="12.5" font-weight="500" fill="#181b1f" font-family="${FONT.body}">Single Rollout</text>
+        </g>
+      </g>
+
+      <g>
+        <g transform="translate(208, 165)">
+          <rect width="88" height="36" rx="8" fill="#e8f5f7" stroke="#5eb4c0" stroke-width="1.2" />
+          <path d="M 13 13.5 h 5 l 1.8 2 h 7.2 v 8.5 h -14 z" fill="none" stroke="#0d7482" stroke-width="1.25" stroke-linejoin="round" />
+          <text x="34" y="22.5" font-size="13" font-weight="700" fill="#0c4c56" font-family="${FONT.body}">Bench</text>
+        </g>
+        <text id="pl-bench-cycle" x="252" y="220" text-anchor="middle" font-size="11.8" fill="#6b737c" font-family="${FONT.mono}">MLE-Bench</text>
+        <g transform="translate(322, 165)">
+          <rect width="74" height="36" rx="8" fill="#ffffff" stroke="#d5d3cb" stroke-width="1.15" />
+          <g transform="translate(12, 11.5)" fill="none" stroke="#5e6670" stroke-width="1.2">
+            <rect x="0" y="0" width="10.5" height="13" rx="1.6" />
+            <line x1="2.5" y1="4.2" x2="8" y2="4.2" />
+            <line x1="2.5" y1="7.4" x2="8" y2="7.4" />
+            <line x1="2.5" y1="10.2" x2="6" y2="10.2" />
+          </g>
+          <text x="30" y="22.5" font-size="13" font-weight="600" fill="#181b1f" font-family="${FONT.body}">Task</text>
+        </g>
+        <g transform="translate(428, 130)">
+          <rect width="74" height="36" rx="8" fill="#ffffff" stroke="#d5d3cb" stroke-width="1.15" />
+          <g transform="translate(10, 12)" fill="none" stroke="#5e6670" stroke-width="1.2">
+            <rect x="0" y="0" width="13" height="11.5" rx="2" />
+            <path d="M3 4 L5.5 6 L3 8 M7 8 H10" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="29" y="22.5" font-size="12.5" font-weight="600" fill="#181b1f" font-family="${FONT.body}">Run 1</text>
+        </g>
+        <g transform="translate(428, 200)">
+          <rect width="74" height="36" rx="8" fill="#ffffff" stroke="#d5d3cb" stroke-width="1.15" />
+          <g transform="translate(10, 12)" fill="none" stroke="#5e6670" stroke-width="1.2">
+            <rect x="0" y="0" width="13" height="11.5" rx="2" />
+            <path d="M3 4 L5.5 6 L3 8 M7 8 H10" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <text x="29" y="22.5" font-size="12.5" font-weight="600" fill="#181b1f" font-family="${FONT.body}">Run 2</text>
+        </g>
+      </g>
+
+      <g>
+        <g transform="translate(532, 128)">
+          <rect width="158" height="40" rx="8" fill="#e8f5f7" stroke="#6dbdc8" stroke-width="1.2" />
+          <text x="11" y="24.5" font-size="12" font-weight="700" fill="#0d7482" font-family="${FONT.mono}">&lt;/&gt;</text>
+          <text x="36" y="24.5" font-size="12.5" font-weight="600" fill="#0c4c56" font-family="${FONT.body}">Code A</text>
+          <text x="84" y="24.5" font-size="12" fill="#6b9ca4" font-family="${FONT.body}">+</text>
+          <path d="M 96 21 h 3 l 2 -5 l 3 9 l 2 -4 h 3" fill="none" stroke="#0d7482" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="114" y="24.5" font-size="12.5" font-weight="600" fill="#0c4c56" font-family="${FONT.body}">Eval A</text>
+        </g>
+        <g transform="translate(532, 198)">
+          <rect width="158" height="40" rx="8" fill="#fdf3e4" stroke="#e4bc82" stroke-width="1.2" />
+          <text x="11" y="24.5" font-size="12" font-weight="700" fill="#a86212" font-family="${FONT.mono}">&lt;/&gt;</text>
+          <text x="36" y="24.5" font-size="12.5" font-weight="600" fill="#5e3609" font-family="${FONT.body}">Code B</text>
+          <text x="84" y="24.5" font-size="12" fill="#b78d56" font-family="${FONT.body}">+</text>
+          <path d="M 96 21 h 3 l 2 -5 l 3 9 l 2 -4 h 3" fill="none" stroke="#a86212" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="114" y="24.5" font-size="12.5" font-weight="600" fill="#5e3609" font-family="${FONT.body}">Eval B</text>
+        </g>
+      </g>
+
+      <g>
+        <rect x="736" y="114" width="124" height="138" rx="12" fill="#ffffff" stroke="#dad8d0" stroke-width="1.15" />
+        <g transform="translate(749, 128)">
+          <path d="M 0 5 Q 0 0 5 0 L 33 0 L 45 12 L 45 57 Q 45 62 40 62 L 5 62 Q 0 62 0 57 Z" fill="#e8f5f7" stroke="#53aebc" stroke-width="1.15" />
+          <path d="M 33 0 L 33 12 L 45 12" fill="#cde8ec" stroke="#53aebc" stroke-width="1" stroke-linejoin="round" />
+          <text x="22.5" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0c4c56" font-family="${FONT.display}">A</text>
+        </g>
+        <g transform="translate(802, 136)">
+          <path d="M 0 5 Q 0 0 5 0 L 33 0 L 45 12 L 45 57 Q 45 62 40 62 L 5 62 Q 0 62 0 57 Z" fill="#fdf3e4" stroke="#dfa85a" stroke-width="1.15" />
+          <path d="M 33 0 L 33 12 L 45 12" fill="#f4dfc0" stroke="#dfa85a" stroke-width="1" stroke-linejoin="round" />
+          <text x="22.5" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#5e3609" font-family="${FONT.display}">B</text>
+        </g>
+        <text x="798" y="223" text-anchor="middle" font-size="13" font-weight="600" fill="#181b1f" font-family="${FONT.body}">Candidate Pair</text>
+        <text x="798" y="241" text-anchor="middle" font-size="12" fill="#6b737c" font-family="${FONT.body}">Rubric Audit</text>
+      </g>
+
+      <g>
+        <circle id="pl-expert-ripple" cx="928" cy="183" r="30" fill="none" stroke="#0d8594" stroke-width="1.35" opacity="0.24" />
+        <circle cx="928" cy="183" r="28" fill="#ffffff" stroke="#5eb4c0" stroke-width="1.35" />
+        <g transform="translate(913, 167)" fill="none" stroke="#0e5b66" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="15" cy="9" r="5.5" fill="#e8f5f7" />
+          <path d="M 4.5 28 C 4.5 21.5, 9.5 18.5, 15 18.5 C 20.5 18.5, 25.5 21.5, 25.5 28" />
+        </g>
+        <circle cx="947" cy="202" r="8.5" fill="#0d7482" stroke="#ffffff" stroke-width="1.8" />
+        <path d="M 943.5 202 L 946 204.6 L 950.8 199.4" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="928" y="230" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0e5b66" font-family="${FONT.body}">Human Experts</text>
+
+        <g transform="translate(996, 126)">
+          <path d="M 0 10 Q 0 0 10 0 L 106 0 L 132 26 L 132 104 Q 132 114 122 114 L 10 114 Q 0 114 0 104 Z" fill="#134e59" />
+          <path d="M 106 0 L 106 20 Q 106 26 112 26 L 132 26 Z" fill="#4b9aa7" />
+          <circle id="pl-gold-ring" cx="28" cy="34" r="12" fill="none" stroke="#8fd0d9" stroke-width="1.5" />
+          <path d="M 22.8 34.2 L 26.4 37.8 L 33.4 30.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="16" y="76" font-size="17" font-weight="700" fill="#ffffff" letter-spacing="-0.01em" font-family="${FONT.display}">Golden Pairs</text>
+          <text x="16" y="98" font-size="12" fill="#b7dde3" font-family="${FONT.mono}">${totalPairs} · 4 domains</text>
+        </g>
+      </g>
+
+      <g id="pl-beads"></g>
+
+      <g font-family="${FONT.body}" text-anchor="middle">
+        <text x="97" y="298" font-size="14.5" font-weight="700" fill="#181b1f">Public Traces</text>
+        <text x="97" y="319" font-size="12" fill="#6b737c">Grouped by 3 run topologies</text>
+        <text x="355" y="298" font-size="14.5" font-weight="700" fill="#181b1f">Hierarchy</text>
+        <text x="355" y="319" font-size="12" fill="#6b737c">Bench → Task → Run schema</text>
+        <text x="611" y="298" font-size="14.5" font-weight="700" fill="#181b1f">Extract Units</text>
+        <text x="611" y="319" font-size="12" fill="#6b737c">Algorithm coupled with return</text>
+        <text x="798" y="298" font-size="14.5" font-weight="700" fill="#181b1f">AI Rubric Audit</text>
+        <text x="798" y="319" font-size="12" fill="#6b737c">Filter &amp; pair comparable A/B</text>
+        <text x="1012" y="298" font-size="14.5" font-weight="700" fill="#181b1f">Human Review</text>
+        <text x="1012" y="319" font-size="12" fill="#6b737c">Verify evidence into Golden Pairs</text>
+      </g>
+    </svg>`;
+
+    const beadsLayer = document.getElementById('pl-beads');
+    const ripple = document.getElementById('pl-expert-ripple');
+    const goldRing = document.getElementById('pl-gold-ring');
+    const benchCycle = document.getElementById('pl-bench-cycle');
+    if (!beadsLayer || !ripple || !goldRing || !benchCycle) return;
+
+    const benchList = ['MLE-Bench', 'FastKernels', 'nanoGPT', 'PostTrainBench'];
+    const tracks = [
+      { id: 'pl-tr1', color: '#4fa9b6', r: 2.7, cycles: 2, phase: 0.0 },
+      { id: 'pl-tr2', color: '#0d7b88', r: 2.9, cycles: 2, phase: 0.33 },
+      { id: 'pl-tr3', color: '#4fa9b6', r: 2.7, cycles: 2, phase: 0.66 },
+      { id: 'pl-bt',  color: '#0d7b88', r: 2.9, cycles: 3, phase: 0.1 },
+      { id: 'pl-trun1', color: '#2994a3', r: 2.8, cycles: 2, phase: 0.05 },
+      { id: 'pl-trun2', color: '#de9537', r: 2.8, cycles: 2, phase: 0.45 },
+      { id: 'pl-ru1', color: '#0d7b88', r: 3.0, cycles: 3, phase: 0.2 },
+      { id: 'pl-ru2', color: '#cc8120', r: 3.0, cycles: 3, phase: 0.65 },
+      { id: 'pl-ua',  color: '#0d7b88', r: 3.1, cycles: 2, phase: 0.0 },
+      { id: 'pl-ub',  color: '#cc8120', r: 3.1, cycles: 2, phase: 0.35 },
+      { id: 'pl-pe',  color: '#2994a3', r: 3.0, cycles: 3, phase: 0.1 },
+      { id: 'pl-eg',  color: '#134e59', r: 3.2, cycles: 3, phase: 0.5 },
+    ];
+
+    const beads = tracks.map(tr => {
+      const path = document.getElementById(tr.id);
+      const dot = el('circle', { r: tr.r, fill: tr.color });
+      beadsLayer.appendChild(dot);
+      return { path, len: path.getTotalLength(), dot, cycles: tr.cycles, phase: tr.phase };
+    });
+
+    function drawFrame(u) {
+      for (const b of beads) {
+        const t = (b.phase + u * b.cycles) % 1;
+        const pt = b.path.getPointAtLength(t * b.len);
+        b.dot.setAttribute('cx', pt.x.toFixed(2));
+        b.dot.setAttribute('cy', pt.y.toFixed(2));
+        const alpha = Math.min(1, t * 5, (1 - t) * 5);
+        b.dot.setAttribute('opacity', alpha.toFixed(3));
+      }
+      const rPhase = (u * 2) % 1;
+      ripple.setAttribute('r', (29 + rPhase * 8.5).toFixed(2));
+      ripple.setAttribute('opacity', (Math.sin(rPhase * Math.PI) * 0.38).toFixed(3));
+      const gOp = 0.65 + 0.35 * (0.5 - 0.5 * Math.cos(u * 4 * Math.PI));
+      goldRing.setAttribute('stroke-opacity', gOp.toFixed(3));
+      const slot = (u * benchList.length + 0.15) % benchList.length;
+      const idx = Math.floor(slot) % benchList.length;
+      const frac = slot - Math.floor(slot);
+      let bAlpha = 1;
+      if (frac < 0.08) bAlpha = frac / 0.08;
+      else if (frac > 0.92) bAlpha = (1 - frac) / 0.08;
+      benchCycle.textContent = benchList[idx];
+      benchCycle.setAttribute('opacity', bAlpha.toFixed(3));
+    }
+
+    drawFrame(0.18);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let start = null;
+      const period = 4800;
+      const step = ts => {
+        if (!document.getElementById('pipeline-svg')) return;
+        if (start === null) start = ts;
+        drawFrame(((ts - start) % period) / period);
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }
+
+  // =========================================================================
+  // 2B. FIG 03 — BENCHMARK TAXONOMY (527 PAIRS ACROSS 4 DOMAINS)
   // =========================================================================
   function renderTaxonomy() {
     const W = 920, H = 328;
@@ -1404,6 +1650,7 @@
 
   // Render all figures on load
   renderTrends('time');
+  renderPipeline();
   renderTaxonomy();
   renderLeaderboard();
   renderHeatmap('domains');

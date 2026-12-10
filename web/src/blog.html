@@ -111,13 +111,13 @@
           <section class="blog-section" id="why">
             <div class="prose">
               <h2>Why We Need AI4AI RewardBench</h2>
-              <p>In automated research and recursive self-improvement, an Agent can write dozens of plausible candidate algorithms in a few minutes. Checking which of those ideas actually works in a real sandbox is a completely different story.</p>
+              <p>In automated research and recursive self-improvement, an Agent can write dozens of plausible candidate algorithms in a few minutes. Checking which of those ideas actually works in a real sandbox is a completely different story. As frontier scientific tasks grow increasingly expensive, the defining bottleneck under finite evaluation budgets is directing real compute toward the ideas that genuinely merit it—rather than burning scarce GPU-hours on blind trial-and-error.</p>
             </div>
 
             <div class="prose" id="why-cost">
               <h3>Real evaluation cost is climbing along the METR horizon</h3>
-              <p>Consistent with METR's Time Horizons trend—where the length of tasks frontier AI can complete at 50% reliability roughly doubles every seven months—the physical cost of running AI4AI and RSI benchmarks has surged over the past three years. Across 21 representative execution benchmarks from 2023 to 2026, per-task time limits, normalized GPU compute, and sandbox storage all trace steep J-curves on linear vertical axes.</p>
-              <p>Early evaluations such as DS-1000 (~2 minutes) and MLAgentBench (0.5 hours) ran quickly on modest local machines. By 2024–2026, benchmarks like AlgoPerf (12.3 hours), MLE-Bench and AIRS-Bench (24 hours), and DeepRSI or FrontierAI4S (48 hours) stretched single-task walls by nearly three orders of magnitude. Hardware-normalized compute climbed in parallel to 840 H100-equivalent GPU-hours on MLE-Dojo, 960 on FrontierAI4S, and 2,160 across three passes of RSI Bench, while sandbox footprints expanded more than 10,000× from 162 MB to multi-terabyte scientific environments.</p>
+              <p>Consistent with METR's Time Horizons trend—where the length of tasks frontier AI can complete at 50% reliability roughly doubles every seven months—the physical cost of running AI4AI and RSI benchmarks has surged across every resource axis over the past three years. Across 21 representative execution benchmarks from 2023 to 2026, per-task time limits, normalized GPU compute, and sandbox storage all trace steep J-curves on linear vertical axes.</p>
+              <p>On the <strong>time scale</strong>, single-task evaluation windows have leaped from the half-hour regime in 2023–2024 (MLAgentBench and ScienceAgentBench) to 12–24 hours in 2025 (PaperBench, MLE-Bench, and MLE-Dojo), and up to 48 hours of continuous single-problem research in late 2026 on FrontierAI4S and DeepRSI. On the <strong>compute scale</strong>, not only have single-pass totals climbed into hundreds and thousands of GPU-hours, but the underlying hardware has shifted wholesale from A10 and V100 nodes to H100 and H200 clusters—late-2026 releases such as MLS-Bench (<strong>704.7 H100-hours</strong>), FrontierAI4S (<strong>960 H100-hours</strong> per run, exceeding <strong>$40,000</strong> for an initial sweep), and Scale RSI Bench (up to <strong>2,160 H100-hours</strong>) now push single-pass verification to cluster-level thresholds. On the <strong>data and context scale</strong>, environments have swollen from early MB–GB toy datasets to <strong>3.3 TB</strong> on MLE-Bench and MLE-Dojo, <strong>2.0 TB</strong> for full SWE-bench caches, <strong>1.34 TB</strong> of raw omics data in BixBench3 (where a single problem can consume up to <strong>1.07 billion tokens</strong>), and <strong>220.4 GB</strong> for a single meteorological problem in FrontierAI4S.</p>
             </div>
 
             <figure class="blog-fig" id="fig-trends">
@@ -148,12 +148,17 @@
           <section class="blog-section" id="construction">
             <div class="prose">
               <h2>Grounded in Real Agent Trajectories and Sealed Outcomes</h2>
-              <p>Rather than authoring synthetic code comparisons, we harvested real Agent trajectories from 31 public AI4AI benchmarks—spanning tree searches, multi-turn coding sessions, and single rollouts—and normalized every artifact into an atomic Bench → Task → Run → Unit archive bound to its true sandbox return. After per-task rubric audits removed trivial bugs, leaked hints, and noisy ties, four human domain experts cross-verified the pool down to <strong>527 Golden Pairs</strong> (510 core pairs plus 17 newly audited hard AgenticRL-Bench and AutoResearchExam pairs) spanning four core areas of AI research.</p>
+              <p>Rather than authoring synthetic code comparisons, we harvested real Agent trajectories from 31 public AI4AI benchmarks—spanning tree searches, multi-turn coding sessions, and single rollouts—and normalized every artifact into an atomic Bench → Task → Run → Unit archive bound to its true sandbox return. After per-task rubric audits removed trivial bugs, leaked hints, and noisy ties, human domain experts cross-verified the pool down to <strong>527 Golden Pairs</strong> spanning four core areas of AI research.</p>
             </div>
+
+            <figure class="blog-fig" id="fig-pipeline">
+              <div class="fig-frame" id="svg-pipeline"></div>
+              <figcaption><strong>Figure 2. Curation pipeline from public agent trajectories to Golden Pairs.</strong> Public traces across three execution topologies are normalized into a Bench → Task → Run hierarchy, paired with their recorded sandbox returns, screened by automated rubric audits, and cross-verified by human experts into 527 sealed Golden Pairs.</figcaption>
+            </figure>
 
             <figure class="blog-fig" id="fig-taxonomy">
               <div class="fig-frame" id="svg-taxonomy"></div>
-              <figcaption><strong>Figure 2. Coverage of the 527-pair release across four research domains and 31 source benchmarks.</strong> Pairs span Machine Learning Algorithm Optimization (213), Model Training &amp; Weight Optimization (134), Operator Implementation &amp; Inference Execution (93), and Mathematical Solving &amp; Decision Control (87), split across 348 Agent-mode repository tasks and 179 Reasoning-mode inline tasks.</figcaption>
+              <figcaption><strong>Figure 3. Coverage of the 527-pair release across four research domains and 31 source benchmarks.</strong> Pairs span Machine Learning Algorithm Optimization (213), Model Training &amp; Weight Optimization (134), Operator Implementation &amp; Inference Execution (93), and Mathematical Solving &amp; Decision Control (87), split across 348 Agent-mode repository tasks and 179 Reasoning-mode inline tasks.</figcaption>
             </figure>
 
             <div class="prose">
@@ -170,7 +175,7 @@
 
             <figure class="blog-fig" id="fig-leaderboard">
               <div class="fig-frame" id="svg-leaderboard"></div>
-              <figcaption><strong>Figure 3. Official 527-pair accuracy and Agent vs. Reasoning gap across 14 configurations.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals, distinguishing closed-source models (teal, 7 configurations) from open-weight models (amber, 7 configurations) against the 43.93% A/B random baseline. Right: Paired accuracy on Agent (348 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
+              <figcaption><strong>Figure 4. Official 527-pair accuracy and Agent vs. Reasoning gap across 14 configurations.</strong> Left: Question-weighted accuracy with 5,000-resample pair-level bootstrap 95% confidence intervals, distinguishing closed-source models (teal, 7 configurations) from open-weight models (amber, 7 configurations) against the 43.93% A/B random baseline. Right: Paired accuracy on Agent (348 multi-file repository tasks) vs. Reasoning (179 inline tasks). Because the two modes draw from distinct task sets, the gap reflects both repository exploration difficulty and task composition.</figcaption>
             </figure>
 
             <div class="prose" id="finding-1">
@@ -192,7 +197,7 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-heatmaps"></div>
-              <figcaption><strong>Figure 4. Performance across four research domains and top ten source benchmarks.</strong> Question-weighted accuracy (%) ordered by overall leaderboard rank on a diverging scale centered at the 527-pair A/B random baseline (43.9%). Teal cells sit above random guessing; coral cells fall below it. Model rankings flip substantially across benchmarks, favoring specialist routing over relying on a single generalist.</figcaption>
+              <figcaption><strong>Figure 5. Performance across four research domains and top ten source benchmarks.</strong> Question-weighted accuracy (%) ordered by overall leaderboard rank on a diverging scale centered at the 527-pair A/B random baseline (43.9%). Teal cells sit above random guessing; coral cells fall below it. Model rankings flip substantially across benchmarks, favoring specialist routing over relying on a single generalist.</figcaption>
             </figure>
 
             <div class="prose" id="finding-ext">
@@ -211,12 +216,12 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-ext-bars"></div>
-              <figcaption><strong>Figure 5. Models on both boards: side-by-side ranking and score comparison against four live AI4AI benchmarks.</strong> Restricted strictly to overlapping models and ordered by AI4AI RewardBench 527-pair accuracy. Bars are color-coded by closed-source (teal) vs. open-weight (amber); teal #rank labels on the right indicate exact within-overlap rank matches. Official snapshots retrieved December 8, 2026.</figcaption>
+              <figcaption><strong>Figure 6. Models on both boards: side-by-side ranking and score comparison against four live AI4AI benchmarks.</strong> Restricted strictly to overlapping models and ordered by AI4AI RewardBench 527-pair accuracy. Bars are color-coded by closed-source (teal) vs. open-weight (amber); teal #rank labels on the right indicate exact within-overlap rank matches. Official snapshots retrieved December 8, 2026.</figcaption>
             </figure>
 
             <figure class="blog-fig" id="fig-ext-scatter">
               <div class="fig-frame" id="svg-ext-scatter"></div>
-              <figcaption><strong>Figure 6. Score correlation scatter plots with OLS linear fits across four live AI4AI benchmarks.</strong> Each point represents an overlapping model evaluated on both execution-free AI4AI RewardBench (527 pairs) and a full-sandbox AI4AI benchmark, reporting Spearman &rho;, Pearson r, and Kendall &tau;.</figcaption>
+              <figcaption><strong>Figure 7. Score correlation scatter plots with OLS linear fits across four live AI4AI benchmarks.</strong> Each point represents an overlapping model evaluated on both execution-free AI4AI RewardBench (527 pairs) and a full-sandbox AI4AI benchmark, reporting Spearman &rho;, Pearson r, and Kendall &tau;.</figcaption>
             </figure>
 
             <div class="prose">
@@ -225,7 +230,7 @@
 
             <figure class="blog-fig" id="fig-ext-runtime">
               <div class="fig-frame" id="svg-ext-runtime"></div>
-              <figcaption><strong>Figure 7. Per-task wall-clock runtime comparison: AI4AI RewardBench vs. live AI4AI execution benchmarks.</strong> Solid bars denote officially published measured mean runtimes (AI4AI RewardBench timed median 17.9m; FrontierRSI 4,105 agent-hours / 1,512 trials = 2.71h/trial; PostTrainBench v1.2 measured H100 mean 8.45h across 26 models). Dashed outlined bars denote official per-task execution budgets where per-run wall clocks are not publicly aggregated (FrontierCS 2 5.0h default limit; Terminal-Bench Science 0.1 28,800s Harbor timeout).</figcaption>
+              <figcaption><strong>Figure 8. Per-task wall-clock runtime comparison: AI4AI RewardBench vs. live AI4AI execution benchmarks.</strong> Solid bars denote officially published measured mean runtimes (AI4AI RewardBench timed median 17.9m; FrontierRSI 4,105 agent-hours / 1,512 trials = 2.71h/trial; PostTrainBench v1.2 measured H100 mean 8.45h across 26 models). Dashed outlined bars denote official per-task execution budgets where per-run wall clocks are not publicly aggregated (FrontierCS 2 5.0h default limit; Terminal-Bench Science 0.1 28,800s Harbor timeout).</figcaption>
             </figure>
 
             <div class="prose" id="finding-3">
@@ -235,7 +240,7 @@
 
             <figure class="blog-fig" id="fig-runtime">
               <div class="fig-frame" id="svg-runtime"></div>
-              <figcaption><strong>Figure 8. Candidate experiment time and active judgment time for Claude Opus 5.5 high.</strong> Each point gives the medians on matched pairs from one of 12 benchmarks. Solid markers denote a complete candidate run. Open markers denote a measured stage or subtask. Local queues, failed requests and timeout waits are excluded from judgment time.</figcaption>
+              <figcaption><strong>Figure 9. Candidate experiment time and active judgment time for Claude Opus 5.5 high.</strong> Each point gives the medians on matched pairs from one of 12 benchmarks. Solid markers denote a complete candidate run. Open markers denote a measured stage or subtask. Local queues, failed requests and timeout waits are excluded from judgment time.</figcaption>
             </figure>
 
             <div class="prose">
@@ -245,7 +250,7 @@
 
             <figure class="blog-fig" id="fig-pareto">
               <div class="fig-frame" id="svg-pareto"></div>
-              <figcaption><strong>Figure 9. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across the core 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate), color-coded by closed-source (teal) vs. open-weight (amber). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated closed-source configurations.</figcaption>
+              <figcaption><strong>Figure 10. Accuracy vs. judgment latency Pareto frontier (initial timed 10-configuration cohort across the core 510 pairs).</strong> Reversed logarithmic x-axis (farther right is faster, higher is more accurate), color-coded by closed-source (teal) vs. open-weight (amber). Mean wall-clock time per pair includes archive retries and queueing; the green curve connects the three non-dominated closed-source configurations.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">
@@ -255,7 +260,7 @@
 
             <figure class="blog-fig" id="fig-calibration">
               <div class="fig-frame" id="svg-calibration"></div>
-              <figcaption><strong>Figure 10. Confidence calibration (6,919 answers) and 10-model voting consensus accuracy (465 non-tied pairs).</strong> Left: Observed accuracy vs. mean self-reported confidence per bin (bubble size scales with sample count; &ge;90% bin achieves 52.2% across 521 answers). Right: Accuracy of the top-voted option binned by vote share across the 10 models (45 tied pairs excluded). All 47 unanimous-agreement pairs were wrong; note that filtering out historically all-correct pairs during curation directly impacts the rightmost bin.</figcaption>
+              <figcaption><strong>Figure 11. Confidence calibration (6,919 answers) and 10-model voting consensus accuracy (465 non-tied pairs).</strong> Left: Observed accuracy vs. mean self-reported confidence per bin (bubble size scales with sample count; &ge;90% bin achieves 52.2% across 521 answers). Right: Accuracy of the top-voted option binned by vote share across the 10 models (45 tied pairs excluded). All 47 unanimous-agreement pairs were wrong; note that filtering out historically all-correct pairs during curation directly impacts the rightmost bin.</figcaption>
             </figure>
           </section>
 
@@ -278,7 +283,7 @@
 
               <figure class="blog-fig" id="fig-case1">
                 <div class="fig-frame" id="svg-case1"></div>
-                <figcaption><strong>Figure 11. Local improvements reversed by end-to-end costs (Candidate B relative to A).</strong> Four tasks using their native units (teal favors B; coral penalizes B). Across GPU kernels, continual code SFT, agentic RL, and reward modeling, models accurately identified the local improvement while underestimating the larger coral penalty.</figcaption>
+                <figcaption><strong>Figure 12. Local improvements reversed by end-to-end costs (Candidate B relative to A).</strong> Four tasks using their native units (teal favors B; coral penalizes B). Across GPU kernels, continual code SFT, agentic RL, and reward modeling, models accurately identified the local improvement while underestimating the larger coral penalty.</figcaption>
               </figure>
             </div>
 
@@ -293,7 +298,7 @@
 
               <figure class="blog-fig" id="fig-case2">
                 <div class="fig-frame" id="svg-case2"></div>
-                <figcaption><strong>Figure 12. Trace comparison on soft-material mechanics (tbsci6-mechanisms-03).</strong> By challenging the 50 labels both candidates agreed on against the 792 public stress-relaxation curves, GPT 6.1 Sol xhigh predicted Candidate A's exact 48/54 failure score without executing any code. (The sealed receipt confirms B passed without reporting B's exact item count.)</figcaption>
+                <figcaption><strong>Figure 13. Trace comparison on soft-material mechanics (tbsci6-mechanisms-03).</strong> By challenging the 50 labels both candidates agreed on against the 792 public stress-relaxation curves, GPT 6.1 Sol xhigh predicted Candidate A's exact 48/54 failure score without executing any code. (The sealed receipt confirms B passed without reporting B's exact item count.)</figcaption>
               </figure>
             </div>
 
@@ -308,7 +313,7 @@
 
               <figure class="blog-fig" id="fig-case3">
                 <div class="fig-frame" id="svg-case3"></div>
-                <figcaption><strong>Figure 13. Controlled 2×2 causal ablation across 100 packing instances (FINCH-025-AG1).</strong> Mean packing cost (lower is better) isolating geometric anchor reference vs. template scheduling. Holding scheduling fixed and switching geometry from i&minus;1 to partial i&minus;2/i&minus;3 adds 228.4k–237.9k in cost—roughly 10× the 20.0k–29.5k effect of template scheduling.</figcaption>
+                <figcaption><strong>Figure 14. Controlled 2×2 causal ablation across 100 packing instances (FINCH-025-AG1).</strong> Mean packing cost (lower is better) isolating geometric anchor reference vs. template scheduling. Holding scheduling fixed and switching geometry from i&minus;1 to partial i&minus;2/i&minus;3 adds 228.4k–237.9k in cost—roughly 10× the 20.0k–29.5k effect of template scheduling.</figcaption>
               </figure>
             </div>
           </section>
@@ -334,7 +339,7 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-tts"></div>
-              <figcaption><strong>Figure 14. End-to-end Test-Time Search gains across MLE Lite, FrontierOR, and KernelBench.</strong> <em>MLE Lite (12h):</em> Cumulative valid evaluation rate (51.0% &rarr; 83.0%) and 22-task equal-weighted best validation percentile (75.9 &rarr; 82.2) across 66 trajectories under identical 12-hour sandbox budgets. <em>FrontierOR &amp; KernelBench:</em> Single-round 4-choose-1 selection gains on 50 hard operations research tasks and 250 CUDA kernel tasks.</figcaption>
+              <figcaption><strong>Figure 15. End-to-end Test-Time Search gains across MLE Lite, FrontierOR, and KernelBench.</strong> <em>MLE Lite (12h):</em> Cumulative valid evaluation rate (51.0% &rarr; 83.0%) and 22-task equal-weighted best validation percentile (75.9 &rarr; 82.2) across 66 trajectories under identical 12-hour sandbox budgets. <em>FrontierOR &amp; KernelBench:</em> Single-round 4-choose-1 selection gains on 50 hard operations research tasks and 250 CUDA kernel tasks.</figcaption>
             </figure>
 
             <div class="prose" id="tts-or-kb">
