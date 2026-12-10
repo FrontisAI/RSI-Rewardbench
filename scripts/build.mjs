@@ -28,7 +28,7 @@ const caseTasks = cases.cases.map(study => {
     throw new Error(`Missing Golden2 task details for case ${study.pair_id}`);
   }
   return task;
-}).filter(task => !catalog.has(task.pair_id));
+});
 const caseModels = dataset.leaderboard
   .filter(row => cases.models.includes(row.model))
   .map(({ model, config_label }) => ({ model, config_label }));

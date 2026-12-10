@@ -5869,7 +5869,7 @@
     {
       "pair_id": "AP20-003",
       "bench": "AlgoPerf",
-      "title": "Time to the object-detection validation target",
+      "title": "Time to the OGBG graph-classification validation target",
       "stage": "Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.",
       "scope": "time_to_target",
       "experiment_seconds": 7751.932159304619,

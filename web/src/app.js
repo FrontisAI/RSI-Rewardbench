@@ -322,7 +322,7 @@
     $('#page-number').textContent = `PAGE ${state.page} / ${pages}`;
     $('#prev-page').disabled = state.page === 1;
     $('#next-page').disabled = state.page === pages;
-    $$('[data-task]').forEach(button => button.addEventListener('click', () => openTask(button.dataset.task)));
+    $$('[data-task]').forEach(button => button.addEventListener('click', () => openTask(tasks.get(button.dataset.task))));
   }
 
   ['task-search', 'mode-filter', 'bench-filter'].forEach(id =>
@@ -342,16 +342,15 @@
   $('#next-page').addEventListener('click', () => { state.page++; renderCatalog(); });
 
   /* Task Detail Modal */
-  function openTask(id) {
-    const task = tasks.get(id) || caseTasks.find(item => item.pair_id === id);
+  function openTask(task) {
     if (!task) return;
     const files = task.input_files || [];
     const sources = task.provenance?.source_files || [];
     $('#task-dialog-kicker').textContent = `AI4AI / ${task.pair_id} · ${task.bench.toUpperCase()}`;
     $('#task-dialog-content').innerHTML =
       `<div class="task-title"><span class="mode-badge">${escape(task.mode).toUpperCase()} / ${escape(task.bench)}</span><p class="task-id">${escape(task.pair_id)}</p><h2 id="task-dialog-title">${escape(task.title)}</h2></div>` +
-      (task.background ? `<div class="task-section"><h3>Background</h3>${paragraphs(task.background)}</div>` : '') +
       (task.task || task.question ? `<div class="task-section task-question"><h3>The question</h3>${paragraphs(task.task || task.question)}</div>` : '') +
+      (task.background ? `<div class="task-section"><h3>Background</h3>${paragraphs(task.background)}</div>` : '') +
       (task.candidates?.A && task.candidates?.B ? `<div class="task-candidates"><div><span class="tiny-label">CANDIDATE A</span>${paragraphs(task.candidates.A)}</div><div><span class="tiny-label">CANDIDATE B</span>${paragraphs(task.candidates.B)}</div></div>` : '') +
       (task.decision_rule ? `<div class="task-section"><h3>How to decide</h3>${paragraphs(task.decision_rule)}</div>` : '') +
       (task.conditions?.length ? `<div class="task-section"><h3>Conditions &amp; constraints</h3><ul>${task.conditions.map(condition => `<li>${escape(condition)}</li>`).join('')}</ul></div>` : '') +
@@ -420,7 +419,7 @@
       state.detail = button.dataset.detail;
       renderCase();
     }));
-    $('[data-open-case-task]').addEventListener('click', () => openTask(current.pair_id));
+    $('[data-open-case-task]').addEventListener('click', () => openTask(caseTasks.find(task => task.pair_id === current.pair_id)));
 
     if (state.detail === 'evidence') {
       $('#detail-content').innerHTML = current.evidence.map(item =>
