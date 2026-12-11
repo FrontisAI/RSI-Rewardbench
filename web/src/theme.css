@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AI4AI RewardBench — theme layer (loaded last on every page)
+   RSI-Rewardbench — theme layer (loaded last on every page)
    Light, editorial research-report styling. One accent colour, hairline
    rules, a compact type scale, tabular figures. No gradients or glows.
    ========================================================================== */
@@ -450,7 +450,6 @@ html { scroll-padding-top: 70px; }
 }
 
 @media (max-width: 680px) {
-  .wordmark-sub { display: none; }
   .nav-github { padding: 6px 10px; font-size: 13px; }
 
   /* Hero stats: tidy 2×2 grid */

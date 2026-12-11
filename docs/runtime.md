@@ -1,6 +1,6 @@
 # Real experiment time vs. judgment time
 
-Each benchmark point compares one candidate’s measured experiment time with the active time to judge the same pairs. For Gemini 4 Argon, GPT 6.2 Astra xhigh, Opus 5.5 high and GPT 6.1 Sol xhigh, the judgment clock adds the successful model calls and the tools used along the path to the scored response. [Interactive chart](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime)
+Each benchmark point compares one candidate’s measured experiment time with the active time to judge the same pairs. For Gemini 4 Argon, GPT 6.2 Astra xhigh, Opus 5.5 high and GPT 6.1 Sol xhigh, the judgment clock adds the successful model calls and the tools used along the path to the scored response. [Interactive chart](https://frontisai.github.io/RSI-Rewardbench/#runtime)
 
 The benchmark medians cover 12 sources, 44 distinct pairs and 375 judgments across the four displayed models. Gemini, Opus and Sol each have 112 judgments on 44 pairs. Astra has one judgment on each of 39 overlapping pairs. The downloadable data also includes the historical Terra cohort. The individual-task download includes additional matched candidate runs. [Benchmark medians](../data/public-runtime.csv) · [Individual task data](../data/public-runtime-tasks.json)
 

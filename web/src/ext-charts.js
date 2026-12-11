@@ -95,7 +95,7 @@
     const rowH = n >= 9 ? 31 : 35;
     const W = 920;
     const H = top + n * rowH + 46;
-    const svg = makeSvg(W, H, `Models on both boards: AI4AI RewardBench vs ${b.name} (${n} overlapping models)`);
+    const svg = makeSvg(W, H, `Models on both boards: RSI-Rewardbench vs ${b.name} (${n} overlapping models)`);
 
     // Header: benchmark title + correlation pill
     txt(svg, 20, 26, `${b.name}  (n = ${n} overlapping models)`, { display: true, size: 14.2, weight: 600, fill: C.ink });
@@ -119,7 +119,7 @@
     const xL = v => lx0 + (v / 74) * (lx1 - lx0);
     const xR = v => rx0 + (v / b.xlim) * (rx1 - rx0);
 
-    txt(svg, lx0, 64, 'AI4AI RewardBench (527 pairs, %)', { display: true, size: 12.6, weight: 600, fill: C.ink });
+    txt(svg, lx0, 64, 'RSI-Rewardbench (527 pairs, %)', { display: true, size: 12.6, weight: 600, fill: C.ink });
     txt(svg, rx0, 64, b.axis_label, { display: true, size: 12.6, weight: 600, fill: C.ink });
 
     // Vertical gridlines
@@ -152,7 +152,7 @@
       // Model label
       txt(g, lx0 - 14, cy + 4, m.name, { size: 12.8, weight: i === 0 ? 600 : 500, anchor: 'end', fill: C.ink });
 
-      // Left bar (AI4AI RewardBench)
+      // Left bar (RSI-Rewardbench)
       const lw = Math.max(4, xL(m.rb) - lx0);
       g.appendChild(el('rect', { x: lx0, y: cy - barH / 2, width: lw, height: barH, rx: 2.5, fill, class: 'a-x', style: `--i:${i}` }));
       txt(g, lx0 + lw - 7, cy + 4, m.rb.toFixed(1), { mono: true, size: 11.4, weight: 600, anchor: 'end', fill: '#ffffff' });
@@ -247,7 +247,7 @@
     txt(svg, 148, 22, 'Open-weight', { size: 12.0, fill: C.muted });
     svg.appendChild(el('line', { x1: 244, y1: 18, x2: 266, y2: 18, stroke: '#8f98a2', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
     txt(svg, 272, 22, 'OLS linear fit', { size: 12.0, fill: C.muted });
-    txt(svg, W - 20, 22, 'X-axis: AI4AI RewardBench (527 pairs, %)', { size: 11.8, anchor: 'end', fill: C.muted });
+    txt(svg, W - 20, 22, 'X-axis: RSI-Rewardbench (527 pairs, %)', { size: 11.8, anchor: 'end', fill: C.muted });
 
     const panels = [
       { bx: 18,  by: 38, bw: 432, bh: 268 },
@@ -291,7 +291,7 @@
       }
       svg.appendChild(el('line', { x1: gx0, y1: gy1, x2: gx1, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1 }));
       svg.appendChild(el('line', { x1: gx0, y1: gy0, x2: gx0, y2: gy1, stroke: '#d8d5cd', 'stroke-width': 1 }));
-      txt(svg, (gx0 + gx1) / 2, gy1 + 31, 'AI4AI RewardBench (%)', { size: 10.8, anchor: 'middle', fill: C.muted });
+      txt(svg, (gx0 + gx1) / 2, gy1 + 31, 'RSI-Rewardbench (%)', { size: 10.8, anchor: 'middle', fill: C.muted });
       txt(svg, bx + 15, (gy0 + gy1) / 2, b.metric, { size: 10.8, anchor: 'middle', fill: C.muted, transform: `rotate(-90, ${bx + 15}, ${(gy0 + gy1) / 2})` });
 
       // Regression line clamped inside plot box
@@ -324,7 +324,7 @@
         const px = xOf(m.rb), py = yOf(m.score);
         const col = m.openness === 'open' ? C.open : C.closed;
         const g = svg.appendChild(el('g', { class: 'a-pop', style: `--i:${mi}` }));
-        g.appendChild(el('title', {}, `${m.name}: RewardBench ${m.rb.toFixed(1)}% vs ${b.name} ${m.score.toFixed(1)}`));
+        g.appendChild(el('title', {}, `${m.name}: RSI-Rewardbench ${m.rb.toFixed(1)}% vs ${b.name} ${m.score.toFixed(1)}`));
         g.appendChild(el('circle', { cx: px, cy: py, r: 5, fill: col, stroke: '#ffffff', 'stroke-width': 1.5 }));
       });
     });
@@ -333,7 +333,7 @@
   }
 
   // =========================================================================
-  // 3. RUNTIME COMPARISON: AI4AI REWARDBENCH VS. 4 EXTERNAL BENCHMARKS
+  // 3. RUNTIME COMPARISON: RSI-Rewardbench VS. 4 EXTERNAL BENCHMARKS
   // =========================================================================
   function renderRuntimeComparison(containerId) {
     const ext = getExtData();
@@ -343,7 +343,7 @@
 
     const items = [
       {
-        name: 'AI4AI RewardBench',
+        name: 'RSI-Rewardbench',
         sub: `Median 17.9m (Pareto-3: ${rbP3.toFixed(1)}m) · 0 GPU-h`,
         hours: rbH,
         type: 'rb',
@@ -385,13 +385,13 @@
     ];
 
     const W = 920, top = 66, rowH = 54, H = top + items.length * rowH + 46;
-    const svg = makeSvg(W, H, 'Per-task wall-clock runtime comparison between AI4AI RewardBench and four major AI4AI execution benchmarks');
+    const svg = makeSvg(W, H, 'Per-task wall-clock runtime comparison between RSI-Rewardbench and four major AI4AI execution benchmarks');
 
     // Title & legend
-    txt(svg, 20, 24, 'Per-task wall-clock time: AI4AI RewardBench vs. live AI4AI execution benchmarks', { display: true, size: 13.8, weight: 600, fill: C.ink });
+    txt(svg, 20, 24, 'Per-task wall-clock time: RSI-Rewardbench vs. live AI4AI execution benchmarks', { display: true, size: 13.8, weight: 600, fill: C.ink });
 
     svg.appendChild(el('rect', { x: 20, y: 36, width: 14, height: 8, rx: 2, fill: C.closedTop }));
-    txt(svg, 40, 44, 'AI4AI RewardBench (0 GPU-h)', { size: 11.8, fill: C.muted });
+    txt(svg, 40, 44, 'RSI-Rewardbench (0 GPU-h)', { size: 11.8, fill: C.muted });
     svg.appendChild(el('rect', { x: 224, y: 36, width: 14, height: 8, rx: 2, fill: '#c8553d' }));
     txt(svg, 244, 44, 'Measured mean runtime', { size: 11.8, fill: C.muted });
     svg.appendChild(el('rect', { x: 396, y: 36, width: 14, height: 8, rx: 2, fill: '#f7e4de', stroke: '#c8553d', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }));
@@ -460,7 +460,7 @@
       });
     });
 
-    txt(svg, 20, H - 8, 'Ratios compare per-task time (measured mean or official limit) vs. AI4AI RewardBench\'s 17.9m median (15.4m Pareto-3 yields 10.5×–32.8×).', { size: 10.9, fill: C.muted });
+    txt(svg, 20, H - 8, 'Ratios compare per-task time (measured mean or official limit) vs. RSI-Rewardbench\'s 17.9m median (15.4m Pareto-3 yields 10.5×–32.8×).', { size: 10.9, fill: C.muted });
     mount(containerId, svg);
   }
 

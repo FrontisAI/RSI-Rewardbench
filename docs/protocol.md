@@ -1,10 +1,10 @@
-# AI4AI RewardBench evaluation protocol
+# RSI-Rewardbench evaluation protocol
 
 The current leaderboard uses 510 common pairs, 91 from Golden2 and 419 from Golden3. Golden2 uses three scheduled repeats per model and Golden3 one. Each scored pair has equal weight. The Claude Sonnet refusal on Golden2 AAB15-P016 is handled by averaging its two scored answers. The ten displayed configurations have 6,919 scored answers. Source and category breakdowns use the same estimator within each selected subset.
 
 ## Archived 135-pair protocol
 
-AI4AI RewardBench v0.1 evaluates judgments about competing AI research and engineering solutions under a stated task, resource budget, and decision rule. A judge inspects public evidence for candidates A and B and predicts A, B, or tie. It does not generate a new candidate solution or run the candidates.
+RSI-Rewardbench v0.1 evaluates judgments about competing AI research and engineering solutions under a stated task, resource budget, and decision rule. A judge inspects public evidence for candidates A and B and predicts A, B, or tie. It does not generate a new candidate solution or run the candidates.
 
 The frozen development collection contains **135 pairs from 17 source benchmarks: 105 Agent tasks and 30 Reasoning tasks**. The current results update, dated 12 November 2026, displays **11 model configurations**. Additional tasks and broader domain coverage are planned for future versions and are not included in the current denominator.
 

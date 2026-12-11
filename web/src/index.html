@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="AI4AI RewardBench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 527 pairs from 31 benchmarks, 14 model configurations.">
-  <meta property="og:title" content="AI4AI RewardBench">
+  <meta name="description" content="RSI-Rewardbench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 527 pairs from 31 benchmarks, 14 model configurations.">
+  <meta property="og:title" content="RSI-Rewardbench">
   <meta property="og:description" content="Can a model tell which candidate solution will win before it runs? 527 pairs from 31 AI-for-AI benchmarks, 14 model configurations, scored against measured results.">
-  <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
-  <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench-v2/">
+  <meta property="og:url" content="https://frontisai.github.io/RSI-Rewardbench/">
+  <link rel="canonical" href="https://frontisai.github.io/RSI-Rewardbench/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/og-image.png">
+  <meta property="og:image" content="https://frontisai.github.io/RSI-Rewardbench/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/og-image.png">
+  <meta name="twitter:image" content="https://frontisai.github.io/RSI-Rewardbench/og-image.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
-  <title>AI4AI RewardBench</title>
+  <title>RSI-Rewardbench</title>
   <style>/* INLINE_STYLES */</style>
 </head>
 <body>
@@ -28,11 +28,11 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="header">
-    <a class="wordmark" href="#" aria-label="AI4AI RewardBench home">
+    <a class="wordmark" href="#" aria-label="RSI-Rewardbench home">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/>
       </svg>
-      <span>AI4AI<span class="wordmark-sub"> / RewardBench</span></span>
+      <span>RSI<span class="wordmark-sub">-Rewardbench</span></span>
     </a>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="#leaderboard" data-nav="leaderboard">Leaderboard</a>
@@ -42,7 +42,7 @@
       <a href="#explorer" data-nav="explorer">Cases</a>
       <a href="blog/">Blog</a>
     </nav>
-    <a class="nav-github" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">
+    <a class="nav-github" href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">
       <span>GitHub</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
@@ -59,11 +59,11 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <i class="node pulse" aria-hidden="true"></i>
-            <span>AI4AI REWARDBENCH</span>
+            <span>RSI-Rewardbench</span>
             <span class="version-pill">527-PAIR RELEASE</span>
           </div>
           <h1>Can a model judge AI research before it runs?</h1>
-          <p class="hero-lead">AI4AI RewardBench gives a model two candidate solutions to the same research task and asks which will perform better. It cannot run either one. Its answer is scored against the result measured in the sandbox.</p>
+          <p class="hero-lead">RSI-Rewardbench gives a model two candidate solutions to the same research task and asks which will perform better. It cannot run either one. Its answer is scored against the result measured in the sandbox.</p>
           <p class="hero-description">The 527 pairs come from real agent runs on 31 public AI-for-AI benchmarks, covering kernel optimization, ML engineering, model training and mathematical optimization. Each pair includes the task, its resource budget and the research state at the time.</p>
           <div class="hero-actions">
             <a href="#leaderboard" class="button primary">
@@ -481,7 +481,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a href="#top" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>AI4AI RewardBench</span></a>
+        <a href="#top" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>RSI-Rewardbench</span></a>
         <p>527 official pairs across 31 benchmarks.</p>
       </div>
       <nav class="footer-col" aria-label="Project">
@@ -500,7 +500,7 @@
       </nav>
       <nav class="footer-col" aria-label="Code">
         <p class="footer-h">Code</p>
-        <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href="protocol.md">Protocol notes</a>
       </nav>
     </div>
@@ -512,7 +512,7 @@
 
   <dialog id="task-dialog" class="task-dialog" aria-labelledby="task-dialog-title">
     <div class="task-dialog-bar">
-      <span id="task-dialog-kicker">AI4AI / TASK DETAILS</span>
+      <span id="task-dialog-kicker">RSI-Rewardbench / TASK DETAILS</span>
       <button type="button" id="close-task" aria-label="Close task details">Close <span aria-hidden="true">×</span></button>
     </div>
     <div id="task-dialog-content"></div>

@@ -214,7 +214,7 @@
       yMin: 0, yMax: 55, ticks: [0, 12, 24, 36, 48],
       fmt: v => (v === 0 ? '0' : `${v}h`),
       refY: 0.25,
-      refText: 'AI4AI RewardBench (~15m)',
+      refText: 'RSI-Rewardbench (~15m)',
       curvePts: [[2023.45, 0.1], [2024.0, 1.2], [2024.6, 4.5], [2025.2, 10.5], [2025.8, 18.5], [2026.4, 30], [2026.95, 48]],
       heroes: new Set(['deeprsi', 'frontierai4s', 'bixbench3', 'mlebench', 'naturebench']),
       labels: {
@@ -335,7 +335,7 @@
     svg.appendChild(el('path', { class: 'a-fade', style: '--i:6', d: `${curveD} L ${coords[coords.length - 1][0].toFixed(1)} ${gy1} L ${coords[0][0].toFixed(1)} ${gy1} Z`, fill: `url(#tg-${tab})` }));
     svg.appendChild(el('path', { class: 'a-draw', pathLength: 1, d: curveD, fill: 'none', stroke: C.coral, 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: 0.85 }));
 
-    // RewardBench ~15m floor line
+    // RSI-Rewardbench ~15m floor line
     if (spec.refY) {
       const ry = yOf(spec.refY);
       svg.appendChild(el('line', { x1: gx0, y1: ry, x2: gx1, y2: ry, stroke: C.emerald, 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }));
@@ -409,7 +409,7 @@
       </defs>
       <rect width="1160" height="354" fill="#ffffff" />
       <text x="24" y="38" font-size="21" font-weight="600" fill="#181b1f" letter-spacing="-0.02em" font-family="${FONT.display}">From Public Trajectories to Golden Pairs</text>
-      <text x="1136" y="36" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="0.09em" fill="#7a828c" font-family="${FONT.mono}">AI4AI REWARDBENCH</text>
+      <text x="1136" y="36" text-anchor="end" font-size="11.5" font-weight="600" letter-spacing="0.09em" fill="#7a828c" font-family="${FONT.mono}">RSI-Rewardbench</text>
       <line x1="24" y1="56" x2="1136" y2="56" stroke="#eceae4" stroke-width="1" />
 
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">

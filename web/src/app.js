@@ -238,7 +238,7 @@
       row.rank, row.id, row.name, row.openness || 'closed', categoryName(), state.mode, boardForSelection().pairs, row.accuracy, row.valid, row.planned
     ]);
     const csv = [header, ...rows].map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\r\n');
-    download(`ai4ai-rewardbench-${release.pair_count}-${state.category}-${state.mode}.csv`, csv, 'text/csv;charset=utf-8');
+    download(`RSI-Rewardbench-${release.pair_count}-${state.category}-${state.mode}.csv`, csv, 'text/csv;charset=utf-8');
   });
 
   /* Section 04: the scored collection grouped by technical category. */
@@ -346,7 +346,7 @@
     if (!task) return;
     const files = task.input_files || [];
     const sources = task.provenance?.source_files || [];
-    $('#task-dialog-kicker').textContent = `AI4AI / ${task.pair_id} · ${task.bench.toUpperCase()}`;
+    $('#task-dialog-kicker').textContent = `RSI-Rewardbench / ${task.pair_id} · ${task.bench.toUpperCase()}`;
     $('#task-dialog-content').innerHTML =
       `<div class="task-title"><span class="mode-badge">${escape(task.mode).toUpperCase()} / ${escape(task.bench)}</span><p class="task-id">${escape(task.pair_id)}</p><h2 id="task-dialog-title">${escape(task.title)}</h2></div>` +
       (task.task || task.question ? `<div class="task-section task-question"><h3>The question</h3>${paragraphs(task.task || task.question)}</div>` : '') +

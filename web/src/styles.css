@@ -2861,7 +2861,6 @@ footer .footer-main {
   .header { height: 64px; padding: 0 18px; }
   .header nav { display: none; }
   .wordmark { font-size: 17px; }
-  .wordmark-sub { display: none; }
   .nav-github { padding: 6px 11px; font-size: 13px; }
   .hero-main { padding-top: 44px; padding-bottom: 40px; }
   h1 { font-size: clamp(42px, 11vw, 60px); }

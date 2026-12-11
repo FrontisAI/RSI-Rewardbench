@@ -1,8 +1,8 @@
 # Homepage design references
 
-Official project pages were reviewed on 11 November 2026. These are information-architecture references; the AI4AI visual system follows FRONTIS VI and uses its own content and components.
+Official project pages were reviewed on 11 November 2026. These are information-architecture references; the RSI-Rewardbench visual system follows FRONTIS VI and uses its own content and components.
 
-| Reference | Observed pattern | Application in AI4AI v0.1 |
+| Reference | Observed pattern | Application in RSI-Rewardbench v0.1 |
 | --- | --- | --- |
 | [SWE-bench](https://www.swebench.com/) | Dataset tabs, a defined primary metric, a compact leaderboard, and links to detailed results | Keep All / Agent / Reasoning views close to the leaderboard. Show the denominator and score definition beside results. |
 | [Terminal-Bench](https://www.tbench.ai/) | Short mission statement, direct task access, and rank / model / agent / score / cost / token columns | Give visitors a clear path from the premise to results and concrete tasks. Keep resource usage visible without overwhelming the main table. |

@@ -4,23 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfaf6">
-  <meta name="description" content="AI4AI RewardBench technical blog: measuring frontier AI research intuition across 527 expert-verified pairs, 31 source benchmarks, 14 configurations, external benchmark correlations, and live test-time search.">
-  <meta property="og:title" content="AI4AI RewardBench: How Strong Is Frontier AI's Research Intuition?">
+  <meta name="description" content="RSI-Rewardbench technical blog: measuring frontier AI research intuition across 527 expert-verified pairs, 31 source benchmarks, 14 configurations, external benchmark correlations, and live test-time search.">
+  <meta property="og:title" content="RSI-Rewardbench: How Strong Is Frontier AI's Research Intuition?">
   <meta property="og:description" content="Can frontier models tell which candidate algorithm is worth running before spending GPU hours? Results across 527 pairs, correlations with live AI4AI benchmarks, three deep trace case studies, and end-to-end TTS.">
-  <meta property="og:url" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/blog/">
-  <link rel="canonical" href="https://fuyu12345.github.io/ai4ai-rewardbench-v2/blog/">
+  <meta property="og:url" content="https://frontisai.github.io/RSI-Rewardbench/blog/">
+  <link rel="canonical" href="https://frontisai.github.io/RSI-Rewardbench/blog/">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/og-image.png">
+  <meta property="og:image" content="https://frontisai.github.io/RSI-Rewardbench/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://fuyu12345.github.io/ai4ai-rewardbench-v2/og-image.png">
+  <meta name="twitter:image" content="https://frontisai.github.io/RSI-Rewardbench/og-image.png">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <title>AI4AI RewardBench: How Strong Is Frontier AI's Research Intuition?</title>
+  <title>RSI-Rewardbench: How Strong Is Frontier AI's Research Intuition?</title>
   <style>/* INLINE_STYLES */</style>
 </head>
 <body class="blog-body">
@@ -28,11 +28,11 @@
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   <header class="header">
-    <a class="wordmark" href="../" aria-label="AI4AI RewardBench home">
+    <a class="wordmark" href="../" aria-label="RSI-Rewardbench home">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/>
       </svg>
-      <span>AI4AI<span class="wordmark-sub"> / RewardBench</span></span>
+      <span>RSI<span class="wordmark-sub">-Rewardbench</span></span>
     </a>
     <nav id="site-nav" aria-label="Main navigation">
       <a href="../#leaderboard">Leaderboard</a>
@@ -43,7 +43,7 @@
       <a href="../#explorer">Cases</a>
       <a href="./" class="is-current" aria-current="page">Blog</a>
     </nav>
-    <a class="nav-github" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">
+    <a class="nav-github" href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">
       <span>GitHub</span>
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
@@ -58,7 +58,7 @@
         <aside class="blog-toc" aria-label="Table of contents">
           <button type="button" class="toc-title" aria-expanded="false" aria-controls="toc-list">Contents <span class="toc-chevron" aria-hidden="true"></span></button>
           <ol id="toc-list">
-            <li><a href="#why">1. Why RewardBench?</a></li>
+            <li><a href="#why">1. Why RSI-Rewardbench?</a></li>
             <li><a href="#why-cost" class="toc-sub">Escalating sandbox cost</a></li>
             <li><a href="#why-gap" class="toc-sub">The intuition gap</a></li>
             <li><a href="#construction">2. Benchmark Construction</a></li>
@@ -86,11 +86,11 @@
         <article class="blog-article">
           <header class="post-head" id="top">
             <p class="post-date">527-pair release · Research Blog</p>
-            <h1>AI4AI RewardBench: How Strong Is Frontier AI's Research Intuition?</h1>
+            <h1>RSI-Rewardbench: How Strong Is Frontier AI's Research Intuition?</h1>
             <p class="post-sub">Scientific progress depends on replacing expensive physical trial-and-error with cheap, accurate hypothesis filtering. Across 527 expert-verified pairs drawn from 31 public AI-for-AI benchmarks, we ask a simple question: before spending a single GPU hour, can frontier models tell which candidate algorithm is actually worth running?</p>
             <div class="post-links">
               <a href="../#leaderboard">Leaderboard</a>
-              <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">Code</a>
+              <a href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">Code</a>
               <a href="../#explorer">Case explorer</a>
             </div>
           </header>
@@ -109,7 +109,7 @@
           <!-- SECTION 1 -->
           <section class="blog-section" id="why">
             <div class="prose">
-              <h2>Why We Need AI4AI RewardBench</h2>
+              <h2>Why We Need RSI-Rewardbench</h2>
               <p>In automated research and recursive self-improvement, an Agent can write dozens of plausible candidate algorithms in a few minutes. Checking which of those ideas actually works in a real sandbox is a completely different story. As frontier scientific tasks grow increasingly expensive, the defining bottleneck under finite evaluation budgets is directing real compute toward the ideas that genuinely merit it—rather than burning scarce GPU-hours on blind trial-and-error.</p>
             </div>
 
@@ -128,7 +128,7 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-trends"></div>
-              <figcaption><strong>Figure 1. Escalating cost of AI4AI / RSI evaluation (2023–2026).</strong> Twenty-one execution benchmarks plotted on linear vertical axes across per-task time horizon (compared against ~15m pre-execution judgment on AI4AI RewardBench), H100-equivalent GPU-hours (normalized via A10 &approx; 0.15, V100 &approx; 0.12, A100 &approx; 0.35, H200 &approx; 1.2, B300 &approx; 2.5), and required dataset / container storage.</figcaption>
+              <figcaption><strong>Figure 1. Escalating cost of AI4AI / RSI evaluation (2023–2026).</strong> Twenty-one execution benchmarks plotted on linear vertical axes across per-task time horizon (compared against ~15m pre-execution judgment on RSI-Rewardbench), H100-equivalent GPU-hours (normalized via A10 &approx; 0.15, V100 &approx; 0.12, A100 &approx; 0.35, H200 &approx; 1.2, B300 &approx; 2.5), and required dataset / container storage.</figcaption>
             </figure>
 
             <div class="prose">
@@ -139,7 +139,7 @@
               <h3>Frontier models still lack reliable research intuition</h3>
               <p>It is easy to assume that models capable of writing CUDA kernels and competition pipelines naturally know which algorithmic change will pay off. In practice, most still perform close to random guessing. Across our 527-pair benchmark (where random A/B choice sits at 43.9%), twelve of fourteen evaluated configurations fall below 50% in multi-file Agent workspaces, and nine sit below 45% overall. Confidence offers little protection: across the 521 responses in our initial 10-model calibration study where models reported at least 90% confidence, actual accuracy was just 52.2%.</p>
               <p>Even top flagship models exhibit high variance across repeated trials on the same pair, and sheer model scale does not guarantee better judgment. In our live KernelBench 4-choose-1 test across 250 CUDA problems, lightweight DeepSeek v4.1 Flash outperformed flagship GPT 6.1 Sol on both correctness (58.0% vs. 55.2%) and 2× speedup rate (19.6% vs. 16.0%). In the initial 10-configuration cohort, nine of ten configurations missed a post-training self-improvement pair while only hy4 got it right, and across 47 pairs—spanning diffusion fine-tuning, continual code fine-tuning, and agentic RL—all ten configurations unanimously chose the losing candidate.</p>
-              <p>What makes these failures striking is that models rarely misread the code. In a diffusion fine-tuning comparison, models calculated candidate B's exact 2.14× training throughput gain yet voted 30/30 wrong by missing the resulting drop in final image aesthetics. On a GPU kernel optimization pair, 28 of 30 votes correctly derived a 60 &mu;s kernel saving while overlooking a 2,265 &mu;s synchronization stall. On a cross-domain drug-response transfer problem, 28 of 30 votes invoked textbook <em>n &lt; p</em> dimensionality reduction to back an unsupervised autoencoder that collapsed to near-random AUROC (0.4938). Measuring and diagnosing this gap is why we built AI4AI RewardBench.</p>
+              <p>What makes these failures striking is that models rarely misread the code. In a diffusion fine-tuning comparison, models calculated candidate B's exact 2.14× training throughput gain yet voted 30/30 wrong by missing the resulting drop in final image aesthetics. On a GPU kernel optimization pair, 28 of 30 votes correctly derived a 60 &mu;s kernel saving while overlooking a 2,265 &mu;s synchronization stall. On a cross-domain drug-response transfer problem, 28 of 30 votes invoked textbook <em>n &lt; p</em> dimensionality reduction to back an unsupervised autoencoder that collapsed to near-random AUROC (0.4938). Measuring and diagnosing this gap is why we built RSI-Rewardbench.</p>
             </div>
           </section>
 
@@ -201,8 +201,8 @@
 
             <div class="prose" id="finding-ext">
               <h3>Strong alignment with live AI4AI execution benchmarks—at a fraction of the time</h3>
-              <p>A central test of an execution-free benchmark is whether its rankings actually track how models perform on expensive, end-to-end AI4AI execution benchmarks. Comparing our 527-pair leaderboard against four live December 2026 official leaderboards strictly on their overlapping models shows strong rank and score alignment. On <strong>Terminal-Bench Science 0.1</strong> (9 overlapping models), AI4AI RewardBench reaches Spearman <strong>&rho; = 0.917</strong> (p = 5.1×10<sup>&minus;4</sup>) and Pearson <strong>r = 0.890</strong>, matching the top five closed-source models in exact rank order. On <strong>FrontierCS 2</strong> (11 overlapping models), pass rates track with Spearman <strong>&rho; = 0.860</strong> (p = 6.8×10<sup>&minus;4</sup>) and Pearson <strong>r = 0.835</strong>, with GPT 6.2 Astra first and flash-tier open models at the tail on both boards.</p>
-              <p>On the two smaller-overlap GPU research benchmarks—<strong>PostTrainBench v1.2</strong> (n = 5, Pearson <strong>r = 0.877</strong>, &rho; = 0.600) and <strong>FrontierRSI</strong> (n = 6, Pearson <strong>r = 0.650</strong>, &rho; = 0.543)—AI4AI RewardBench cleanly separates the closed-source top tier from open-weight challengers while surfacing an instructive scaffold effect: Claude Opus 5.5 high ranks first on live GPU execution under Claude Code max (30.2% on FrontierRSI, 43.80 on PostTrainBench) whereas GPT 6.2 Astra leads execution-free judgment (60.53%).</p>
+              <p>A central test of an execution-free benchmark is whether its rankings actually track how models perform on expensive, end-to-end AI4AI execution benchmarks. Comparing our 527-pair leaderboard against four live December 2026 official leaderboards strictly on their overlapping models shows strong rank and score alignment. On <strong>Terminal-Bench Science 0.1</strong> (9 overlapping models), RSI-Rewardbench reaches Spearman <strong>&rho; = 0.917</strong> (p = 5.1×10<sup>&minus;4</sup>) and Pearson <strong>r = 0.890</strong>, matching the top five closed-source models in exact rank order. On <strong>FrontierCS 2</strong> (11 overlapping models), pass rates track with Spearman <strong>&rho; = 0.860</strong> (p = 6.8×10<sup>&minus;4</sup>) and Pearson <strong>r = 0.835</strong>, with GPT 6.2 Astra first and flash-tier open models at the tail on both boards.</p>
+              <p>On the two smaller-overlap GPU research benchmarks—<strong>PostTrainBench v1.2</strong> (n = 5, Pearson <strong>r = 0.877</strong>, &rho; = 0.600) and <strong>FrontierRSI</strong> (n = 6, Pearson <strong>r = 0.650</strong>, &rho; = 0.543)—RSI-Rewardbench cleanly separates the closed-source top tier from open-weight challengers while surfacing an instructive scaffold effect: Claude Opus 5.5 high ranks first on live GPU execution under Claude Code max (30.2% on FrontierRSI, 43.80 on PostTrainBench) whereas GPT 6.2 Astra leads execution-free judgment (60.53%).</p>
             </div>
 
             <figure class="blog-fig" id="fig-ext-bars">
@@ -215,21 +215,21 @@
                 </div>
               </div>
               <div class="fig-frame" id="svg-ext-bars"></div>
-              <figcaption><strong>Figure 6. Models on both boards: side-by-side ranking and score comparison against four live AI4AI benchmarks.</strong> Restricted strictly to overlapping models and ordered by AI4AI RewardBench 527-pair accuracy. Bars are color-coded by closed-source (teal) vs. open-weight (amber); teal #rank labels on the right indicate exact within-overlap rank matches. Official snapshots retrieved December 8, 2026.</figcaption>
+              <figcaption><strong>Figure 6. Models on both boards: side-by-side ranking and score comparison against four live AI4AI benchmarks.</strong> Restricted strictly to overlapping models and ordered by RSI-Rewardbench 527-pair accuracy. Bars are color-coded by closed-source (teal) vs. open-weight (amber); teal #rank labels on the right indicate exact within-overlap rank matches. Official snapshots retrieved December 8, 2026.</figcaption>
             </figure>
 
             <figure class="blog-fig" id="fig-ext-scatter">
               <div class="fig-frame" id="svg-ext-scatter"></div>
-              <figcaption><strong>Figure 7. Score correlation scatter plots with OLS linear fits across four live AI4AI benchmarks.</strong> Each point represents an overlapping model evaluated on both execution-free AI4AI RewardBench (527 pairs) and a full-sandbox AI4AI benchmark, reporting Spearman &rho;, Pearson r, and Kendall &tau;.</figcaption>
+              <figcaption><strong>Figure 7. Score correlation scatter plots with OLS linear fits across four live AI4AI benchmarks.</strong> Each point represents an overlapping model evaluated on both execution-free RSI-Rewardbench (527 pairs) and a full-sandbox AI4AI benchmark, reporting Spearman &rho;, Pearson r, and Kendall &tau;.</figcaption>
             </figure>
 
             <div class="prose">
-              <p>What makes this alignment practically decisive is the gap in evaluation cost. In the earlier 510-pair, 10-configuration wall-clock study, AI4AI RewardBench recorded a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across that study’s three frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (10.9 hours per avg@4 task; 425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
+              <p>What makes this alignment practically decisive is the gap in evaluation cost. In the earlier 510-pair, 10-configuration wall-clock study, RSI-Rewardbench recorded a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across that study’s three frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (10.9 hours per avg@4 task; 425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
             </div>
 
             <figure class="blog-fig" id="fig-ext-runtime">
               <div class="fig-frame" id="svg-ext-runtime"></div>
-              <figcaption><strong>Figure 8. Per-task wall-clock runtime comparison: AI4AI RewardBench vs. live AI4AI execution benchmarks.</strong> Solid bars denote officially published measured mean runtimes (AI4AI RewardBench timed median 17.9m; FrontierRSI 4,105 agent-hours / 1,512 trials = 2.71h/trial; PostTrainBench v1.2 measured H100 mean 8.45h across 26 models). Dashed outlined bars denote official per-task execution budgets where per-run wall clocks are not publicly aggregated (FrontierCS 2 5.0h default limit; Terminal-Bench Science 0.1 28,800s Harbor timeout).</figcaption>
+              <figcaption><strong>Figure 8. Per-task wall-clock runtime comparison: RSI-Rewardbench vs. live AI4AI execution benchmarks.</strong> Solid bars denote officially published measured mean runtimes (RSI-Rewardbench timed median 17.9m; FrontierRSI 4,105 agent-hours / 1,512 trials = 2.71h/trial; PostTrainBench v1.2 measured H100 mean 8.45h across 26 models). Dashed outlined bars denote official per-task execution budgets where per-run wall clocks are not publicly aggregated (FrontierCS 2 5.0h default limit; Terminal-Bench Science 0.1 28,800s Harbor timeout).</figcaption>
             </figure>
 
             <div class="prose" id="finding-3">
@@ -243,7 +243,7 @@
             </figure>
 
             <div class="prose">
-              <p>This asymmetry is the core reason AI4AI RewardBench exists. When a real experiment consumes hours or days of GPU time while pre-execution screening takes minutes, an automated research loop does not need a perfect oracle to see real leverage: every point of accuracy gained in those few minutes preempts dead-end runs and multiplies how many promising ideas a fixed compute budget can test.</p>
+              <p>This asymmetry is the core reason RSI-Rewardbench exists. When a real experiment consumes hours or days of GPU time while pre-execution screening takes minutes, an automated research loop does not need a perfect oracle to see real leverage: every point of accuracy gained in those few minutes preempts dead-end runs and multiplies how many promising ideas a fixed compute budget can test.</p>
               <p>Two of the 14 configurations lie on the accuracy–speed frontier. GPT 6.1 Terra default was the fastest, averaging <strong>28.2 seconds</strong> per pair at <strong>48.96%</strong> accuracy. GPT 6.2 Astra xhigh had the highest accuracy, <strong>60.53%</strong>, at <strong>90.5 seconds</strong> per pair. Each of the other 12 configurations took longer on average than Astra and scored lower.</p>
               <p>For hy4, successful API calls took 10.88 minutes per pair and tools took 1.36 minutes. Its 12.24-minute average excludes a further 22.31 minutes spent waiting for those calls to be sent. GLM 5.3 Flash averaged 19.25 minutes per pair, including 16.75 minutes for API calls and 2.50 minutes for tools.</p>
             </div>
@@ -277,7 +277,7 @@
           <section class="blog-section" id="cases">
             <div class="prose">
               <h2>Three Traces That Expose Where Research Intuition Works—and Where It Breaks</h2>
-              <p>Leaderboard accuracy tells us how often models pick the right branch; reading their full reasoning and tool traces tells us why. From our audit of 27 representative pairs, three cases capture the essence of what AI4AI RewardBench measures: a local-versus-global accounting failure, our strongest positive demonstration of active falsification, and a controlled 2×2 causal ablation.</p>
+              <p>Leaderboard accuracy tells us how often models pick the right branch; reading their full reasoning and tool traces tells us why. From our audit of 27 representative pairs, three cases capture the essence of what RSI-Rewardbench measures: a local-versus-global accounting failure, our strongest positive demonstration of active falsification, and a controlled 2×2 causal ablation.</p>
             </div>
 
             <!-- CASE 1 -->
@@ -372,8 +372,8 @@
             <div class="prose">
               <h2>Toward Dependable Research Intuition</h2>
               <p>Generating code is only half of automated scientific discovery. Knowing which candidate hypothesis deserves scarce GPU hours—and spotting silent tensor broadcasts, system-level synchronization bottlenecks, and unverified assumptions before execution—is what determines whether self-improving AI can scale.</p>
-              <p>AI4AI RewardBench provides an open, evidence-grounded benchmark to track that capability. Even at 55%–61% accuracy, plugging Preference Models into live test-time search already produces tangible gains across ML engineering, operations research, and GPU kernels. Closing the remaining gap—especially in multi-file Agent workspaces, training-dynamics prediction, and end-to-end performance accounting—is the next frontier for autonomous research.</p>
-              <p>The full leaderboard, domain breakdowns, and interactive case explorer are on the <a class="inline-link" href="../">project homepage</a>. The source code is on <a class="inline-link" href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">GitHub</a>.</p>
+              <p>RSI-Rewardbench provides an open, evidence-grounded benchmark to track that capability. Even at 55%–61% accuracy, plugging Preference Models into live test-time search already produces tangible gains across ML engineering, operations research, and GPU kernels. Closing the remaining gap—especially in multi-file Agent workspaces, training-dynamics prediction, and end-to-end performance accounting—is the next frontier for autonomous research.</p>
+              <p>The full leaderboard, domain breakdowns, and interactive case explorer are on the <a class="inline-link" href="../">project homepage</a>. The source code is on <a class="inline-link" href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">GitHub</a>.</p>
             </div>
           </section>
         </article>
@@ -384,7 +384,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a href="../" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>AI4AI RewardBench</span></a>
+        <a href="../" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>RSI-Rewardbench</span></a>
         <p>527 pairs from 31 AI-for-AI benchmarks, scored against measured results.</p>
       </div>
       <nav class="footer-col" aria-label="Project">
@@ -402,7 +402,7 @@
       </nav>
       <nav class="footer-col" aria-label="Code">
         <p class="footer-h">Code</p>
-        <a href="https://github.com/fuyu12345/ai4ai-rewardbench-v2" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href="../protocol.md">Protocol notes</a>
       </nav>
     </div>

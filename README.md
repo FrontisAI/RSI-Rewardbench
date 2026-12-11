@@ -1,10 +1,10 @@
-# AI4AI RewardBench
+# RSI-Rewardbench
 
-AI4AI RewardBench evaluates whether a model can judge competing algorithmic solutions under a task's conditions, resource constraints, and comparison rule.
+RSI-Rewardbench evaluates whether a model can judge competing algorithmic solutions under a task's conditions, resource constraints, and comparison rule.
 
-[Homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/) · [Repository](https://github.com/fuyu12345/ai4ai-rewardbench-v2) · [Evaluation protocol](docs/protocol.md) · [Data notes](data/README.md)
+[Homepage](https://frontisai.github.io/RSI-Rewardbench/) · [Repository](https://github.com/FrontisAI/RSI-Rewardbench) · [Evaluation protocol](docs/protocol.md) · [Data notes](data/README.md)
 
-The leaderboard covers 527 pairs from 31 source benchmarks. Fourteen configurations contributed 9,015 scored responses across 9,016 scheduled answers. The [task catalog](data/public-tasks-527.json) covers all 527 pairs. The [case explorer](data/public-cases.json) shows how five models judged examples from AABench, KernelBench and nanoGPT in the earlier Golden2 study.
+The leaderboard covers 527 pairs from 31 source benchmarks. Fourteen configurations contributed 9,015 scored responses across 9,016 scheduled answers. The [task catalog](data/public-tasks-527.json) covers all 527 pairs. The [case explorer](data/public-cases.json) shows how five models judged examples from AI4AIbench, KernelBench and nanoGPT in the earlier Golden2 study.
 
 | Category | Pairs |
 | --- | ---: |
@@ -25,7 +25,7 @@ The chart compares the recorded duration of one candidate’s experiment or eval
 
 On the WMT translation task AP20-009, candidates averaged 12.34 hours to reach the validation target. Active judgment time was 2 min 56 s for Astra, 3 min 3 s for Sol, 14 min 20 s for Opus and 20 min 29 s for Gemini. The individual-task download covers 250 pairs from 19 benchmarks. [Individual task data](data/public-runtime-tasks.json)
 
-[Switch models on the homepage](https://fuyu12345.github.io/ai4ai-rewardbench-v2/#runtime) · [Sample sizes, clock definitions and single-pair results](docs/runtime.md) · [Download the benchmark medians](data/public-runtime.csv) · [Per-judgment timing records](data/public-runtime-request-times.csv)
+[Switch models on the homepage](https://frontisai.github.io/RSI-Rewardbench/#runtime) · [Sample sizes, clock definitions and single-pair results](docs/runtime.md) · [Download the benchmark medians](data/public-runtime.csv) · [Per-judgment timing records](data/public-runtime-request-times.csv)
 
 ### Gemini 4 Argon
 
@@ -59,9 +59,9 @@ The build creates a self-contained `dist/index.html` with inline CSS, JavaScript
 
 ## Publish to GitHub Pages
 
-The primary homepage is **https://fuyu12345.github.io/ai4ai-rewardbench-v2/**. Every push to `main` runs the checks, builds `dist/`, and publishes that directory through [the Pages workflow](.github/workflows/pages.yml). The workflow can also be started manually from the repository's Actions tab. GitHub Pages uses **GitHub Actions** as its publishing source; no generated files need to be committed.
+The primary homepage is **https://frontisai.github.io/RSI-Rewardbench/**. Every push to `main` runs the checks, builds `dist/`, and publishes that directory through [the Pages workflow](.github/workflows/pages.yml). The workflow can also be started manually from the repository's Actions tab. GitHub Pages uses **GitHub Actions** as its publishing source; no generated files need to be committed.
 
-Page links and downloads use relative paths so the site works under `/ai4ai-rewardbench-v2/`. The existing [Sites deployment](https://ai4ai-rewardbench-v01.candid-book-7348.chatgpt.site) remains available as a previous hosted copy; GitHub pushes update the Pages site.
+Page links and downloads use relative paths under `/RSI-Rewardbench/`.
 
 ## What is included
 
