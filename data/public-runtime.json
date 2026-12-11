@@ -6,10 +6,10 @@
     "min_benchmark_median_seconds": 300,
     "timed_pairs": 44,
     "benchmark_count": 12,
-    "description": "Selected examples with measured candidate or stage medians of at least five minutes. The figure combines the original Golden2 timing study with six additional sources from the 510-pair release. The historical cohort covers all 44 timed pairs. Astra covers the 39 pairs included in the 527-pair leaderboard.",
+    "description": "Selected examples with measured candidate or stage medians of at least five minutes. The figure covers 12 benchmarks in two timing samples. The historical cohort covers all 44 timed pairs. Astra covers the 39 pairs included in the 527-pair leaderboard.",
     "cohorts": {
       "golden2": {
-        "label": "Golden2 archive",
+        "label": "Initial timing sample",
         "total_pairs": 135,
         "timed_pairs": 31,
         "benchmarks": 6,
@@ -17,7 +17,7 @@
         "astra_judgments": 26
       },
       "release510": {
-        "label": "510-pair release",
+        "label": "Additional timing sample",
         "total_pairs": 510,
         "timed_pairs": 13,
         "benchmarks": 6,

@@ -35,7 +35,6 @@
     return ratio + '× ' + (faster ? 'faster' : 'slower');
   }
 
-  const cohortTitles = { golden2: 'Earlier 135-pair release', release510: '510-pair release' };
   const modelButtons = [...document.querySelectorAll('[data-runtime-model]')];
   const visibleModels = modelButtons.map(button => data.models.find(m => m.id === button.dataset.runtimeModel));
   const readout = $('#runtime-readout');
@@ -61,9 +60,9 @@
   host.append(svg);
 
   const benchKeys = new Map();
-  for (const [id, title] of Object.entries(cohortTitles)) {
+  for (const [id, cohort] of Object.entries(data.selection.cohorts)) {
     const group = html('div', 'runtime-key-group');
-    const heading = html('h3', '', title);
+    const heading = html('h3', '', cohort.label);
     heading.id = 'runtime-key-' + id;
     const list = html('div', 'runtime-key-list');
     list.setAttribute('role', 'group');
@@ -130,8 +129,8 @@
       metrics.append(metric);
     }
     metrics.append(html('b', 'readout-speedup', speed(point.experiment_seconds, point.active_judgment_seconds)));
-    const coverage = point.pairs + ' of ' + bench.cohort_pairs + (bench.cohort_pairs === 1 ? ' pair' : ' pairs');
-    const sample = coverage + ' · ' + cohortTitles[bench.cohort] + ' · ' + point.judgments + (point.judgments === 1 ? ' judgment' : ' judgments');
+    const coverage = point.pairs + (point.pairs === 1 ? ' matched pair' : ' matched pairs');
+    const sample = coverage + ' · ' + point.judgments + (point.judgments === 1 ? ' judgment' : ' judgments');
     readout.replaceChildren(title, metrics, html('p', 'rt-readout-scope', bench.scope_label), html('p', 'rt-readout-sample', sample));
   }
 

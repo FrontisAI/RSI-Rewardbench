@@ -8,24 +8,24 @@ The README figures can be regenerated from the public JSON with `python3 scripts
 
 ## What the experiment clock measures
 
-The first six rows give the original release figures. The next six give the newly matched measurements. The threshold for a plotted benchmark median is five minutes of measured candidate execution or of the specified stage. The selection favors tasks with recoverable clocks. Hardware and serving conditions vary across batches.
+The threshold for a plotted benchmark median is five minutes of measured candidate execution or of the specified stage. The selection favors tasks with recoverable clocks. Hardware and serving conditions vary across batches.
 
 | Benchmark | Timed pairs | Median for one candidate | Measured interval |
 | --- | ---: | ---: | --- |
-| AABench | 15 | 12.07 min | Candidate training or construction, plus evaluation on one L20X |
+| AI4AIbench | 15 | 12.07 min | Candidate training or construction, plus evaluation on one L20X |
 | MLE-Bench | 6 | 7.22 min | Candidate pipeline and grading worker, including any search or worker retries in those runs |
 | MLSBench | 1 | 335.64 min | One published environment and seed per run, using the median of 18 environment–seed measurements |
 | NatureBench | 1 | 17.00 min | Training/prediction command and grading call, including dispatch overhead |
 | PostTrainBench | 3 | 52.67 min | Training stage, excluding loading, export and final evaluation |
 | nanoGPT | 5 | 9.53 min | Prescribed single-seed startup, training and validation on eight L20X GPUs |
-| MLAgentBench | 5 of 53 | 20.91 min | Candidate training as recorded by Trainer or by summing completed Keras training epochs, including any in-epoch validation |
-| AIRS-Bench | 1 of 3 | 11.15 min | AIRS-014 Yelp task, from training start through the first scheduled evaluation at the matched number of training examples |
-| AlgoPerf | 3 of 3 | 129.20 min | From run start to the first logged validation meeting the target, taking the median of five observed studies per candidate |
-| HPO-RL-Bench | 1 of 1 | 29.39 min | Training start through the last scheduled policy evaluation, averaging three seed runs per candidate |
-| AgenticRL-Bench | 2 of 2 | 81.42 min | Final held-out verification of each exported candidate across 38 tasks and 16 trials per task |
-| Parameter Golf | 1 of 1 | 75.72 min | Time accumulated by the training timer through 100,000 steps, excluding the separate final sliding-window evaluation |
+| MLAgentBench | 5 | 20.91 min | Candidate training as recorded by Trainer or by summing completed Keras training epochs, including any in-epoch validation |
+| AIRS-Bench | 1 | 11.15 min | AIRS-014 Yelp task, from training start through the first scheduled evaluation at the matched number of training examples |
+| AlgoPerf | 3 | 129.20 min | From run start to the first logged validation meeting the target, taking the median of five observed studies per candidate |
+| HPO-RL-Bench | 1 | 29.39 min | Training start through the last scheduled policy evaluation, averaging three seed runs per candidate |
+| AgenticRL-Bench | 2 | 81.42 min | Final held-out verification of each exported candidate across 38 tasks and 16 trials per task |
+| Parameter Golf | 1 | 75.72 min | Time accumulated by the training timer through 100,000 steps, excluding the separate final sliding-window evaluation |
 
-Coverage fractions for the six additions use the number of pairs from each source in the 510-pair release. For example, the 5 MLAgentBench pairs had matching training clocks for A and B, and AIRS-014 had a comparable first-evaluation timestamp on each side. In the original release, complete clocks were available for 5 of 8 nanoGPT pairs and 1 of 2 NatureBench pairs.
+Timed pairs have comparable measurements for both candidates. For example, five MLAgentBench pairs had matching training clocks, and AIRS-014 had a first-evaluation timestamp on each side.
 
 ## How the chart aggregates time
 
@@ -37,7 +37,7 @@ Coverage fractions for the six additions use the number of pairs from each sourc
 
 ## GPT 6.2 Astra coverage
 
-The official 527-pair index matches 39 of the 44 timing-study IDs to valid Astra responses. Both axes use the same IDs. AABench covers 14 of the historical 15 pairs, PostTrainBench covers 2 of 3, and nanoGPT covers 2 of 5. The matched candidate-time medians for these points are 938.7 s, 3,402.9 s and 570.3 s, respectively. The other nine benchmarks have full coverage.
+The official 527-pair index matches 39 of the 44 timing-study IDs to valid Astra responses. Both axes use the same IDs. AI4AIbench covers 14 of the historical 15 pairs, PostTrainBench covers 2 of 3, and nanoGPT covers 2 of 5. The matched candidate-time medians for these points are 938.7 s, 3,402.9 s and 570.3 s, respectively. The other nine benchmarks have full coverage.
 
 The 39 scored trajectories contain 228 successful calls. Adding retained tool execution gives a median judgment time of **1 min 44 s**, with the longest taking **5 min 29 s**. For reproduction, the archived job-time fields in the downloads include failed attempts, queueing and waits. Twenty-five Astra judgments included an attempt that reached the two-hour timeout. [Astra timing audit](../data/public-runtime-astra-audit.csv)
 

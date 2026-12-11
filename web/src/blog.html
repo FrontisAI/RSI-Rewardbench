@@ -169,7 +169,7 @@
           <section class="blog-section" id="findings">
             <div class="prose">
               <h2>527-Pair Results and Core Findings</h2>
-              <p>We evaluated fourteen frontier model configurations across all 527 Golden Pairs, totaling 9,015 valid scored answers (the nine earlier configurations average three repeats per pair on 91 Golden2 tasks and one pass on 419 Golden3 tasks plus 17 newly audited hard AgenticRL-Bench and AutoResearchExam pairs; the five newer evaluations—GPT 6.2 Astra xhigh, GPT 6.2 Sol xhigh replacing GPT 6.1 Sol xhigh, MiniMax M4 max, Kimi K3.1 Pro, and Qwen4 Max xhigh—use one pass per pair across all 527 pairs, weighted equally per pair). Full interactive breakdowns by domain, mode, and source benchmark live on the <a class="inline-link" href="../#leaderboard">homepage leaderboard</a>.</p>
+              <p>We evaluated 14 model configurations on 527 pairs from 31 benchmarks. Each pair has equal weight in the reported accuracy. Full interactive breakdowns by domain, mode, and source benchmark live on the <a class="inline-link" href="../#leaderboard">homepage leaderboard</a>.</p>
             </div>
 
             <figure class="blog-fig" id="fig-leaderboard">
@@ -224,7 +224,7 @@
             </figure>
 
             <div class="prose">
-              <p>What makes this alignment practically decisive is the gap in evaluation cost. In the earlier 510-pair, 10-configuration wall-clock study, RSI-Rewardbench recorded a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across that study’s three frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (10.9 hours per avg@4 task; 425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
+              <p>What makes this alignment practically decisive is the gap in evaluation cost. In a separate wall-clock study of ten configurations, RSI-Rewardbench recorded a median of <strong>17.9 minutes per pair</strong> (15.4 minutes across that study’s three frontier models) and <strong>zero GPU-hours</strong>. By contrast, those four execution benchmarks demand <strong>2.71 measured hours per trial</strong> on FrontierRSI (425 GPU-hours per model), a <strong>5.0-hour</strong> per-task limit on FrontierCS 2 (240 hours across 48 tasks), an <strong>8.0-hour</strong> Harbor timeout on Terminal-Bench Science 0.1, and <strong>8.45 measured H100 hours per task</strong> across all 26 models on PostTrainBench v1.2 (9.12 hours on the overlapping models)—a <strong>9.1× to 28.3× per-task wall-clock ratio</strong> before accounting for GPU cluster provisioning.</p>
             </div>
 
             <figure class="blog-fig" id="fig-ext-runtime">
@@ -259,7 +259,7 @@
                   <div><dt>Pre-dispatch wait (excluded)</dt><dd id="pareto-wait"></dd></div>
                 </dl>
               </div>
-              <figcaption><strong>Figure 10. Accuracy and active judgment time on the 527 official pairs.</strong> Select a model to inspect its timing. Each pair has equal weight after averaging its valid repeats. Active time includes successful API calls and elapsed tool time, including network transit, any provider-side waits and tool scheduling. It excludes pre-dispatch waits, failed requests, retry backoff and timeout waits. The line connects the two configurations on the Pareto frontier. <a class="inline-link" href="../model-timing-audit-527.csv" download>Model timings (CSV)</a>.</figcaption>
+              <figcaption><strong>Figure 10. Accuracy and active judgment time on the 527 official pairs.</strong> Select a model to inspect its timing. Each pair has equal weight. Active time includes successful API calls and elapsed tool time, including network transit, any provider-side waits and tool scheduling. It excludes pre-dispatch waits, failed requests, retry backoff and timeout waits. The line connects the two configurations on the Pareto frontier. <a class="inline-link" href="../model-timing-audit-527.csv" download>Model timings (CSV)</a>.</figcaption>
             </figure>
 
             <div class="prose" id="finding-4">

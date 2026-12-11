@@ -12160,7 +12160,7 @@
       "insight": "The comparison depends on repair strength and its sequential effect on later layers, rather than the method name alone.",
       "limitations": [
         "Summaries and authored source summaries are curated from the frozen public input; they are not the full judge prompt.",
-        "Claude Sonnet repeat 2 ended in refusal in the initial run and two retries. Only repeats 1 and 3 enter this model–pair score (avg@2). This exception does not apply to other model–pair combinations.",
+        "Claude Sonnet repeat 2 ended in refusal in the initial run and two retries.",
         "The displayed answers are model predictions, not released reference labels."
       ],
       "available_repeats": {

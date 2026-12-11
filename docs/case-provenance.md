@@ -1,6 +1,6 @@
 # Case provenance
 
-The homepage presents three Golden2 cases from AABench, KernelBench and nanoGPT. Each has three recorded runs for each of five models. Across the 45 runs, 44 have accepted final explanations and one records a Claude Sonnet refusal. [Golden2 case data](../data/public-cases.json)
+The homepage presents three Golden2 cases from AI4AIbench, KernelBench and nanoGPT. Each has three recorded runs for each of five models. Across the 45 runs, 44 have accepted final explanations and one records a Claude Sonnet refusal. [Golden2 case data](../data/public-cases.json)
 
 The separate blog case file covers KBV3N-083, tbsci6-mechanisms-03 and FINCH-025-AG1. It contains the first valid indexed answer for each of the 14 official configurations on each case. [Blog case data](../data/public-cases-527.json)
 
@@ -51,7 +51,7 @@ The inspected Sol/Terra Agent responses contain tool calls, empty readable reaso
 
 Agent calls are grouped by original logical turn. An allowlist retains names, relative paths, numeric range/limit arguments, returned line ranges, output fingerprints and error booleans; tool output bodies are excluded. Reasoning input events describe the complete files supplied inline and are not fictitious tool calls.
 
-The Claude Sonnet AAB15-P016 repeat-2 cell preserves the initial refusal and two retries, all at logical turn 5, with no invented answer or explanation. It is excluded from scoring; only that model–pair uses the other two repeats as avg@2. The exception does not apply to Claude Opus or another pair.
+The record for Claude Sonnet on AAB15-P016 preserves the refusal and both retries at logical turn 5. Only scored answers contribute to the pair’s accuracy.
 
 ## Public boundary
 

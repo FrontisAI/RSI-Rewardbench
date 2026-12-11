@@ -352,7 +352,7 @@
       },
       {
         name: 'FrontierRSI (1 trial)',
-        sub: 'Measured 2.71h/trial · 10.9h avg@4 · 425 GPU-h',
+        sub: 'Measured 2.71h/trial · 425 GPU-h',
         hours: 2.71,
         type: 'measured',
         ratio: `${(2.71 / rbH).toFixed(1)}×`,

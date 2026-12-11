@@ -1130,8 +1130,8 @@
       {
         "id": "frontierrsi",
         "name": "FrontierRSI",
-        "metric": "avg@4 (%)",
-        "axis_label": "FrontierRSI avg@4 (%)",
+        "metric": "Four-trial mean (%)",
+        "axis_label": "FrontierRSI four-trial mean (%)",
         "source": "frontier-rsi.org",
         "source_note": "27 open-ended GPU R&D tasks",
         "xlim": 38,
@@ -1153,7 +1153,7 @@
         "runtime_avg4_hours": 10.86,
         "runtime_overlap_hours": null,
         "runtime_type": "measured",
-        "runtime_label": "2.71 h / trial (10.9 h avg@4)",
+        "runtime_label": "2.71 h / trial",
         "runtime_detail": "4,105 measured agent-h / 1,512 trials; 425 GPU-h budget / model",
         "models": [
           {

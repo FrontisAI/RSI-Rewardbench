@@ -1,5 +1,4 @@
-RSI-Rewardbench v0.1 — Golden2
-Snapshot date: 2026-11-11
+RSI-Rewardbench — 527-pair release
 
 This repository contains original website implementation, aggregate evaluation
 results, task metadata, and authored case summaries. Code and data licensing have
@@ -21,6 +20,6 @@ identity, not a license grant.
 The visual language follows FRONTIS VI. No brand guideline files are bundled,
 and no rights in FRONTIS branding are conveyed.
 
-Results describe the frozen, manually selected Golden2 development collection.
-Refer to docs/protocol.md, data/README.md, and docs/case-provenance.md for score
-definitions, the single avg@2 exception, limitations, and provenance.
+The leaderboard reports results on 527 pairs from 31 benchmarks.
+Refer to docs/protocol.md, data/README.md, and docs/case-provenance.md for
+score definitions, release scope, and provenance.
