@@ -76,6 +76,7 @@
             <li><a href="#tts-mle" class="toc-sub">MLE Lite 12h trajectories</a></li>
             <li><a href="#tts-or-kb" class="toc-sub">FrontierOR &amp; KernelBench</a></li>
             <li><a href="#tts-case" class="toc-sub">Document denoising trace</a></li>
+            <li><a href="#tts-horizon" class="toc-sub">Immediate vs. long-horizon value</a></li>
             <li><a href="#conclusion">6. Looking Ahead</a></li>
           </ol>
           <div class="toc-back">
@@ -365,6 +366,13 @@
                 <p>Remarkably, an AST-identical version of rejected Candidate A was later executed at node 43 of the same trajectory, providing a direct counterfactual. The PyTorch log confirmed GPT's static diagnosis verbatim: predictions had shape [8, 1, 512, 512] while targets had shape [8, 512, 512]. Training never crashed; instead, PyTorch silently broadcast the loss across the batch, pairing each image's prediction against other images' targets. In real sandbox evaluation, Candidate A degraded to <strong>RMSE 0.239106</strong> while GPT's chosen Candidate D achieved <strong>RMSE 0.135542</strong>—a <strong>43.3% error reduction</strong> that set a new best score for the trajectory (beating 0.141463).</p>
               </div>
             </div>
+
+            <div class="prose" id="tts-horizon">
+              <h3>From Immediate Judgment to Long-Horizon Research Value</h3>
+              <p>While the live TTS experiments above confirm the immediate payoff of pre-execution selection, extending the search horizon exposes a deeper limitation. Both RSI-Rewardbench and the Preference Models we plugged into TTS primarily evaluate <strong>state-conditioned immediate quality</strong>—asking which candidate will score higher if executed in the sandbox right now. Over long multi-turn research loops, however, early superiority does not always carry through to the finish line. In iterative KernelBench optimization, for example, a conservative kernel that compiles cleanly and runs fastest at step zero often hits an early architectural ceiling, whereas a rougher, more ambitious design that lost the initial selection can overtake it after several rounds of Codex debugging and profiler-guided refinement.</p>
+              <p>Structurally, this mirrors a classic distinction in reinforcement learning—and in AlphaGo—between <strong>immediate reward and long-horizon state value (the value function)</strong>. Recognizing whether a move looks locally strong right now is a fundamentally different problem from estimating whether a position will win the game dozens of moves later. In automated discovery, predicting long-horizon value is harder still: an idea's ultimate return is never a static property of its current code alone, but is tightly coupled to its architectural headroom and fixability, the iterative capability of the downstream agent (policy <em>&pi;</em>), the density of environment feedback—such as second-scale profiler traces versus multi-hour training curves—as well as the remaining compute budget and hard-to-anticipate nonlinear breakthroughs along the search trajectory.</p>
+              <p>This does not diminish single-step execution judgment—on the contrary, when a single real experiment burns hours or days of GPU time, reliably filtering out broken implementations and dead ends remains the foundation that makes search scalable. Looking toward longer-horizon autonomous discovery, the natural next step is moving from myopic Preference Models toward policy- and budget-aware <strong>Research Value Models</strong>: systems that not only recognize which implementation runs best today, but can identify which imperfect, higher-ceiling directions genuinely deserve future rounds of search.</p>
+            </div>
           </section>
 
           <!-- CONCLUSION -->
@@ -372,7 +380,7 @@
             <div class="prose">
               <h2>Toward Dependable Research Intuition</h2>
               <p>Generating code is only half of automated scientific discovery. Knowing which candidate hypothesis deserves scarce GPU hours—and spotting silent tensor broadcasts, system-level synchronization bottlenecks, and unverified assumptions before execution—is what determines whether self-improving AI can scale.</p>
-              <p>RSI-Rewardbench provides an open, evidence-grounded benchmark to track that capability. Even at 55%–61% accuracy, plugging Preference Models into live test-time search already produces tangible gains across ML engineering, operations research, and GPU kernels. Closing the remaining gap—especially in multi-file Agent workspaces, training-dynamics prediction, and end-to-end performance accounting—is the next frontier for autonomous research.</p>
+              <p>RSI-Rewardbench provides an open, evidence-grounded benchmark to track that capability. Even at 55%–61% accuracy, plugging Preference Models into live test-time search already produces tangible gains across ML engineering, operations research, and GPU kernels. Closing the remaining gap—especially in multi-file Agent workspaces, training-dynamics prediction, end-to-end performance accounting, and long-horizon value estimation—is the next frontier for autonomous research.</p>
               <p>The full leaderboard, domain breakdowns, and interactive case explorer are on the <a class="inline-link" href="../">project homepage</a>. The source code is on <a class="inline-link" href="https://github.com/FrontisAI/RSI-Rewardbench" target="_blank" rel="noreferrer">GitHub</a>.</p>
             </div>
           </section>
