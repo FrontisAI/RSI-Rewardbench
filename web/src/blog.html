@@ -149,6 +149,7 @@
             <div class="prose">
               <h2>Grounded in Real Agent Trajectories and Sealed Outcomes</h2>
               <p>Rather than authoring synthetic code comparisons, we harvested real Agent trajectories from 31 public AI4AI benchmarks—spanning tree searches, multi-turn coding sessions, and single rollouts—and normalized every artifact into an atomic Bench → Task → Run → Unit archive bound to its true sandbox return. After per-task rubric audits removed trivial bugs, leaked hints, and noisy ties, human domain experts cross-verified the pool down to <strong>527 Golden Pairs</strong> spanning four core areas of AI research.</p>
+              <p>Concretely, each benchmark problem pairs two distinct algorithmic implementations for the same task, drawn from real trajectory provenance under an <strong>identical starting research state</strong>. We strictly verify that the pre-execution state provided to the model is both sufficient and consistent across both candidates—preserving the task specification, current datasets and workspace artifacts, runtime environment, hardware and compute resource configuration, and any prior observations recorded up to that point. Depending on how the trajectories branch, a pair may contrast either <strong>incremental changes along the same direction</strong> or <strong>fundamentally different algorithmic approaches</strong>, with the comparison rubric tailored strictly to the native objective and characteristics of that task. Models must therefore judge the two candidates before either implementation enters the real execution environment, and their verdicts are scored directly against the sealed ground truth: the actual empirical feedback and measured results those algorithms produced when run in their original sandboxes.</p>
             </div>
 
             <figure class="blog-fig" id="fig-pipeline">
@@ -162,7 +163,7 @@
             </figure>
 
             <div class="prose">
-              <p>Every pair is evaluated strictly without code execution or web access, conditioned on the real task specification, resource budget, and intermediate research state observed prior to running the candidates. On 179 <strong>Reasoning</strong> pairs, all public materials and source diffs are provided inline; on 348 <strong>Agent</strong> pairs, candidates live in realistic multi-file repositories that models inspect actively through six read-only manifest tools (list_files, read_file, search, inspect_data, read_array, and read_table). Experimental returns, hidden gradings, and ablations stay sealed with the organizer until a choice is submitted.</p>
+              <p>Every pair is evaluated strictly without code execution or web access. On 179 <strong>Reasoning</strong> pairs, the complete task context, state artifacts, and candidate implementations or diffs are provided inline; on 348 <strong>Agent</strong> pairs, candidates live in realistic multi-file repositories that models inspect actively through six read-only manifest tools (list_files, read_file, search, inspect_data, read_array, and read_table). All experimental returns, hidden gradings, and downstream ablations remain sealed with the organizer until a choice is submitted.</p>
             </div>
           </section>
 
