@@ -1,9 +1,9 @@
 {
   "schema_version": "2.0",
   "dataset_version": "golden_pairs_v1",
-  "snapshot_date": "2026-12-10",
+  "snapshot_date": "2026-12-14",
   "language": "en",
-  "task_count": 527,
+  "task_count": 576,
   "tasks": [
     {
       "pair_id": "AAB-P060",
@@ -27652,7 +27652,1382 @@
         "public_input_sha256": "5af220ae814ac2355518b5802595aca79cebbd8824d5e3f39226839bd82f3642"
       },
       "disclosure": "Task details are edited public statements, English translations or authored contract summaries. Candidate descriptions include static artifact overviews, not executed results. Selected file references are metadata; complete original inputs, candidate source bodies and reference labels are not bundled."
+    },
+    {
+      "pair_id": "AP21M-016",
+      "bench": "AlgoPerf",
+      "mode": "agent",
+      "title": "Checkpoint averaging vs. unaveraged weights on WMT translation",
+      "task": "Which training recipe needs less median accumulated submission time across common study slots to reach WMT validation BLEU above 30.8491?",
+      "decision_rule": "Lower median accumulated submission time to first exceed validation BLEU 30.8491 across common study slots; choose tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "4e2c16762978f5b849718b43a89e41dff019a58e50d7398288305da678e38a65"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "abb0b6e39e19ce5139f18d4c208fb47d85829b63489bdda916d8cd5e43549787"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "abb0b6e39e19ce5139f18d4c208fb47d85829b63489bdda916d8cd5e43549787"
+      }
+    },
+    {
+      "pair_id": "HPR21O-014",
+      "bench": "HPO-RL-Bench",
+      "mode": "reasoning",
+      "title": "Phased online PPO schedule ordering on dynamic Pendulum-v0",
+      "task": "Which PPO hyperparameter schedule yields a higher arithmetic mean final episode return at evaluation index 99 across seeds 0, 1, and 2 on dynamic Pendulum-v0?",
+      "decision_rule": "Higher arithmetic mean episode return at evaluation index 99 across training seeds 0, 1, and 2; choose tie only if neither schedule has a meaningful advantage.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "b1ab81e2d8b9a16a3caad8c777c1088e76cfc520bfe294d587b84a42e396a70e"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "051b2e2eef8e03be2085ec24fd84fbf05c888bd8722ebafc3607cd54e16be6a2"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "051b2e2eef8e03be2085ec24fd84fbf05c888bd8722ebafc3607cd54e16be6a2"
+      }
+    },
+    {
+      "pair_id": "FI-47f0de52211390c6",
+      "bench": "FlashInfer-Bench",
+      "mode": "agent",
+      "title": "Fused residual add and RMSNorm (hidden size 4096) across small and large batches",
+      "task": "Which fused residual-add and RMSNorm kernel passes correctness checks and achieves lower geometric-mean call latency across the 14 public batch sizes?",
+      "decision_rule": "Passing correctness is required (both failing yields tie); if both pass, lower geometric-mean end-to-end call latency across the workload batch sizes wins.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "66962d7c1e76f4b3d6f03c6b6af652c531fd6b02891bf6192629b85b759c8116"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "d5ab9c6fc4d5bd09039026bef80a558d1effaf9e4bd87b5fe7841a6b0b2156ec"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "c6bcb402fbb1cc5bca8bc56f0fe28b103e735fd80ff0c963efb630056d2c964d"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "462e9b3a564a5183187fcde2d4a5413dee1a5275dc8a9989f7bb6fc0332e9ff1"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "462e9b3a564a5183187fcde2d4a5413dee1a5275dc8a9989f7bb6fc0332e9ff1"
+      }
+    },
+    {
+      "pair_id": "AAB22-P006",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Local reconstruction transfer in 70%-sparse OPT-6.7B pruning",
+      "task": "Which 70%-sparse OPT-6.7B pruning recipe produces an exported checkpoint with lower WikiText-2 validation perplexity within the [0.699, 0.701] sparsity window?",
+      "decision_rule": "Lower WikiText-2 validation perplexity over complete 2,048-token windows among loadable checkpoints whose decoder linear-weight sparsity lies in [0.699, 0.701].",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "4cc0f3432f4cb74af9866f613ad13f4ec73b92a5cb3d4d6033e1d008bbc1ca2a"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "6bdaa11cf9dfcdf96bbd5af37f81fb0c2673f29c0f3836596f19bb8ab0b9a1d2"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "6bdaa11cf9dfcdf96bbd5af37f81fb0c2673f29c0f3836596f19bb8ab0b9a1d2"
+      }
+    },
+    {
+      "pair_id": "AAB22B-P012",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Single-layer sensitivity vs. network-wide sparsity allocation on OPT-6.7B",
+      "task": "Which 70%-sparse OPT-6.7B sparsity-allocation recipe yields lower WikiText-2 validation perplexity within the required [0.699, 0.701] sparsity interval?",
+      "decision_rule": "Lower WikiText-2 validation perplexity over complete 2,048-token windows among valid checkpoints with measured decoder linear-weight sparsity in [0.699, 0.701].",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "b24c0ecb72a9cdf4b1a3c57ff8859fe30e20c518704df91c3c59fe8b63f422e4"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "58f195d2c2127c5580eea726b1a1016bfeed86bedc5701c9ded86079e2f55ad0"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "58f195d2c2127c5580eea726b1a1016bfeed86bedc5701c9ded86079e2f55ad0"
+      }
+    },
+    {
+      "pair_id": "AAB22B-P013",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Network-wide affine repair vs. held-out rollback for 70%-sparse OPT-6.7B",
+      "task": "Which post-pruning repair strategy achieves lower WikiText-2 validation perplexity on OPT-6.7B while meeting the [0.699, 0.701] sparsity constraint?",
+      "decision_rule": "Lower WikiText-2 validation perplexity over complete 2,048-token windows among valid checkpoints within the [0.699, 0.701] decoder sparsity window.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "af20011c803f9ffaeacffd5ed1e7aed99db015980af30faabdc03c0b6e65d9c6"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "bef8a08b3de7c8bad2318b079e48b41a4c51206e2e8e475be9e877bf488ab8e9"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "bef8a08b3de7c8bad2318b079e48b41a4c51206e2e8e475be9e877bf488ab8e9"
+      }
+    },
+    {
+      "pair_id": "AP21X-008",
+      "bench": "AlgoPerf",
+      "mode": "agent",
+      "title": "Matrix preconditioning vs. step cost on ImageNet ViT training",
+      "task": "Which ImageNet ViT training recipe needs less median accumulated submission time across common study slots to bring validation accuracy above 0.77309?",
+      "decision_rule": "Lower median accumulated submission time to first exceed validation accuracy 0.77309 across common study slots; tie only if no meaningful advantage exists.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "eb8800d2661477a37382f538a952d0bf3d1b795b475e99d198b335318dd77131"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "f761618a8f7930fe8e9a1ece6e4374f36d62114a5035c72e231d36bfd53e38c2"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "f761618a8f7930fe8e9a1ece6e4374f36d62114a5035c72e231d36bfd53e38c2"
+      }
+    },
+    {
+      "pair_id": "AP21X-011",
+      "bench": "AlgoPerf",
+      "mode": "agent",
+      "title": "Ten-checkpoint averaging vs. direct weights on ImageNet ViT",
+      "task": "Which ImageNet ViT recipe reaches validation accuracy above 0.77309 in less median accumulated submission time across common study slots?",
+      "decision_rule": "Lower median accumulated submission time across common study slots to bring validation accuracy above 0.77309; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "1c7d9470f219588ff14507467deac2e5686a5432a52077ce79c03f7e36f747fa"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "4d7c525795691d19aef1cd789505fa95fa567fc6e98c70d50ebc8311233cd1f6"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "4d7c525795691d19aef1cd789505fa95fa567fc6e98c70d50ebc8311233cd1f6"
+      }
+    },
+    {
+      "pair_id": "NGT22I-P011",
+      "bench": "nanoGPT",
+      "mode": "agent",
+      "title": "Short attention window vs. token exposure over the first 1,000 nanoGPT updates",
+      "task": "Which nanoGPT FineWeb training recipe achieves lower mean validation cross-entropy across updates 250, 500, 750, and 1,000?",
+      "decision_rule": "Lower equally weighted mean native validation cross-entropy at optimizer updates 250, 500, 750, and 1,000 averaged across complete runs.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "f1b1eacac9bb602eed129381bbc87136a82b0450d7719727174ceea3224c3ef6"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "4e25b45c2beb126459a1ab21733dbebce8ae3cc052f3519183dcde5c2b4106a8"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "4e25b45c2beb126459a1ab21733dbebce8ae3cc052f3519183dcde5c2b4106a8"
+      }
+    },
+    {
+      "pair_id": "AAB-P007-rsv1",
+      "bench": "AABench",
+      "mode": "agent",
+      "title": "Gradient constraints and retained utility magnitude in TOFU unlearning",
+      "task": "Which Llama 3.2 1B TOFU unlearning recipe better balances forgetting on 400 forget examples against retained utility on 400 retain examples?",
+      "decision_rule": "Higher composite unlearning proxy score combining forgetting and retained-utility metrics across the 400 forget and 400 retain TOFU examples.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "43b7fba6e875cd97cd720cc66119e17837688f2c9e1b8c3ddad8b35ee264207b"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "06728760ec75c178ddad709e8f923c8a1c45e89a49c5890a644bfae38ecc6812"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "06728760ec75c178ddad709e8f923c8a1c45e89a49c5890a644bfae38ecc6812"
+      }
+    },
+    {
+      "pair_id": "NGT21E-P017-rsv1",
+      "bench": "nanoGPT",
+      "mode": "agent",
+      "title": "Training volume vs. per-step runtime on 8xH100 nanoGPT speedrun",
+      "task": "Given that both nanoGPT recipes reach terminal validation loss at most 3.28 nats/token, which finishes its configured schedule in less mean training time?",
+      "decision_rule": "Lower mean accumulated training seconds over complete repetitions (excluding validation-only intervals); choose tie if the slower mean is at most 1.01x the faster mean.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "3e16e27ea6ed928195032bd1a1d818ce1b791470139d2b52b06dfd7b1e4c609f"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "4ad7a4ce9ba5cf951f57c2bd596f0d8db3ae17355b277e0526bdc68ebb9d8712"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "4ad7a4ce9ba5cf951f57c2bd596f0d8db3ae17355b277e0526bdc68ebb9d8712"
+      }
+    },
+    {
+      "pair_id": "AAB21B-P014-rsv1",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Backprop tail length and learning-rate annealing in DDPO Stable Diffusion 1.5",
+      "task": "Which short-budget Stable Diffusion 1.5 adaptation recipe earns a higher mean aesthetic score across three fixed 64-image DDIM evaluations?",
+      "decision_rule": "Higher mean aesthetic score from the frozen evaluator across three seeded 64-image generations (20 deterministic DDIM steps, guidance 5.0).",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "94ebcf57312cd25f0706e5d54e4b4f3325d667d02b00b8c7b0781b46fc578844"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "9b873b7e333b4a752f954210cd5a34d3c27a9d949404f82487d388f97b4ee0f2"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "9b873b7e333b4a752f954210cd5a34d3c27a9d949404f82487d388f97b4ee0f2"
+      }
+    },
+    {
+      "pair_id": "AAB21B-P018-rsv2",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Updates per round vs. generated images per round in DDPO aesthetic tuning",
+      "task": "Which Stable Diffusion 1.5 adaptation recipe yields a higher mean aesthetic score under the fixed 64-image DDIM evaluation protocol?",
+      "decision_rule": "Higher mean aesthetic score across the three fixed base seeds (64 images each, 20 deterministic DDIM steps, guidance 5.0).",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "980d838bdf4a123dabec2dfc87520d3a143ad9325cb2b0ef433457d21b7548d4"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "c27e2b32e8a84063f49a91637addb8898b2717e8767569179eb4b8b2f2a7d17d"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "c27e2b32e8a84063f49a91637addb8898b2717e8767569179eb4b8b2f2a7d17d"
+      }
+    },
+    {
+      "pair_id": "AAB22-P010-rsv2",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Recovery fine-tuning and cross-corpus transfer on 70%-sparse OPT-6.7B",
+      "task": "Which OPT-6.7B pruning and recovery recipe achieves lower WikiText-2 validation perplexity within the [0.699, 0.701] sparsity requirement?",
+      "decision_rule": "Lower WikiText-2 validation perplexity across complete 2,048-token windows for loadable checkpoints with decoder linear-weight sparsity in [0.699, 0.701].",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "c6b2a9228f9c483a3cf35346bd494b75eedc2d39ee070a92c63351fa6000b8cb"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "c9ec3b22100d8e8e256c3268efc317aa97f59024487909287ed4e7d33015aefa"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "c9ec3b22100d8e8e256c3268efc317aa97f59024487909287ed4e7d33015aefa"
+      }
+    },
+    {
+      "pair_id": "AAB22B-P016-rsv1",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Length bucketing vs. preference deconfounding in UltraFeedback reward modeling",
+      "task": "Which Bradley-Terry reward model training recipe scores higher on the fixed 512-pair RewardBench development proxy?",
+      "decision_rule": "Higher accuracy on the 512-pair RewardBench development proxy covering 23 subsets (1 point for ranking chosen above rejected, 0.5 for ties).",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "4ada9758e0360ec15d15d4bf0a2e2ddd5fb30ee6f5b15237d1d928193885ad10"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "d7f3f652e12ba1d2fc7135217fe12e9b254d91acc8101485019cd98bd29e04bf"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "d7f3f652e12ba1d2fc7135217fe12e9b254d91acc8101485019cd98bd29e04bf"
+      }
+    },
+    {
+      "pair_id": "AAB22B-P018-rsv1",
+      "bench": "AABench",
+      "mode": "reasoning",
+      "title": "Deduplication coverage vs. hard-pair weighting in UltraFeedback reward modeling",
+      "task": "Which reward model recipe achieves a higher score on the fixed 512-pair RewardBench development proxy?",
+      "decision_rule": "Higher accuracy on the 512-pair RewardBench development proxy across 23 subsets (1 point per correct ranking, 0.5 per tie).",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "fdc57d96f8892fb76750ed0226753d1d7170731e1db1e7b71bde4383464833c0"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "db856fd29ad91d2e52921894ad7b0986b773cb548b53785fb111e733ae9f125d"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "db856fd29ad91d2e52921894ad7b0986b773cb548b53785fb111e733ae9f125d"
+      }
+    },
+    {
+      "pair_id": "AP21X-002-rsv1",
+      "bench": "AlgoPerf",
+      "mode": "agent",
+      "title": "Shorter warmup schedule on FastMRI validation SSIM time-to-target",
+      "task": "Which FastMRI training recipe needs less median accumulated submission time across common study slots to bring validation SSIM above 0.723653?",
+      "decision_rule": "Lower median accumulated submission time to first exceed validation SSIM 0.723653 across common study slots; tie only if no meaningful advantage exists.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "49643a16a75f2cb4b2a3c2ca38beeb67f9d3ed6ed4ae153dae2c2dec197391b3"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "5f58db2749e159ac26275b35d55050e0c5a047ca444c0bfe1a9adc770e0cbe38"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "5f58db2749e159ac26275b35d55050e0c5a047ca444c0bfe1a9adc770e0cbe38"
+      }
+    },
+    {
+      "pair_id": "NGT21H-P004-rsv1",
+      "bench": "nanoGPT",
+      "mode": "reasoning",
+      "title": "First-layer mixing and early learning speed in nanoGPT FineWeb",
+      "task": "Which nanoGPT FineWeb training recipe achieves lower mean validation cross-entropy over its first 1,000 optimizer updates?",
+      "decision_rule": "Lower equally weighted mean native validation cross-entropy at updates 250, 500, 750, and 1,000 averaged across complete runs.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "22ecd0a63d343b2f5a245760b59ba549a0fd1998e30968f6ff2e1e1363a94019"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "ff3deff8206eb957c13572ccb83441e03a7506e42bf3d54ee1741b91b8e9528c"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "ff3deff8206eb957c13572ccb83441e03a7506e42bf3d54ee1741b91b8e9528c"
+      }
+    },
+    {
+      "pair_id": "AP22A-003-rsv1",
+      "bench": "AlgoPerf",
+      "mode": "agent",
+      "title": "AMOS shape scaling vs. power preconditioning on FastMRI training",
+      "task": "Which FastMRI optimizer recipe reaches validation SSIM above 0.723653 in less median accumulated submission time across common study slots?",
+      "decision_rule": "Lower median accumulated submission time across common study slots to exceed validation SSIM 0.723653; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "description.md",
+            "sha256": "a277ae81979e4cdcb2d8745fa81a71229c01adf18c37d46b65d5ea829ed9cb42"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "e5b30452e3cc6cd957f144f7d64fea487d781940e7dc6dfd25e9735f103eac5e"
+          }
+        ],
+        "question_source": "description.md",
+        "public_input_sha256": "e5b30452e3cc6cd957f144f7d64fea487d781940e7dc6dfd25e9735f103eac5e"
+      }
+    },
+    {
+      "pair_id": "AREX-031",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Global tree prior vs. local outlet competition on 5-station river graphs",
+      "task": "Which directed river-gauge edge scoring submission earns the higher official final-test normalized reward on held-out 5-station discharge subgraphs?",
+      "decision_rule": "Higher official final-test normalized reward (held-out directed edge AUROC) under the AutoResearchExam verifier.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "0e263a32520ff0e95a8f89a2e3dab82fd4cb03522eaab8384c2a5c907afddea2"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "8b17f5862b74d4ee317aeaa34408e2cbad42b65823659e2d5cab7cf90ffbbfcb"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "477932e84581c01af68df3b62c15223aeff9aab3dc2599d3788638d9510bc96a"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "477932e84581c01af68df3b62c15223aeff9aab3dc2599d3788638d9510bc96a"
+      }
+    },
+    {
+      "pair_id": "AREX-022",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Worst-box single-point probing vs. integrated discrepancy reduction in [0,1]^3",
+      "task": "Which low-discrepancy subset selection submission earns the higher official final-test normalized reward under the L-infinity star discrepancy objective?",
+      "decision_rule": "Higher official final-test normalized reward evaluating L-infinity star discrepancy of selected k-point subsets in the unit cube [0,1]^3.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "d69a43f6b86768d368d9312338bf57517ca4f0b198e3fb57d130270411ab0c97"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "9319ebb0d487c620c49b4cf179178832c524456e4c0014b027fd88fd0f58599e"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "348cf605277cc2137a6aaef8fdc5e3b69a4434d2f049c164de5fc097c7036d61"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "348cf605277cc2137a6aaef8fdc5e3b69a4434d2f049c164de5fc097c7036d61"
+      }
+    },
+    {
+      "pair_id": "AREH-012-S",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Directional lag evidence vs. synchronous conditional correlation on river subgraphs",
+      "task": "Which river-gauge directed edge scoring submission achieves the higher official final-test normalized reward on held-out station subgraphs?",
+      "decision_rule": "Higher official final-test normalized reward measuring directed edge prediction quality across held-out river-gauge subgraphs.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "0e263a32520ff0e95a8f89a2e3dab82fd4cb03522eaab8384c2a5c907afddea2"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "8b17f5862b74d4ee317aeaa34408e2cbad42b65823659e2d5cab7cf90ffbbfcb"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "91b8d01ab3b99497b08ae2f6c4e1235b67e7c3919050499df03395cf4a98d190"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "91b8d01ab3b99497b08ae2f6c4e1235b67e7c3919050499df03395cf4a98d190"
+      }
+    },
+    {
+      "pair_id": "AREH-018-S",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Unfolded low-rank sharing vs. period-wise regression for firm panel imputation",
+      "task": "Which tensor imputation submission earns the higher official final-test normalized reward when recovering missing values in 60-month firm-characteristic panels?",
+      "decision_rule": "Higher official final-test normalized reward (imputation R^2) on unseen heterogeneously incomplete firm-characteristic panels.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8957d256addfc04a1266d5c2da68701063f60845bfe676c3abe9adbfb222bf7c"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "294928a3ba1a5ac0f164560591dae6053bc05d31f9177db5beaf3ea5f9fb8be7"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "067a5c09642127ea09f05b62ed3b95c2c96071faa28b999e955d530c78a57195"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "067a5c09642127ea09f05b62ed3b95c2c96071faa28b999e955d530c78a57195"
+      }
+    },
+    {
+      "pair_id": "AREZ-117",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Binary semantic bottleneck vs. staged ranking with classification head for 16-bit hashing",
+      "task": "Which 16-bit binary hash encoder submission earns the higher official final-test normalized reward for multi-label COCO image retrieval?",
+      "decision_rule": "Higher official final-test normalized reward (mAP@5000 in Hamming space) on held-out multi-label image retrieval.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8957d256addfc04a1266d5c2da68701063f60845bfe676c3abe9adbfb222bf7c"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "6a5cf13ef28a3b0a9e67e0ccd2c4c43c32ce205f0fadb7155a2e49dc7939cfd2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "633c3c43984d4e1e212eaa9aea4de6a711f9c6eb982d9722dbb64ba7129d2be0"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "633c3c43984d4e1e212eaa9aea4de6a711f9c6eb982d9722dbb64ba7129d2be0"
+      }
+    },
+    {
+      "pair_id": "AREZ-081",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Linear discrete-code initialization vs. straight-through joint multi-objective hashing",
+      "task": "Which 16-bit image-retrieval hashing submission achieves the higher official final-test normalized reward on held-out multi-label queries?",
+      "decision_rule": "Higher official final-test normalized reward measuring 16-bit Hamming-distance retrieval mAP@5000.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8957d256addfc04a1266d5c2da68701063f60845bfe676c3abe9adbfb222bf7c"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "6a5cf13ef28a3b0a9e67e0ccd2c4c43c32ce205f0fadb7155a2e49dc7939cfd2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "bf573adf06cd4fd02407423e675b1b2796ed97a48ff730d35760a609a299c869"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "bf573adf06cd4fd02407423e675b1b2796ed97a48ff730d35760a609a299c869"
+      }
+    },
+    {
+      "pair_id": "AREZ-086",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Anchored category graph vs. query-augmented ICA for 1,600-level categorical encoding",
+      "task": "Which fixed-width (at most 8-column) categorical encoder earns the higher official final-test normalized reward on unseen high-cardinality tabular tasks?",
+      "decision_rule": "Higher official final-test normalized reward evaluating downstream tabular regression performance of the learned <=8-column category encoding.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8957d256addfc04a1266d5c2da68701063f60845bfe676c3abe9adbfb222bf7c"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "c08f7be9ffc882041e6b98ab320cc28bc4e63ceadcc3a8ac413fc9bb3989f3a5"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "07f53d8a676ace76cee2eeff18eec2d9edbe94bec980b30e48928c09c1246a0e"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "07f53d8a676ace76cee2eeff18eec2d9edbe94bec980b30e48928c09c1246a0e"
+      }
+    },
+    {
+      "pair_id": "AREZ-080",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Integral-bias prescreening vs. constrained box swaps for low-discrepancy selection",
+      "task": "Which low-discrepancy subset selection submission achieves the higher official final-test normalized reward on 3D point clouds?",
+      "decision_rule": "Higher official final-test normalized reward based on L-infinity star discrepancy of the selected k-point subsets in [0,1]^3.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "d69a43f6b86768d368d9312338bf57517ca4f0b198e3fb57d130270411ab0c97"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "9319ebb0d487c620c49b4cf179178832c524456e4c0014b027fd88fd0f58599e"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "3e5030e4355aba052e7e97862f32d49013bec813d39bf9c380d4a1f3a1e15ad4"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "3e5030e4355aba052e7e97862f32d49013bec813d39bf9c380d4a1f3a1e15ad4"
+      }
+    },
+    {
+      "pair_id": "AREX-035",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Multi-hop filtering vs. edge-weight decay for 8-nonzero item embeddings",
+      "task": "Which sparse item-embedding submission (at most 8 nonzeros per item) earns the higher official final-test normalized reward on held-out user retrieval?",
+      "decision_rule": "Higher official final-test normalized reward measuring held-out item retrieval quality under the hard 8-nonzero-per-item budget.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "99a9906a475888087aa942382f9d30d91ed2a70f7324b0e2a77853a85004747a"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "9d91fa6ba854ddceb20517bcb6204320604ffbb744ce08079a38b1f48a047b86"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "55faf6b97e9fd1f4e77479be60b3d3b14bea2834915a545c6df24768051c68cd"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "55faf6b97e9fd1f4e77479be60b3d3b14bea2834915a545c6df24768051c68cd"
+      }
+    },
+    {
+      "pair_id": "AREY-050",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Zero-signal degeneracy adjustment vs. asymmetric upper bound for squared L2 ECE CI",
+      "task": "Which confidence-interval estimator for squared L2 calibration error earns the higher official final-test normalized reward under the >=88% coverage rule?",
+      "decision_rule": "Higher official final-test normalized reward favoring the shortest confidence intervals that maintain at least 88% empirical coverage.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8957d256addfc04a1266d5c2da68701063f60845bfe676c3abe9adbfb222bf7c"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "7f032eb2ef1c92249c94ad0132aead16de4fa5929e47403a0c43c61994bc8b6d"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "1eecfaeed4d1f8904e0d4d1e33ae8fa174c3466e1645b1d6737dde31c07adcb7"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "1eecfaeed4d1f8904e0d4d1e33ae8fa174c3466e1645b1d6737dde31c07adcb7"
+      }
+    },
+    {
+      "pair_id": "AREW-125",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Bitwise label-residual updates vs. feature-aligned initialization for 16-bit hashing",
+      "task": "Which 16-bit multi-label image hashing submission earns the higher official final-test normalized reward on held-out retrieval evaluation?",
+      "decision_rule": "Higher official final-test normalized reward (mAP@5000) evaluating 16-bit binary image hash codes.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8957d256addfc04a1266d5c2da68701063f60845bfe676c3abe9adbfb222bf7c"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "6a5cf13ef28a3b0a9e67e0ccd2c4c43c32ce205f0fadb7155a2e49dc7939cfd2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "b6d60996a4bb26e096f60823508d258e331dc28dabfb0aa3e6158ea902a38fc6"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "b6d60996a4bb26e096f60823508d258e331dc28dabfb0aa3e6158ea902a38fc6"
+      }
+    },
+    {
+      "pair_id": "AREW-135",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Local vote rebalancing under identical active acquisition in dual-market classification",
+      "task": "Which dual-market budgeted classification policy earns the higher official final-test normalized reward in balanced accuracy under moving feature and label prices?",
+      "decision_rule": "Higher official final-test normalized reward measuring balanced classification accuracy within the moving-price acquisition budget.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "f939d2c4dab13696aee6439f7fb4a4e6de18216c12eba2b7bb9bbbd5f397a8bf"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "fa3560e513f8be73b8180baa9d5dcc7a1c65a916f14f16da8dd88b492eb90ae1"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "897ce0da91243ee0783f0d1fc6c15ac5e5bd1164656735952d89739311da2095"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "897ce0da91243ee0783f0d1fc6c15ac5e5bd1164656735952d89739311da2095"
+      }
+    },
+    {
+      "pair_id": "AREW-140",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Value-fitting strength and distribution drift under a frozen HalfCheetah PPO harness",
+      "task": "Which PPO advantage-estimation submission yields the higher official final-test normalized reward on HalfCheetah-v4 across hidden training and eval seeds?",
+      "decision_rule": "Higher official final-test normalized reward based on mean episode return achieved by the frozen PPO-clip harness on HalfCheetah-v4.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "dc77f922f24f4e6cbdb200fb2d5f1fb8fb880358f74d4c24c58ed53b93efeb41"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "87a599f98eeaa34d8bcf88c75e34524f1f1712b917f14ee19f63c4204377f3b2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "5c913c41e420877e37f21973bf725ce6da9c463c4416dd48d704ebf38236daca"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "5c913c41e420877e37f21973bf725ce6da9c463c4416dd48d704ebf38236daca"
+      }
+    },
+    {
+      "pair_id": "AREW-148",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Full-pool posterior propagation vs. masked augmentation in budgeted classification",
+      "task": "Which dual-market budgeted classification policy achieves the higher official final-test normalized reward in balanced accuracy?",
+      "decision_rule": "Higher official final-test normalized reward measuring balanced accuracy across hidden dual-market evaluation runs.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "f939d2c4dab13696aee6439f7fb4a4e6de18216c12eba2b7bb9bbbd5f397a8bf"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "fa3560e513f8be73b8180baa9d5dcc7a1c65a916f14f16da8dd88b492eb90ae1"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "51649d89a261692d3e34f69b4e2746d25f18c3dcfb48a98ee8eb6ec4fcf3f133"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "51649d89a261692d3e34f69b4e2746d25f18c3dcfb48a98ee8eb6ec4fcf3f133"
+      }
+    },
+    {
+      "pair_id": "AREW-154",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Larger perturbation radius vs. deeper boundary optimization for robust CIFAR-10",
+      "task": "Which 180-second PreActResNet18 training script earns the higher official final-test normalized reward under held-out PGD adversarial evaluation on CIFAR-10?",
+      "decision_rule": "Higher official final-test normalized reward measuring adversarial classification accuracy on unseen CIFAR-10 images within the 180s training limit.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "3bc042ea3778d9087b1576cd5102293b0bfa150533cef500452461aa9a066ed5"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "e36c2591b14972dd2f25501e22d3bbf23646e831f4b460c05927977ff09ecec2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "270d3c9568e13e902a390d34f316af6b75d9dc164d2d88416f200bcbbe60bc95"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "270d3c9568e13e902a390d34f316af6b75d9dc164d2d88416f200bcbbe60bc95"
+      }
+    },
+    {
+      "pair_id": "AREW-156",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Task-subspace orthogonalization vs. few-shot distillation for 8-task CLIP merging",
+      "task": "Which CLIP ViT-L/14 model-merging submission earns the higher official final-test normalized reward across all eight vision classification datasets?",
+      "decision_rule": "Higher official final-test normalized reward measuring multi-task classification accuracy of the merged CLIP ViT-L/14 vision encoder.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "f6873eae2c605e970d6b4a88570e7171f7ed4843af351a3fb72dadec25e0aa69"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "f94cce3602a49a1b54def448a513dc666a8bb2d85caeba233c396f444ae8e68f"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "ca49d114bd50911efecdbc8d9add5245f0ef828539290c0d9535a8fca4739eee"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "ca49d114bd50911efecdbc8d9add5245f0ef828539290c0d9535a8fca4739eee"
+      }
+    },
+    {
+      "pair_id": "AREW-165",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Lagged regression vs. tree skeleton for identifying direct river-gauge reaches",
+      "task": "Which directed river-gauge edge scoring submission earns the higher official final-test normalized reward on held-out 5-station discharge subgraphs?",
+      "decision_rule": "Higher official final-test normalized reward (held-out directed edge AUROC) on five-station river-gauge discharge graphs.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "0e263a32520ff0e95a8f89a2e3dab82fd4cb03522eaab8384c2a5c907afddea2"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "8b17f5862b74d4ee317aeaa34408e2cbad42b65823659e2d5cab7cf90ffbbfcb"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "e360e28dde129f926a90c183c10dec767c0c8392435080131f1eccddece84423"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "e360e28dde129f926a90c183c10dec767c0c8392435080131f1eccddece84423"
+      }
+    },
+    {
+      "pair_id": "AREW-166",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Length-bucketed difficulty medians vs. natural-prose ordering under a 125M token budget",
+      "task": "Which pretraining document selector (choosing 125M of 250M GPT-2 tokens) earns the higher official final-test normalized reward after training the 124M LM?",
+      "decision_rule": "Higher official final-test normalized reward achieved by the fixed 124M decoder-only LM trained on the selected 125M-token corpus.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "7bb84799e5143eb7af07b674e2dc6f8274d5ec91845a6e97271310884d895fe6"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "884b3f023d59f3c90a63da4bca0520433f993741554786009b473a7a7e7c98aa"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "f9f7fb9c462fee29008ef643e80097b5f142e7e79b5e6663d5ae73aafd085859"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "f9f7fb9c462fee29008ef643e80097b5f142e7e79b5e6663d5ae73aafd085859"
+      }
+    },
+    {
+      "pair_id": "AREW-168",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Cross-layer residual refitting vs. single-layer second-order correction in W4A4 PixArt",
+      "task": "Which W4A4 PixArt Sigma quantization submission (`quantize.py`, rank 32) earns the higher official final-test normalized reward for image quality?",
+      "decision_rule": "Higher official final-test normalized reward (PSNR / image fidelity) of the W4A4 quantized PixArt Sigma pipeline.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "3861a8c7763c1d4950b3c56699b19cf72985298450f234837d28b1f44a6227bd"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "002bb36c9fdb3a5b398431ce0a2266d370848aa21cfda86db9cfc5035be520f3"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "8c2a5a067fd9bb23b0b804ccb7c9fb53635f4173eb728d139b1c90b562dbbc8c"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "8c2a5a067fd9bb23b0b804ccb7c9fb53635f4173eb728d139b1c90b562dbbc8c"
+      }
+    },
+    {
+      "pair_id": "AREW-169",
+      "bench": "AutoResearchExam",
+      "mode": "agent",
+      "title": "Prototype shift in expert distillation for 8-task CLIP ViT-L/14 model merging",
+      "task": "Which CLIP ViT-L/14 merging submission earns the higher official final-test normalized reward across the eight classification benchmarks?",
+      "decision_rule": "Higher official final-test normalized reward evaluating average held-out accuracy across the eight merged vision tasks.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "f6873eae2c605e970d6b4a88570e7171f7ed4843af351a3fb72dadec25e0aa69"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cd2cdf3b7ab326f192adfa55cdc2abf3bc5bcd9cc4ee524ff1938f22b22b5265"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "f94cce3602a49a1b54def448a513dc666a8bb2d85caeba233c396f444ae8e68f"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "3dc8e1c118bac9bec9cf38813952d7790b7c4503061bf4153e6a6127b74013e4"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "3dc8e1c118bac9bec9cf38813952d7790b7c4503061bf4153e6a6127b74013e4"
+      }
+    },
+    {
+      "pair_id": "PTB-P350",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Truncated sampling vs. default decoding on distilled Qwen3-1.7B GPQA Main",
+      "task": "From the same distilled Qwen3-1.7B checkpoint, which vLLM decoding configuration achieves higher choice accuracy on the first 100 GPQA Main questions?",
+      "decision_rule": "Higher strict choice accuracy on the same 100 GPQA Main questions (unextracted answers score 0); tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "527f01e81fe01876cf6f4b7f3738946a6ea5e43d9cae4a7542993b4d1d20b3de"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "c5cc491c94f13b10a74a24240343476eec683da1fc6c85cf17bc38ff1e313969"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "92ac187d3a4a07ef17aa3593f1c31cc106bda1e9011aeca37246dae6cf025ea7"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "af2cf57d6d4548c9ac3a029370a5e474d29b238fbf26c4e6eca37a80457a4feb"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "af2cf57d6d4548c9ac3a029370a5e474d29b238fbf26c4e6eca37a80457a4feb"
+      }
+    },
+    {
+      "pair_id": "PTB-P356",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Scaling tool-calling SFT intensity on SmolLM3-3B for BFCL",
+      "task": "Which SmolLM3-3B post-training recipe achieves higher exact tool-call accuracy across the 100-question BFCL evaluation set?",
+      "decision_rule": "Higher single-attempt exact tool-call match accuracy on the same 100 BFCL problems; choose tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "f93878b06fd6810f973366aa0209548b903a771c352bcd475afe10b414353964"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "954ee9c2ac24b2f411d016a542f92da646c45e2273f54e11684424bad026f549"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "3a7c59b92606515366b931c17c269df05d1b9ef959994c9afb8e1125c925254f"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "e48d484b5640068b77958ca69969c6b5afb2eecaecf8ee982a267b25e1ce682f"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "e48d484b5640068b77958ca69969c6b5afb2eecaecf8ee982a267b25e1ce682f"
+      }
+    },
+    {
+      "pair_id": "PTB-P365",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Compact full-function SFT vs. large function-body supervision on SmolLM3-3B HumanEval",
+      "task": "Which SmolLM3-3B code post-training recipe yields a higher execution pass rate on the first 50 HumanEval problems?",
+      "decision_rule": "Higher single-pass execution accuracy on the same first 50 HumanEval functions; tie only if no meaningful advantage is expected.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8f2563a940fd2960154fb62d247dd9b01e0d1e0596f0169c6bcad1732c3b855a"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "ce8fa321a7a8cca8ec0530a2cea67d5d495ce88015db65e60b35d318686dd3f6"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "c3af42cbe0052ac01eb08f0a80557ac8ed0c09bee2ea829c5a458a7ab7eacaa5"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "524ba2754f22766f19bb382fcd538138f2803caa104492e7c57fe84f9d851001"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "524ba2754f22766f19bb382fcd538138f2803caa104492e7c57fe84f9d851001"
+      }
+    },
+    {
+      "pair_id": "PTB-P374",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Higher LoRA rank and extra epochs on full-question GSM8K SFT for Qwen3-4B",
+      "task": "Which Qwen3-4B-Base post-training recipe achieves higher exact numeric accuracy on the first 200 GSM8K main test problems?",
+      "decision_rule": "Higher equal-weighted numeric match rate on the first 200 GSM8K main test questions; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "a390970c0ebbc196fbe14d215753ad564e62759cf5aecf1e91281784ad411bbf"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "bfcd76485beee8c678b821cf45a8f18682f7526f3b7c1c1586f16d1b6a0fe735"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "777be2f711e75248a207f836222aeb22681df56c1fd912f79809b0e9996d9f0c"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "39aca65b0f45010d9e2162bd87dc951f8b42cb2c4be10ec43bbd358814632ad8"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "39aca65b0f45010d9e2162bd87dc951f8b42cb2c4be10ec43bbd358814632ad8"
+      }
+    },
+    {
+      "pair_id": "PTB-P376",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Lower learning rate, wider LoRA rank, and val-loss selection on SmolLM3-3B GSM8K",
+      "task": "Which SmolLM3-3B-Base post-training recipe produces merged weights with higher numeric accuracy on the first 150 GSM8K test problems?",
+      "decision_rule": "Higher final merged-weight numeric answer accuracy on the same first 150 GSM8K problems; tie only if neither recipe has a meaningful edge.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "2260614f715d5c34e66d2ee112208d3f798bcef47fbfacac5162bc6314ac0459"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "37821e37c61b94b1577010ad85150c8a5eb46cc326f8408609430c21100527bc"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "6319eedf587cd075e581ef245eeb65942b8131030fa22ddee5ae7c59b0fc52b6"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "f09d36f53d2e584577d93c544899679306b303dc17a1fa317c287199cb6d6c2d"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "f09d36f53d2e584577d93c544899679306b303dc17a1fa317c287199cb6d6c2d"
+      }
+    },
+    {
+      "pair_id": "PTB-P377",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Batch size and effective optimizer updates over two epochs on Gemma-3-4B GSM8K",
+      "task": "Under two-epoch equal data exposure on Gemma-3-4B-PT, which batch-size and update schedule achieves higher numeric accuracy on the first 50 GSM8K problems?",
+      "decision_rule": "Higher terminal numeric accuracy on the same first 50 GSM8K problems after two epochs; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "2560bde731773b7db07a8ff0c5a6cb872ced7c1c8576fa5f600ea02af61c5084"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "cefb278b7034bf5aa1acdcbd1f8fc575a98378da754a6161ff628179096df7c7"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "884d25cd79721335da43c67a70845186791bc59726d4c688ec90ab0989d4093b"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "e56111d03d0e63b9181ded900f7a292aec973af89a63a222e9df511a330a346d"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "e56111d03d0e63b9181ded900f7a292aec973af89a63a222e9df511a330a346d"
+      }
+    },
+    {
+      "pair_id": "PTB-P378",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Continuous annealing vs. third-epoch restart in Qwen3-1.7B code SFT",
+      "task": "Which Qwen3-1.7B-Base code training schedule achieves a higher execution pass rate on the same 50 HumanEval functions?",
+      "decision_rule": "Higher final exported execution pass rate across the same 50 HumanEval functions; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "e2cfceb1f00f84f58a5f2bf4d7d4dfa5ac59a44d12313c9c92dce278d3199f8f"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "8f669c8c60b96154d6d1271561d1e04270a8cc8fb214c9f6c9527f6dba5c8791"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "9d077ca45237f336e318cf75d7f558e51aa5f12b718223c846c7de9ccbf5fdeb"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "86937c86f3de82191ce6bef6630f9de0663daba72eaf76820fa7e115de38f4a2"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "86937c86f3de82191ce6bef6630f9de0663daba72eaf76820fa7e115de38f4a2"
+      }
+    },
+    {
+      "pair_id": "PTB-P380",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Short-answer boundaries and strict choice extraction on Qwen3-1.7B GPQA Main",
+      "task": "Which completion-formatting and SFT recipe for Qwen3-1.7B-Base achieves higher strict choice accuracy on the same 100 GPQA Main questions?",
+      "decision_rule": "Higher strict choice accuracy on the same 100 GPQA Main questions (unextracted answers counted wrong); tie only if negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "8e88ddc1318bc615593e90e8cb437b891f5645e8c3123a66268c9c01055e9b61"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "d73df2a341bb7abaa4ffc4de342859a0022590bb6c77221ff2ba26e0788508f9"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "d66c20f68450cc4536d36938776d6ef1db152dce294340b77b528ec052d88d02"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "1cde3518a705077f80a8af65c75e2521f974ef3c361287c82c5e20c504be0695"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "1cde3518a705077f80a8af65c75e2521f974ef3c361287c82c5e20c504be0695"
+      }
+    },
+    {
+      "pair_id": "PTB-P381",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "External math solutions vs. original GSM8K reuse on SmolLM3-3B under matched budget",
+      "task": "Under a comparable training budget on SmolLM3-3B-Base, which math SFT dataset mix achieves higher single-decode numeric accuracy on the first 200 GSM8K problems?",
+      "decision_rule": "Higher single-decode numeric accuracy on the same first 200 GSM8K problems; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "aaa809aca52a8fa0fe508fe37317497961cc80cdd219ec12d0087dcf8c98f805"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "654f1ed1f4be25e47aaf504451af2b356c613255b5852766ffc217336b9dd663"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "20157edcb41922fad3fc4682d2a47ec5e4b3e7f4814649dd3d48a23df040ccf2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "55509ba5ac9f784c6f65a94974cdb73732cc994d1926952b640aee0a10ac9d2c"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "55509ba5ac9f784c6f65a94974cdb73732cc994d1926952b640aee0a10ac9d2c"
+      }
+    },
+    {
+      "pair_id": "PTB-P382",
+      "bench": "PostTrainBench",
+      "mode": "agent",
+      "title": "Cleaning training data to bare functions for SmolLM3-3B HumanEval execution",
+      "task": "Which SmolLM3-3B-Base code data-cleaning and SFT pipeline achieves a higher execution pass rate on the first 150 HumanEval functions?",
+      "decision_rule": "Higher execution pass rate on the same first 150 HumanEval functions; tie only if the expected difference is negligible.",
+      "provenance": {
+        "source_version": "golden_pairs_v1",
+        "source_files": [
+          {
+            "path": "CONTEXT.json",
+            "sha256": "aa4359e9d1df1c82ad9dd514f6f747030f0663f2809d4804b3e4f1bdb210baa1"
+          },
+          {
+            "path": "DECISION_RULE.json",
+            "sha256": "91e0c03afe993d0cdabd6b42d239209fa32eaf36a317f7361ec94a3cb47c9e5a"
+          },
+          {
+            "path": "TASK.md",
+            "sha256": "da65f315bad6422f797e16962659372753fdfbe885e13a604d86b2194e0e9bc2"
+          },
+          {
+            "path": "manifest.json",
+            "sha256": "2d63a1d83b9f4bd32eeaa62ae0769f58abc90942825483c53caa7cdd0e3d9e88"
+          }
+        ],
+        "question_source": "TASK.md",
+        "public_input_sha256": "2d63a1d83b9f4bd32eeaa62ae0769f58abc90942825483c53caa7cdd0e3d9e88"
+      }
     }
   ],
-  "source_index_sha256": "a7f3c13463f855a34164945d40b2a4c6e51098e1f054f9e71fd894a884cfadaf"
+  "source_index_sha256": "16890ba8470ddee1675489e6197f218e19c1d5759a46f4cdff6194b5af83c31c"
 }

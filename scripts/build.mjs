@@ -7,7 +7,7 @@ const read = p => readFileSync(resolve(root, p), 'utf8');
 const dataset = JSON.parse(read('data/public-benchmark.json'));
 const release510 = JSON.parse(read('data/public-release-510.json'));
 const cases = JSON.parse(read('data/public-cases.json'));
-const tasks = JSON.parse(read('data/public-tasks-527.json'));
+const tasks = JSON.parse(read('data/public-tasks-576.json'));
 const archivedTasks = JSON.parse(read('data/public-tasks.json'));
 const runtime = JSON.parse(read('data/public-runtime.json'));
 const blogStats = JSON.parse(read('data/blog-stats.json'));
@@ -60,7 +60,7 @@ function leadFigure(release, compact = false) {
   const agent = byMode('agent'), reasoning = byMode('reasoning');
   const base = all.all.baselines.random_ab;
   const W = compact ? 400 : 720, L = compact ? 142 : 196, R = compact ? 42 : 56, top = 34, rowH = compact ? 24 : 26, H = top + rows.length * rowH + 30;
-  const x = v => L + (v / 0.8) * (W - L - R);
+  const x = v => L + (v / 0.85) * (W - L - R);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   let g = '';
   for (const t of compact ? [0, 0.2, 0.4, 0.6, 0.8] : [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]) {
@@ -91,7 +91,7 @@ function leadFigure(release, compact = false) {
 function meanJudgmentTimings() {
   const boards = release510.boards.all.all.rows;
   const timings = new Map(boards.map(model => [model.id, new Map()]));
-  const [header, ...lines] = read('data/public-judgment-times-527.csv').trimEnd().split(/\r?\n/);
+  const [header, ...lines] = read('data/public-judgment-times-576.csv').trimEnd().split(/\r?\n/);
   if (header !== 'configuration_id,pair_id,repeat,successful_requests,retained_tool_calls,successful_request_seconds,tool_seconds,pre_dispatch_wait_seconds,dispatch_to_first_recorded_response_seconds') {
     throw new Error('Unexpected judgment timing columns');
   }
@@ -114,7 +114,8 @@ function meanJudgmentTimings() {
   const mean = values => values.reduce((total, value) => total + value, 0) / values.length;
   return Object.fromEntries(boards.map(model => {
     const pairs = [...timings.get(model.id).values()];
-    if (pairs.length !== catalog.size || pairs.reduce((sum, repeats) => sum + repeats.size, 0) !== model.valid) {
+    const expectedPairs = model.id === 'qwen3.8-flash' ? catalog.size - 1 : catalog.size;
+    if (pairs.length !== expectedPairs || pairs.reduce((sum, repeats) => sum + repeats.size, 0) !== model.valid) {
       throw new Error(`Timing coverage differs from the leaderboard for ${model.name}`);
     }
     const average = field => mean(pairs.map(repeats => mean([...repeats.values()].map(r => r[field]))));
@@ -146,12 +147,12 @@ for (const model of release510.boards.all.all.rows) {
     t.firstResponseSeconds, t.apiSeconds - t.firstResponseSeconds].map(s => (s / 60).toFixed(4));
   timingSummary.push([model.id, catalog.size, model.valid, ...minutes, t.calls.toFixed(4)].join(','));
 }
-writeFileSync(resolve(root, 'dist/model-timing-audit-527.csv'), timingSummary.join('\n') + '\n');
+writeFileSync(resolve(root, 'dist/model-timing-audit-576.csv'), timingSummary.join('\n') + '\n');
 writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(dataset, null, 2) + '\n');
-for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-527.json', 'public-tasks-527.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json', 'public-judgment-times-527.csv']) {
+for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-576.json', 'public-tasks-576.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json', 'public-judgment-times-576.csv']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));
 }
-copyFileSync(resolve(root, 'data', 'public-release-510.json'), resolve(root, 'dist', 'public-release-527.json'));
+copyFileSync(resolve(root, 'data', 'public-release-510.json'), resolve(root, 'dist', 'public-release-576.json'));
 mkdirSync(resolve(root, 'dist/assets/runtime'), { recursive: true });
 for (const model of runtime.models) {
   for (const ext of ['svg', 'png']) {

@@ -1,4 +1,4 @@
-"""Public task catalog for the 527-pair leaderboard."""
+"""Public task catalog for the 576-pair leaderboard."""
 from collections import Counter
 from hashlib import sha256
 import json
@@ -13,7 +13,7 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 class OfficialCatalogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.raw = (DATA / "public-tasks-527.json").read_text()
+        cls.raw = (DATA / "public-tasks-576.json").read_text()
         cls.catalog = json.loads(cls.raw)
         cls.tasks = cls.catalog["tasks"]
 
@@ -22,8 +22,8 @@ class OfficialCatalogTests(unittest.TestCase):
         # Its ID set also matches the deduplicated official trajectory index.
         rows = sorted("\t".join((t["pair_id"], t["bench"], t["mode"])) for t in self.tasks)
         digest = sha256(("\n".join(rows) + "\n").encode()).hexdigest()
-        self.assertEqual(digest, "cfd702f4ed7963cb77ab8f815d439d92d32236165dbe65ac379508c4d56046a0")
-        self.assertEqual(self.catalog["task_count"], 527)
+        self.assertEqual(digest, "1d760f2aff24cdbf4d61c2fef369e2c1d25a0ca4cc3bed41f362d78df9231b11")
+        self.assertEqual(self.catalog["task_count"], 576)
         self.assertEqual(len({t["pair_id"] for t in self.tasks}), len(self.tasks))
         counts = Counter()
         for category in json.loads((DATA / "public-release-510.json").read_text())["categories"]:
@@ -53,7 +53,7 @@ class OfficialCatalogTests(unittest.TestCase):
 
     def test_questions_and_source_bindings(self):
         self.assertEqual(self.catalog["source_index_sha256"],
-                         "a7f3c13463f855a34164945d40b2a4c6e51098e1f054f9e71fd894a884cfadaf")
+                         "16890ba8470ddee1675489e6197f218e19c1d5759a46f4cdff6194b5af83c31c")
         statements = Counter()
         for task in self.tasks:
             with self.subTest(pair=task["pair_id"]):
@@ -67,7 +67,7 @@ class OfficialCatalogTests(unittest.TestCase):
                 self.assertIn(statement, {ref["path"] for ref in provenance["source_files"]})
                 self.assertRegex(provenance["public_input_sha256"], r"^[0-9a-f]{64}$")
                 statements[statement] += 1
-        self.assertEqual(statements, {"TASK.md": 478, "description.md": 49})
+        self.assertEqual(statements, {"TASK.md": 509, "description.md": 67})
 
     def test_questions_preserve_the_experimental_decision(self):
         by_id = {task["pair_id"]: task for task in self.tasks}

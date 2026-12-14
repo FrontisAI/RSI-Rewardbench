@@ -113,6 +113,7 @@
 
   // Short readable model names
   const SHORT_MODEL = {
+    'gpt-6.3-astra:xhigh': 'GPT 6.3 Astra xhigh',
     'gpt-6.2-astra:xhigh': 'GPT 6.2 Astra xhigh',
     'gpt-6.2-sol:xhigh': 'GPT 6.2 Sol xhigh',
     'gpt-6.1-sol:xhigh': 'GPT 6.1 Sol xhigh',
@@ -132,6 +133,7 @@
 
   // Closed-source (proprietary) vs. Open-weight classification
   const MODEL_OPENNESS = {
+    'gpt-6.3-astra:xhigh': 'closed',
     'gpt-6.2-astra:xhigh': 'closed',
     'gpt-6.2-sol:xhigh': 'closed',
     'gpt-6.1-sol:xhigh': 'closed',
@@ -738,11 +740,11 @@
 
     // Left panel: Overall
     const lx0 = 242, lx1 = 550;
-    const xL = v => lx0 + (v / 76) * (lx1 - lx0);
+    const xL = v => lx0 + (v / 84) * (lx1 - lx0);
 
     // Right panel: Agent vs Reasoning dumbbell
     const rx0 = 598, rx1 = 892;
-    const xR = v => rx0 + ((v - 15) / 68) * (rx1 - rx0);
+    const xR = v => rx0 + ((v - 15) / 72) * (rx1 - rx0);
 
     txt(svg, lx0, 24, `Overall accuracy, ${totalPairs} pairs (95% CI)`, { display: true, size: 13.6, weight: 600, fill: C.ink });
     txt(svg, rx0, 24, `Agent (${nAg}) vs. Reasoning (${nRe})`, { display: true, size: 13.6, weight: 600, fill: C.ink });
@@ -905,6 +907,7 @@
           id: b.name,
           l1: b.name
             .replace('Terminal-Bench Science', 'TB-Sci')
+            .replace('AutoResearchExam', 'AutoRes.')
             .replace('PostTrainBench', 'PostTrain')
             .replace('MLAgentBench', 'MLAgent')
             .replace('KernelBench', 'Kernel')
@@ -932,10 +935,12 @@
     const cellW = (x1 - x0) / cols.length;
 
     // Top-left Openness legend
+    const nClosed = rowsAll.filter(r => !isOpenModel(r)).length;
+    const nOpen = rowsAll.length - nClosed;
     drawOpenPill(svg, 24, 16, false);
-    txt(svg, 70, 20, 'Closed-source (7)', { size: 11.6, fill: C.muted });
+    txt(svg, 70, 20, `Closed-source (${nClosed})`, { size: 11.6, fill: C.muted });
     drawOpenPill(svg, 178, 16, true);
-    txt(svg, 224, 20, 'Open-weight (7)', { size: 11.6, fill: C.muted });
+    txt(svg, 224, 20, `Open-weight (${nOpen})`, { size: 11.6, fill: C.muted });
 
     // Colorbar legend top right
     const cbX = x1 - 180, cbY = 8, cbW = 160;
@@ -1110,8 +1115,8 @@
       (q.seconds < p.seconds || q.accuracy > p.accuracy)
     )).sort((a, b) => a.seconds - b.seconds);
     const x = seconds => left + (right - left) * Math.log(1620 / seconds) / Math.log(1620 / 21);
-    const y = accuracy => bottom - (bottom - top) * (accuracy * 100 - 28) / 36;
-    const svg = makeSvg(W, H, 'Accuracy and mean active judgment time for all 14 official configurations on 527 pairs');
+    const y = accuracy => bottom - (bottom - top) * (accuracy * 100 - 28) / 42;
+    const svg = makeSvg(W, H, `Accuracy and mean active judgment time for all ${points.length} official configurations on ${release510.pair_count} pairs`);
     const desc = points.map(p => p.name + ', ' + (p.accuracy * 100).toFixed(2) + '%, ' + p.seconds.toFixed(1) + ' seconds');
     svg.appendChild(el('desc', {}, desc.join('. ')));
 
@@ -1127,14 +1132,14 @@
       svg.appendChild(el('line', { x1: px, y1: top, x2: px, y2: bottom, stroke: C.grid }));
       txt(svg, px, bottom + 21, label, { mono: true, size: 13, anchor: 'middle', fill: C.slate });
     }
-    for (const percent of [30, 35, 40, 45, 50, 55, 60]) {
+    for (const percent of [30, 35, 40, 45, 50, 55, 60, 65, 70]) {
       const py = y(percent / 100);
       svg.appendChild(el('line', { x1: left, y1: py, x2: right, y2: py, stroke: C.grid }));
       txt(svg, left - 9, py + 4, percent + '%', { mono: true, size: 13, anchor: 'end', fill: C.slate });
     }
     svg.appendChild(el('path', { d: 'M' + left + ' ' + top + 'V' + bottom + 'H' + right, stroke: C.border, fill: 'none' }));
     txt(svg, (left + right) / 2, bottom + 46, 'Mean active judgment time per pair (log scale, faster to the right)', { anchor: 'middle', fill: C.slate });
-    txt(svg, 19, (top + bottom) / 2, 'Accuracy on 527 pairs', {
+    txt(svg, 19, (top + bottom) / 2, `Accuracy on ${release510.pair_count} pairs`, {
       anchor: 'middle', fill: C.slate, transform: 'rotate(-90 19 ' + (top + bottom) / 2 + ')'
     });
     svg.appendChild(el('polyline', {
@@ -1144,11 +1149,17 @@
 
     // Offset nearby labels without changing the measured positions.
     const offsets = {
-      'gpt-6.2-astra:xhigh': [0, -13, 'middle'],
+      'gpt-6.3-astra:xhigh': [12, -8, 'start'],
+      'gpt-6.2-astra:xhigh': [12, -10, 'start'],
+      'gpt-6.2-sol:xhigh': [-10, 4, 'end'],
       'gpt-6.1-terra': [-10, 19, 'end'],
       'gemini-4-argon': [-9, -8, 'end'],
+      'claude-opus-5-5': [10, -4, 'start'],
+      'claude-sonnet-5-5': [10, 6, 'start'],
       'hy4': [-9, 4, 'end'],
       'kimi-k3.1-pro': [-10, -8, 'end'],
+      'MiniMax-M4:max': [8, 16, 'start'],
+      'qwen4-max:xhigh': [10, -8, 'start'],
       'qwen3.8-flash': [6, -9, 'start'],
       'glm-5.3-flash': [0, 18, 'middle']
     };

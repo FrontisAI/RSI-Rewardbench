@@ -1,18 +1,18 @@
 # RSI-Rewardbench public data
 
-The [leaderboard export](https://frontisai.github.io/RSI-Rewardbench/public-release-527.json) covers 14 model configurations on 527 pairs from 31 benchmarks. Each pair has equal weight. [Evaluation protocol](../docs/protocol.md)
+The [leaderboard export](https://frontisai.github.io/RSI-Rewardbench/public-release-576.json) covers 15 model configurations on 576 pairs from 31 benchmarks. Each pair has equal weight. [Evaluation protocol](../docs/protocol.md)
 
 The `boards` object groups results by category and input mode. Each board gives the number of pairs, ranked model accuracies, baseline accuracies and source-benchmark breakdowns. Accuracies are ratios between 0 and 1.
 
 ## Tasks and case studies
 
-- [Task catalog](public-tasks-527.json) contains the English question, decision rule and source-file fingerprints for every official pair. [Catalog verification](../docs/task-catalog.md)
+- [Task catalog](public-tasks-576.json) contains the English question, decision rule and source-file fingerprints for every official pair. [Catalog verification](../docs/task-catalog.md)
 - [Homepage case studies](public-cases.json) contain the saved responses and source evidence for the three examples in the case explorer. [Case provenance](../docs/case-provenance.md)
-- [Blog case data](public-cases-527.json) contains one scored response per official model configuration for each of the three examples, with the selected response file’s SHA-256.
+- [Blog case data](public-cases-576.json) contains one scored response per official model configuration for each of the three examples, with the selected response file’s SHA-256.
 
 ## Leaderboard timing data
 
-Figure 10 uses [per-judgment timing records](public-judgment-times-527.csv) for all 9,015 scored answers. Each row identifies an official configuration, pair and repeat, with separate durations for successful API requests, retained tools, and pre-dispatch waits on those successful calls. The pre-dispatch column is excluded from active time. Tool elapsed time includes I/O and thread scheduling. The first-recorded-response column measures time from dispatch to the first recorded response marker. Some adapters record that marker after receiving the entire response. The model clock starts at client dispatch and ends on receipt of the successful response. Network transit and provider-side waiting are included in that interval. Recoveries are traced to the scored response, excluding discarded turns, failed transports, local queueing, backoff and timeout waits. The build averages valid judgment times within each pair and then averages the 527 pair means for each configuration. Accuracy comes from the same official leaderboard rows.
+Figure 10 uses [per-judgment timing records](public-judgment-times-576.csv) for all 10,276 scored answers. Each row identifies an official configuration, pair and repeat, with separate durations for successful API requests, retained tools, and pre-dispatch waits on those successful calls. The pre-dispatch column is excluded from active time. Tool elapsed time includes I/O and thread scheduling. The first-recorded-response column measures time from dispatch to the first recorded response marker. Some adapters record that marker after receiving the entire response. The model clock starts at client dispatch and ends on receipt of the successful response. Network transit and provider-side waiting are included in that interval. Recoveries are traced to the scored response, excluding discarded turns, failed transports, local queueing, backoff and timeout waits. The build averages valid judgment times within each pair and then averages the timed pair means for each configuration (576 pairs for 14 models, and 575 valid pairs for `qwen3.8-flash` where `PTB-P356` remained unresolved). Accuracy comes from the same official leaderboard rows.
 
 ## Runtime study
 

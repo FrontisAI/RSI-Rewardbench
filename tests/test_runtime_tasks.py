@@ -17,10 +17,10 @@ class RuntimeTaskTests(unittest.TestCase):
         rows = json.loads((DATA / 'public-runtime-tasks.json').read_text())['tasks']
         cls.tasks = {r['pair_id']: r for r in rows}
         assert len(cls.tasks) == len(rows)
-        cls.catalog = {t['pair_id']: t for t in json.loads((DATA / 'public-tasks-527.json').read_text())['tasks']}
+        cls.catalog = {t['pair_id']: t for t in json.loads((DATA / 'public-tasks-576.json').read_text())['tasks']}
 
     def test_official_judgment_times_match_task_traces_and_frontier(self):
-        with (DATA / 'public-judgment-times-527.csv').open(newline='') as source:
+        with (DATA / 'public-judgment-times-576.csv').open(newline='') as source:
             records = list(csv.DictReader(source))
         by_model = defaultdict(lambda: defaultdict(dict))
         for row in records:
@@ -35,7 +35,8 @@ class RuntimeTaskTests(unittest.TestCase):
         self.assertEqual(set(by_model), set(board))
         times = {}
         for model, pairs in by_model.items():
-            self.assertEqual(set(pairs), set(self.catalog))
+            expected_ids = set(self.catalog) - ({'PTB-P356'} if model == 'qwen3.8-flash' else set())
+            self.assertEqual(set(pairs), expected_ids)
             self.assertEqual(sum(map(len, pairs.values())), board[model]['valid'])
             times[model] = mean(mean(repeats.values()) for repeats in pairs.values())
         self.assertEqual(set(by_model['claude-sonnet-5-5']['AAB15-P016']), {1, 3})
@@ -50,10 +51,10 @@ class RuntimeTaskTests(unittest.TestCase):
             and (times[n] < times[m] or board[n]['accuracy'] > board[m]['accuracy'])
             for n in board)}
         self.assertEqual({m: round(times[m], 1) for m in frontier},
-                         {'gpt-6.2-astra:xhigh': 90.5, 'gpt-6.1-terra': 28.2})
+                         {'gpt-6.3-astra:xhigh': 233.6, 'gpt-6.2-astra:xhigh': 88.9, 'gpt-6.1-terra': 28.2})
 
     def test_hy4_pre_dispatch_wait_is_separate_from_active_time(self):
-        with (DATA / 'public-judgment-times-527.csv').open(newline='') as source:
+        with (DATA / 'public-judgment-times-576.csv').open(newline='') as source:
             pairs = defaultdict(list)
             for row in csv.DictReader(source):
                 request = float(row['successful_request_seconds'])
@@ -63,11 +64,11 @@ class RuntimeTaskTests(unittest.TestCase):
                 self.assertTrue(0 <= first_response <= request)
                 if row['configuration_id'] == 'hy4':
                     pairs[row['pair_id']].append((request, float(row['tool_seconds']), wait))
-        self.assertEqual(len(pairs), 527)
+        self.assertEqual(len(pairs), 576)
         minutes = [mean(mean(run[i] for run in repeats) for repeats in pairs.values()) / 60
                    for i in range(3)]
-        self.assertEqual([round(value, 2) for value in minutes], [10.88, 1.36, 22.31])
-        self.assertAlmostEqual(sum(minutes[:2]), 12.24, places=2)
+        self.assertEqual([round(value, 2) for value in minutes], [10.72, 1.25, 20.42])
+        self.assertAlmostEqual(sum(minutes[:2]), 11.97, places=2)
 
     def test_candidate_inputs_and_measured_stages(self):
         for pair_id, row in self.tasks.items():

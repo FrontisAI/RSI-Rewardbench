@@ -258,7 +258,7 @@
       "experiment_seconds": 7751.932159304619,
       "scope": "time_to_target",
       "cohort": "release510",
-      "cohort_pairs": 3,
+      "cohort_pairs": 8,
       "scope_label": "Elapsed time to the first validation that met the target. Each candidate uses the median of five runs.",
       "golden_counts": {
         "golden2": 0,
@@ -278,7 +278,7 @@
       "experiment_seconds": 1763.4599058628082,
       "scope": "training_to_final_evaluation",
       "cohort": "release510",
-      "cohort_pairs": 1,
+      "cohort_pairs": 2,
       "scope_label": "Training start through the final policy evaluation, averaged over three seeds per candidate.",
       "golden_counts": {
         "golden2": 0,

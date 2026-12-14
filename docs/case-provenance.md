@@ -2,7 +2,7 @@
 
 The homepage presents three Golden2 cases from AI4AIbench, KernelBench and nanoGPT. Each has three recorded runs for each of five models. Across the 45 runs, 44 have accepted final explanations and one records a Claude Sonnet refusal. [Golden2 case data](../data/public-cases.json)
 
-The separate blog case file covers KBV3N-083, tbsci6-mechanisms-03 and FINCH-025-AG1. It contains the first valid indexed answer for each of the 14 official configurations on each case. [Blog case data](../data/public-cases-527.json)
+The separate blog case file covers KBV3N-083, tbsci6-mechanisms-03 and FINCH-025-AG1. It contains the first valid indexed answer for each of the 15 official configurations on each case. [Blog case data](../data/public-cases-576.json)
 
 ## Included task evidence
 

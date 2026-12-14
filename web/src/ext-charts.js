@@ -119,7 +119,7 @@
     const xL = v => lx0 + (v / 74) * (lx1 - lx0);
     const xR = v => rx0 + (v / b.xlim) * (rx1 - rx0);
 
-    txt(svg, lx0, 64, 'RSI-Rewardbench (527 pairs, %)', { display: true, size: 12.6, weight: 600, fill: C.ink });
+    txt(svg, lx0, 64, 'RSI-Rewardbench (576 pairs, %)', { display: true, size: 12.6, weight: 600, fill: C.ink });
     txt(svg, rx0, 64, b.axis_label, { display: true, size: 12.6, weight: 600, fill: C.ink });
 
     // Vertical gridlines
@@ -196,13 +196,13 @@
     frontiercs2: {
       'gpt-6.2-astra:xhigh': [-8, 12, 'end'],
       'gpt-6.2-sol:xhigh':   [8, -11, 'start'],
-      'gemini-4-argon':      [2, -16, 'middle'],
+      'gemini-4-argon':      [8, 12, 'start'],
       'claude-opus-5-5':     [-8, 10, 'end'],
       'gpt-6.1-terra':       [9, 2, 'start'],
       'claude-sonnet-5-5':   [-2, -15, 'middle'],
       'MiniMax-M4:max':      [-8, 10, 'end'],
       'kimi-k3.1-pro':       [9, 2, 'start'],
-      'qwen4-max:xhigh':     [-8, -8, 'end'],
+      'qwen4-max:xhigh':     [-8, -12, 'end'],
       'glm-5.3-flash':       [9, 10, 'start'],
       'deepseek-v4.1-flash': [9, -11, 'start'],
     },
@@ -226,7 +226,7 @@
       'kimi-k3.1-pro':       [9, -10, 'start'],
     },
     posttrainbench: {
-      'gpt-6.2-astra:xhigh': [-7, -14, 'end'],
+      'gpt-6.2-astra:xhigh': [-10, 4, 'end'],
       'gemini-4-argon':      [9, -9, 'start'],
       'claude-opus-5-5':     [-8, 8, 'end'],
       'qwen4-max:xhigh':     [9, -10, 'start'],
@@ -247,7 +247,7 @@
     txt(svg, 148, 22, 'Open-weight', { size: 12.0, fill: C.muted });
     svg.appendChild(el('line', { x1: 244, y1: 18, x2: 266, y2: 18, stroke: '#8f98a2', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
     txt(svg, 272, 22, 'OLS linear fit', { size: 12.0, fill: C.muted });
-    txt(svg, W - 20, 22, 'X-axis: RSI-Rewardbench (527 pairs, %)', { size: 11.8, anchor: 'end', fill: C.muted });
+    txt(svg, W - 20, 22, 'X-axis: RSI-Rewardbench (576 pairs, %)', { size: 11.8, anchor: 'end', fill: C.muted });
 
     const panels = [
       { bx: 18,  by: 38, bw: 432, bh: 268 },
@@ -281,7 +281,8 @@
       for (let v = xMin; v <= xMax + 0.1; v += xStep) {
         const px = xOf(v);
         svg.appendChild(el('line', { x1: px, y1: gy0, x2: px, y2: gy1, stroke: C.grid, 'stroke-width': 1 }));
-        txt(svg, px, gy1 + 15, `${v}%`, { mono: true, size: 10.6, anchor: 'middle', fill: C.muted });
+        const isOrigin = v === xMin;
+        txt(svg, isOrigin ? px + 3 : px, gy1 + 16, `${v}%`, { mono: true, size: 10.6, anchor: isOrigin ? 'start' : 'middle', fill: C.muted });
       }
       const yStep = (yMax - yMin) > 50 ? 20 : (yMax - yMin) > 20 ? 10 : 5;
       for (let v = yMin; v <= yMax + 0.1; v += yStep) {

@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="RSI-Rewardbench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 527 pairs from 31 benchmarks, 14 model configurations.">
+  <meta name="description" content="RSI-Rewardbench tests whether a model can tell which of two candidate solutions to an AI research task will perform better before either is run. 576 pairs from 31 benchmarks, 15 model configurations.">
   <meta property="og:title" content="RSI-Rewardbench">
-  <meta property="og:description" content="Can a model tell which candidate solution will win before it runs? 527 pairs from 31 AI-for-AI benchmarks, 14 model configurations, scored against measured results.">
+  <meta property="og:description" content="Can a model tell which candidate solution will win before it runs? 576 pairs from 31 AI-for-AI benchmarks, 15 model configurations, scored against measured results.">
   <meta property="og:url" content="https://frontisai.github.io/RSI-Rewardbench/">
   <link rel="canonical" href="https://frontisai.github.io/RSI-Rewardbench/">
   <meta property="og:type" content="website">
@@ -60,11 +60,11 @@
           <div class="eyebrow">
             <i class="node pulse" aria-hidden="true"></i>
             <span>RSI-Rewardbench</span>
-            <span class="version-pill">527-PAIR RELEASE</span>
+            <span class="version-pill">576-PAIR RELEASE</span>
           </div>
           <h1>Can a model judge AI research before it runs?</h1>
           <p class="hero-lead">RSI-Rewardbench gives a model two candidate solutions to the same research task and asks which will perform better. It cannot run either one. Its answer is scored against the result measured in the sandbox.</p>
-          <p class="hero-description">The 527 pairs come from real agent runs on 31 public AI-for-AI benchmarks, covering kernel optimization, ML engineering, model training and mathematical optimization. Each pair includes the task, its resource budget and the research state at the time.</p>
+          <p class="hero-description">The 576 pairs come from real agent runs on 31 public AI-for-AI benchmarks, covering kernel optimization, ML engineering, model training and mathematical optimization. Each pair includes the task, its resource budget and the research state at the time.</p>
           <div class="hero-actions">
             <a href="#leaderboard" class="button primary">
               <span>Leaderboard</span>
@@ -129,7 +129,7 @@
 
       <div class="wrap stat-strip">
         <div class="stat-cell">
-          <strong data-count="527">527</strong>
+          <strong data-count="576">576</strong>
           <span>preference pairs</span>
         </div>
         <div class="stat-cell">
@@ -137,7 +137,7 @@
           <span>source benchmarks</span>
         </div>
         <div class="stat-cell">
-          <strong id="model-count" data-count="14">14</strong>
+          <strong id="model-count" data-count="15">15</strong>
           <span>model configurations</span>
         </div>
         <div class="stat-cell">
@@ -145,7 +145,7 @@
           <span>evaluation modes</span>
         </div>
         <div class="stat-cell">
-          <strong data-count="9015">9,015</strong>
+          <strong data-count="10276">10,276</strong>
           <span>scored answers</span>
         </div>
       </div>
@@ -171,8 +171,8 @@
               <button type="button" data-board="reasoning" aria-pressed="false">Reasoning <span></span></button>
             </div>
             <div class="segmented board-openness" role="group" aria-label="Model release type">
-              <button type="button" class="active" data-openness="all" aria-pressed="true">All <span>14</span></button>
-              <button type="button" data-openness="closed" aria-pressed="false"><i class="openness-dot is-closed" aria-hidden="true"></i>Closed <span>7</span></button>
+              <button type="button" class="active" data-openness="all" aria-pressed="true">All <span>15</span></button>
+              <button type="button" data-openness="closed" aria-pressed="false"><i class="openness-dot is-closed" aria-hidden="true"></i>Closed <span>8</span></button>
               <button type="button" data-openness="open" aria-pressed="false"><i class="openness-dot is-open" aria-hidden="true"></i>Open-weight <span>7</span></button>
             </div>
           </div>
@@ -275,7 +275,7 @@
             <div class="build-figure"><svg class="ill" viewBox="0 0 360 260" role="img" aria-label="Measured results kept in a sealed box until the answer is submitted, then used to score it" xmlns="http://www.w3.org/2000/svg"><line class="ill-line" x1="132.0" y1="86.0" x2="225.5" y2="140.0"/><line class="ill-strong" x1="132.0" y1="30.0" x2="225.5" y2="84.0"/><line class="ill-faint" x1="132.0" y1="86.0" x2="132.0" y2="30.0"/><line class="ill-line" x1="225.5" y1="140.0" x2="132.0" y2="194.0"/><line class="ill-strong" x1="225.5" y1="84.0" x2="132.0" y2="138.0"/><line class="ill-line" x1="225.5" y1="140.0" x2="225.5" y2="84.0"/><line class="ill-line" x1="132.0" y1="194.0" x2="38.5" y2="140.0"/><line class="ill-strong" x1="132.0" y1="138.0" x2="38.5" y2="84.0"/><line class="ill-line" x1="132.0" y1="194.0" x2="132.0" y2="138.0"/><line class="ill-line" x1="38.5" y1="140.0" x2="132.0" y2="86.0"/><line class="ill-strong" x1="38.5" y1="84.0" x2="132.0" y2="30.0"/><line class="ill-line" x1="38.5" y1="140.0" x2="38.5" y2="84.0"/><line class="ill-accent ill-dash" x1="132.0" y1="22.0" x2="225.5" y2="76.0"/><line class="ill-accent ill-dash" x1="225.5" y1="76.0" x2="132.0" y2="130.0"/><circle class="ill-dot ill-dot-soft" cx="132.0" cy="96.0" r="1.8"/><circle class="ill-accent-fill" cx="112.9" cy="107.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="93.9" cy="118.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="74.8" cy="129.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="55.8" cy="140.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="107.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="132.0" cy="118.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="112.9" cy="129.0" r="1.8"/><circle class="ill-accent-fill" cx="93.9" cy="140.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="74.8" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="170.1" cy="118.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="129.0" r="1.8"/><circle class="ill-accent-fill" cx="132.0" cy="140.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="112.9" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="93.9" cy="162.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="189.2" cy="129.0" r="1.8"/><circle class="ill-accent-fill" cx="170.1" cy="140.0" r="2.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="132.0" cy="162.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="112.9" cy="173.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="208.2" cy="140.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="189.2" cy="151.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="170.1" cy="162.0" r="1.8"/><circle class="ill-dot ill-dot-soft" cx="151.1" cy="173.0" r="1.8"/><circle class="ill-accent-fill" cx="132.0" cy="184.0" r="2.8"/><line class="ill-grid" x1="132.0" y1="96.0" x2="55.8" y2="140.0"/><line class="ill-grid" x1="132.0" y1="96.0" x2="208.2" y2="140.0"/><line class="ill-grid" x1="151.1" y1="107.0" x2="74.8" y2="151.0"/><line class="ill-grid" x1="112.9" y1="107.0" x2="189.2" y2="151.0"/><line class="ill-grid" x1="170.1" y1="118.0" x2="93.9" y2="162.0"/><line class="ill-grid" x1="93.9" y1="118.0" x2="170.1" y2="162.0"/><line class="ill-grid" x1="189.2" y1="129.0" x2="112.9" y2="173.0"/><line class="ill-grid" x1="74.8" y1="129.0" x2="151.1" y2="173.0"/><line class="ill-grid" x1="208.2" y1="140.0" x2="132.0" y2="184.0"/><line class="ill-grid" x1="55.8" y1="140.0" x2="132.0" y2="184.0"/><path class="ill-strong ill-dash ill-face" d="M174.4,141.5 C214.4,141.5 270.0,156.0 300.0,184.0"/><circle class="ill-node" cx="300" cy="196" r="11"/><path class="ill-accent ill-face" d="M295,196 l3.5,3.5 l6.5,-7"/><text class="ill-label ill-mid" x="300" y="224">SCORED</text><text class="ill-label ill-mid ill-accent-text" x="132.0" y="10.0">SEALED</text></svg></div>
             <span class="build-step">03</span>
             <h3>Scored against sealed results</h3>
-            <p>Measured results stay sealed until the model answers A, B or tie. The 527 pairs passed rubric audits and manual review across four research categories.</p>
+            <p>Measured results stay sealed until the model answers A, B or tie. The 576 pairs passed rubric audits and manual review across four research categories.</p>
           </article>
         </div>
       </div>
@@ -308,7 +308,7 @@
             <p class="formula-legend"><span><i>c<sub>q</sub></i> correct judgments on pair <i>q</i></span><span><i>r<sub>q</sub></i> scored repeats of pair <i>q</i></span></p>
             <p class="metric-desc">The judge compares two candidates under the task’s decision rule. Each pair contributes the fraction of its scored answers that match the reference label.</p>
             <div class="protocol-chips">
-              <span>N = 527 pairs</span>
+              <span>N = 576 pairs</span>
               <span>Fixed A/B order</span>
               <span>Reference labels withheld</span>
             </div>
@@ -317,11 +317,11 @@
           <div class="protocol-details">
             <details open>
               <summary><span class="q-num">01</span><span class="q-title">What do these results establish?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>The scores show how often 14 model configurations (7 closed-source and 7 open-weight) predict the measured outcome across 527 pairs from 31 benchmarks.</p>
+              <p>The scores show how often 15 model configurations (8 closed-source and 7 open-weight) predict the measured outcome across 576 pairs from 31 benchmarks.</p>
             </details>
             <details>
               <summary><span class="q-num">02</span><span class="q-title">How are the two modes evaluated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
-              <p>On 179 Reasoning pairs, the model receives the public materials inline. On 348 Agent pairs, it inspects files with read-only tools. Both modes use fixed A/B order and withhold the reference label.</p>
+              <p>On 189 Reasoning pairs, the model receives the public materials inline. On 387 Agent pairs, it inspects files with read-only tools. Both modes use fixed A/B order and withhold the reference label.</p>
             </details>
             <details>
               <summary><span class="q-num">03</span><span class="q-title">How are the category scores calculated?</span><span class="q-icon" aria-hidden="true">+</span></summary>
@@ -392,7 +392,7 @@
             <p class="eyebrow">COLLECTION</p>
             <h2>Where the pairs come from</h2>
           </div>
-          <p id="collection-intro">Explore 527 pairs from 31 benchmarks. Select a category to see its sources.</p>
+          <p id="collection-intro">Explore 576 pairs from 31 benchmarks. Select a category to see its sources.</p>
         </div>
 
         <div class="collection-grid">
@@ -423,12 +423,12 @@
             <p class="eyebrow">CASES AND TASKS</p>
             <h2>Case studies and task catalog</h2>
           </div>
-          <p>Inspect model responses and supporting evidence for three case studies, or browse all 527 pairs in the task catalog.</p>
+          <p>Inspect model responses and supporting evidence for three case studies, or browse all 576 pairs in the task catalog.</p>
         </div>
 
         <div class="explorer-tabs" role="group" aria-label="Explorer view">
           <button type="button" class="active" data-explorer="cases" aria-pressed="true">Case studies <span id="case-count"></span></button>
-          <button type="button" data-explorer="catalog" aria-pressed="false">Task catalog <span id="catalog-total">527</span></button>
+          <button type="button" data-explorer="catalog" aria-pressed="false">Task catalog <span id="catalog-total">576</span></button>
         </div>
 
         <div id="cases-view">
@@ -482,7 +482,7 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a href="#top" class="footer-title"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28V14L16 0v14L2 28Zm14 4V18L30 4v14L16 32Z" fill="currentColor"/></svg><span>RSI-Rewardbench</span></a>
-        <p>527 official pairs across 31 benchmarks.</p>
+        <p>576 official pairs across 31 benchmarks.</p>
       </div>
       <nav class="footer-col" aria-label="Project">
         <p class="footer-h">Project</p>
@@ -492,8 +492,8 @@
       </nav>
       <nav class="footer-col" aria-label="Data">
         <p class="footer-h">Data</p>
-        <a href="public-release-527.json" download>527-pair results</a>
-        <a href="public-tasks-527.json" download>527-pair task catalog</a>
+        <a href="public-release-576.json" download>576-pair results</a>
+        <a href="public-tasks-576.json" download>576-pair task catalog</a>
         <a href="public-runtime-tasks.json" download>250-pair timing data</a>
         <a href="public-cases.json" download>Case studies and responses</a>
       </nav>
@@ -504,7 +504,7 @@
       </nav>
     </div>
     <div class="wrap footer-base">
-      <span>527-pair release · December 2026</span>
+      <span>576-pair release · December 2026</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

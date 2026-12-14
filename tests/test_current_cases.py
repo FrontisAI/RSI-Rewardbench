@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class CurrentCasesTests(unittest.TestCase):
     def test_blog_cases_cover_the_displayed_configurations(self):
         release = json.loads((ROOT / 'data/public-release-510.json').read_text())
-        data = json.loads((ROOT / 'data/public-cases-527.json').read_text())
+        data = json.loads((ROOT / 'data/public-cases-576.json').read_text())
         model_ids = [r['id'] for r in release['boards']['all']['all']['rows']]
         self.assertEqual([r['id'] for r in data['models']], model_ids)
         expected_modes = {
