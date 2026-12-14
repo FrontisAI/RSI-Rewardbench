@@ -6,7 +6,7 @@ const root = resolve(import.meta.dirname, '..');
 const read = p => readFileSync(resolve(root, p), 'utf8');
 const dataset = JSON.parse(read('data/public-benchmark.json'));
 const release510 = JSON.parse(read('data/public-release-510.json'));
-const cases = JSON.parse(read('data/public-cases.json'));
+const cases = JSON.parse(read('data/public-explorer-576.json'));
 const tasks = JSON.parse(read('data/public-tasks-576.json'));
 const archivedTasks = JSON.parse(read('data/public-tasks.json'));
 const runtime = JSON.parse(read('data/public-runtime.json'));
@@ -23,15 +23,28 @@ if (catalog.size !== tasks.tasks.length || catalog.size !== release510.pair_coun
   throw new Error('Task catalog must contain one entry per official pair');
 }
 const caseTasks = cases.cases.map(study => {
-  const task = taskById.get(study.pair_id);
+  const task = catalog.get(study.pair_id);
   if (!task || task.bench !== study.bench || task.mode !== study.mode) {
-    throw new Error(`Missing Golden2 task details for case ${study.pair_id}`);
+    throw new Error(`Missing 576-pair task details for case ${study.pair_id}`);
   }
   return task;
 });
-const caseModels = dataset.leaderboard
-  .filter(row => cases.models.includes(row.model))
-  .map(({ model, config_label }) => ({ model, config_label }));
+const caseModels = (cases.model_meta || []).map(({ id, label, config_label }) => ({
+  model: id, label, config_label
+}));
+
+// Extract GPT 6.3 Astra's audited AP20-009 active timing from the 576-pair timing CSV for the spotlight card.
+const ap20Row63 = read('data/public-judgment-times-576.csv').trimEnd().split(/\r?\n/)
+  .find(line => line.startsWith('gpt-6.3-astra:xhigh,AP20-009,'));
+const spotlightExtra = (() => {
+  if (!ap20Row63) return [];
+  const [, , , , , api, tool] = ap20Row63.split(',');
+  return [{
+    id: 'gpt-6.3-astra:xhigh',
+    label: 'GPT 6.3 Astra xhigh',
+    active_judgment_seconds: Number(api) + Number(tool),
+  }];
+})();
 
 // Apply the public display name when embedding data in the two pages.
 function inlineData(data) {
@@ -41,7 +54,7 @@ function inlineData(data) {
 }
 
 const json = inlineData({
-  release510, cases, tasks, runtime, caseTasks, caseModels
+  release510, cases, tasks, runtime, caseTasks, caseModels, spotlightExtra
 });
 const html = read('web/src/index.html')
   .replace('/* INLINE_STYLES */', () => [read('web/src/styles.css'), read('web/src/runtime.css'), read('web/src/theme.css')].join('\n'))
@@ -149,7 +162,7 @@ for (const model of release510.boards.all.all.rows) {
 }
 writeFileSync(resolve(root, 'dist/model-timing-audit-576.csv'), timingSummary.join('\n') + '\n');
 writeFileSync(resolve(root, 'dist/public-benchmark.json'), JSON.stringify(dataset, null, 2) + '\n');
-for (const name of ['public-release-510.json', 'public-cases.json', 'public-tasks.json', 'public-cases-576.json', 'public-tasks-576.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json', 'public-judgment-times-576.csv']) {
+for (const name of ['public-release-510.json', 'public-cases.json', 'public-explorer-576.json', 'public-tasks.json', 'public-cases-576.json', 'public-tasks-576.json', 'public-runtime.json', 'public-runtime.csv', 'public-runtime-astra-audit.csv', 'public-runtime-request-times.csv', 'public-runtime-tasks.json', 'public-judgment-times-576.csv']) {
   copyFileSync(resolve(root, 'data', name), resolve(root, 'dist', name));
 }
 copyFileSync(resolve(root, 'data', 'public-release-510.json'), resolve(root, 'dist', 'public-release-576.json'));

@@ -17,7 +17,7 @@
     expandedModel: null,
     caseId: caseData.cases[0]?.id,
     detail: 'trace',
-    model: caseData.models?.[0] || 'gpt-6.1-sol',
+    model: caseData.models?.[0] || 'gpt-6.3-astra:xhigh',
     repeat: 1,
     layer: 'all',
     page: 1
@@ -26,19 +26,22 @@
   const modelShortLabel = model => {
     const row = caseModels.find(r => r.model === model);
     const map = {
+      'gpt-6.3-astra:xhigh': 'GPT 6.3 Astra',
+      'gpt-6.2-astra:xhigh': 'GPT 6.2 Astra',
+      'gpt-6.2-sol:xhigh': 'GPT 6.2 Sol',
       'gpt-6.1-sol': 'Sol',
       'gpt-6.1-terra': 'Terra',
       'claude-opus-5-5': 'Opus 5.5',
       'gemini-4-argon': 'Gemini 4 Argon',
       'claude-sonnet-5-5': 'Sonnet 5.5'
     };
-    const base = map[model] || model;
+    const base = row?.label || map[model] || model;
     const cfg = row?.config_label;
-    return cfg && cfg !== 'default' ? `${base} <span class="pill-sub">${escape(cfg)}</span>` : escape(base);
+    return cfg && cfg !== 'default' ? `${escape(base)} <span class="pill-sub">${escape(cfg)}</span>` : escape(base);
   };
   const modelLabel = model => {
     const row = caseModels.find(r => r.model === model);
-    return `${model} · ${row?.config_label || 'default'}`;
+    return `${row?.label || model} · ${row?.config_label || 'default'}`;
   };
 
   /* Scroll progress hairline */
@@ -467,11 +470,13 @@
       `<details class="interaction-details"${keepInteractionOpen ? ' open' : ''}>` +
         `<summary>${current.mode === 'agent' ? 'Follow the inspection steps' : 'See the response record'} <span>${trace.events.length} recorded events +</span></summary>` +
         (trace.analysis_summary?.text ? `<p class="analysis-disclosure"><span class="tiny-label">EDITORIAL SUMMARY</span>${escape(trace.analysis_summary.text)}</p>` : '') +
-        `<div class="trace-layer-bar" role="group" aria-label="Filter run layer">` +
-          `<span class="selector-label">Layer</span>` +
-          `<button type="button" class="pill-btn ${state.layer === 'all' ? 'active' : ''}" data-trace-layer="all">All (${layers.length})</button>` +
-          layers.map(layer => `<button type="button" class="pill-btn ${layer.id === state.layer ? 'active' : ''}" data-trace-layer="${escape(layer.id)}">${escape(layer.label)}</button>`).join('') +
-        `</div>` +
+        (layers.length > 1
+          ? `<div class="trace-layer-bar" role="group" aria-label="Filter run layer">` +
+            `<span class="selector-label">Layer</span>` +
+            `<button type="button" class="pill-btn ${state.layer === 'all' ? 'active' : ''}" data-trace-layer="all">All (${layers.length})</button>` +
+            layers.map(layer => `<button type="button" class="pill-btn ${layer.id === state.layer ? 'active' : ''}" data-trace-layer="${escape(layer.id)}">${escape(layer.label)}</button>`).join('') +
+            `</div>`
+          : '') +
         (activeLayer ? `<div class="trace-info"><span>LAYER · ${escape(activeLayer.raw_status).toUpperCase()}</span><span>${activeLayer.selected ? 'SELECTED' : 'NOT SELECTED'}</span></div>` : '') +
         `<div class="trace-events">${events.map((event, index) =>
           `<div class="trace-event"><span class="trace-index">${event.turn ?? String(index + 1).padStart(2, '0')}</span><div>` +

@@ -14,8 +14,9 @@ class CurrentCasesTests(unittest.TestCase):
         self.assertEqual([r['id'] for r in data['models']], model_ids)
         expected_modes = {
             'KBV3N-083': 'reasoning',
-            'tbsci6-mechanisms-03': 'agent',
+            'AREH-018-S': 'agent',
             'FINCH-025-AG1': 'agent',
+            'PTB-P350': 'agent',
         }
         self.assertEqual({c['pair_id']: c['mode'] for c in data['cases']}, expected_modes)
         self.assertEqual(len(data['cases']), len(expected_modes))

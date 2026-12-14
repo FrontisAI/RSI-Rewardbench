@@ -7,8 +7,8 @@ The `boards` object groups results by category and input mode. Each board gives 
 ## Tasks and case studies
 
 - [Task catalog](public-tasks-576.json) contains the English question, decision rule and source-file fingerprints for every official pair. [Catalog verification](../docs/task-catalog.md)
-- [Homepage case studies](public-cases.json) contain the saved responses and source evidence for the three examples in the case explorer. [Case provenance](../docs/case-provenance.md)
-- [Blog case data](public-cases-576.json) contains one scored response per official model configuration for each of the three examples, with the selected response file’s SHA-256.
+- [Homepage case studies](public-explorer-576.json) contain the saved Repeat 1 responses, tool inspection traces, and source evidence for the three official 576-pair examples (`AAB15-P016`, `AREH-018-S`, `KBV3N-083`) across the top five configurations (`GPT 6.3 Astra`, `GPT 6.2 Astra`, `GPT 6.2 Sol`, `Gemini 4 Argon`, `Claude Opus 5.5`). Archived Golden2 3-repeat cases remain in [public-cases.json](public-cases.json). [Case provenance](../docs/case-provenance.md)
+- [Blog case data](public-cases-576.json) contains one scored response per official model configuration (all 15 models) for each of the four blog cases (`KBV3N-083`, `AREH-018-S`, `FINCH-025-AG1`, `PTB-P350`), with the selected response file’s SHA-256.
 
 ## Leaderboard timing data
 

@@ -219,9 +219,19 @@
   }
 
   const spotlight = data.spotlight;
+  const spotlightExtra = window.BENCHMARK.spotlightExtra || [];
   const exampleModels = new Map();
   if (spotlight) {
     $('#runtime-example-time').textContent = duration(spotlight.experiment_seconds);
+    for (const extra of spotlightExtra) {
+      const seconds = extra.active_judgment_seconds;
+      const item = html('div');
+      const value = html('dd');
+      value.append(html('strong', '', duration(seconds)), html('span', '', speed(spotlight.experiment_seconds, seconds)));
+      item.append(html('dt', '', extra.label), value);
+      $('#runtime-example-models').append(item);
+      exampleModels.set(extra.id, item);
+    }
     for (const m of visibleModels) {
       const point = spotlight.points.find(row => row.model === m.id);
       const seconds = point.active_judgment_seconds;

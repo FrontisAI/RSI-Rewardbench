@@ -1,8 +1,8 @@
 # Case provenance
 
-The homepage presents three Golden2 cases from AI4AIbench, KernelBench and nanoGPT. Each has three recorded runs for each of five models. Across the 45 runs, 44 have accepted final explanations and one records a Claude Sonnet refusal. [Golden2 case data](../data/public-cases.json)
+The homepage case explorer presents three official 576-pair cases spanning `10/15` differentiation (`AAB15-P016`), `1/15` frontier solo solving (`AREH-018-S`), and a `0/15` collective blind spot (`KBV3N-083`) across the top five configurations (`GPT 6.3 Astra`, `GPT 6.2 Astra`, `GPT 6.2 Sol`, `Gemini 4 Argon`, `Claude Opus 5.5`). [Homepage explorer data](../data/public-explorer-576.json) · [Archived Golden2 3-repeat case data](../data/public-cases.json)
 
-The separate blog case file covers KBV3N-083, tbsci6-mechanisms-03 and FINCH-025-AG1. It contains the first valid indexed answer for each of the 15 official configurations on each case. [Blog case data](../data/public-cases-576.json)
+The separate blog case file covers `KBV3N-083`, `AREH-018-S`, `FINCH-025-AG1`, and `PTB-P350`. It contains the first valid indexed answer for each of the 15 official configurations on each case. [Blog case data](../data/public-cases-576.json)
 
 ## Included task evidence
 
