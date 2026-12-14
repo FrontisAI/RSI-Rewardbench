@@ -6,7 +6,7 @@
 
 **Can a model judge AI research before it runs?**
 
-**RSI-Rewardbench** evaluates whether frontier AI models can predict which of two candidate solutions to a real AI research task will perform better—**strictly without executing code or seeing sandbox outcomes**. Every preference pair is drawn from real agent runs across 31 public AI-for-AI benchmarks and scored against the measured experimental result.
+**RSI-Rewardbench** evaluates whether frontier AI models can predict which of two candidate solutions to a real AI research task will perform better, **strictly without executing code or seeing sandbox outcomes**. Every preference pair is drawn from real agent runs across 31 public AI-for-AI benchmarks and scored against the measured experimental result.
 
 [**Homepage**](https://frontisai.github.io/RSI-Rewardbench/) · [**Research Blog**](https://frontisai.github.io/RSI-Rewardbench/blog/) · [**Interactive Leaderboard**](https://frontisai.github.io/RSI-Rewardbench/#leaderboard) · [**Case Explorer & 576-Pair Catalog**](https://frontisai.github.io/RSI-Rewardbench/#explorer) · [**Evaluation Protocol**](docs/protocol.md) · [**Data Notes**](data/README.md)
 
@@ -31,6 +31,10 @@
 ---
 
 ## Official 576-Pair Leaderboard
+
+<p align="center">
+  <img src="docs/assets/leaderboard-576.png" alt="RSI-Rewardbench Official 576-Pair Leaderboard across 15 configurations" width="100%">
+</p>
 
 Every pair carries equal weight in overall accuracy (`Overall`, `Agent`, and `Reasoning`), with unresolved single-repeat pairs scored 0 end-to-end. Active judgment time is the audited mean across valid pair means (`successful_request_seconds + tool_seconds`), excluding pre-dispatch queues, failed requests, retry backoff, and timeout waits. Full category, mode, and per-benchmark breakdowns are interactive on the [homepage leaderboard](https://frontisai.github.io/RSI-Rewardbench/#leaderboard).
 
@@ -57,9 +61,9 @@ Every pair carries equal weight in overall accuracy (`Overall`, `Agent`, and `Re
 ### Key Findings
 
 - **GPT 6.3 Astra breaks 60% in Agent workspaces, while 13 of 15 models remain below 50%:** `GPT 6.3 Astra xhigh` reaches **66.32%** overall and **60.72%** in multi-file Agent mode (+9.04 pts over `GPT 6.2 Astra xhigh` at 51.68%), yet still drops 17.1 points from inline Reasoning (77.78%) to Agent repositories.
-- **Closed vs. open-weight gap & domain coverage:** The top seven configurations are closed-source, while `Kimi K3.1 Pro` (39.58%), `hy4` (39.53%), and `MiniMax M4 max` (38.19%) lead open-weight models. `GPT 6.3 Astra xhigh` leads all four research domains—including breaking 50% in Training (**50.90%**) and reaching **82.02%** in Mathematical Solving—yet specialist reversals persist on individual benchmarks (e.g., `Gemini 4 Argon` at **78.0%** on MLAgentBench, `GPT 6.2 Astra` at **61.5%** on AgenticRL-Bench).
+- **Closed vs. open-weight gap & domain coverage:** The top seven configurations are closed-source, while `Kimi K3.1 Pro` (39.58%), `hy4` (39.53%), and `MiniMax M4 max` (38.19%) lead open-weight models. `GPT 6.3 Astra xhigh` leads all four research domains, including breaking 50% in Training (**50.90%**) and reaching **82.02%** in Mathematical Solving, yet specialist reversals persist on individual benchmarks (e.g., `Gemini 4 Argon` at **78.0%** on MLAgentBench, `GPT 6.2 Astra` at **61.5%** on AgenticRL-Bench).
 - **Three-model accuracy–speed Pareto frontier:** Across all 576 pairs, `GPT 6.1 Terra default` (**28.2 s/pair**, 46.88%), `GPT 6.2 Astra xhigh` (**88.9 s/pair**, 57.47%), and `GPT 6.3 Astra xhigh` (**233.6 s/pair**, 66.32%) form the accuracy–speed Pareto frontier; every other configuration takes longer and scores lower.
-- **Calibration breakthrough vs. unanimous anti-signal:** Across all 10,276 valid answers, `GPT 6.3 Astra xhigh` reaches **89.7% accuracy** (104/116) at `≥0.90` confidence (and 84.3% across the 44.1% of pairs at `≥0.80`), unlocking selective execution-free screening—yet whenever all 15 configurations agree 100%, accuracy plunges to **3.9% (2/51)** due to shared textbook blind spots.
+- **Calibration breakthrough vs. unanimous anti-signal:** Across all 10,276 valid answers, `GPT 6.3 Astra xhigh` reaches **89.7% accuracy** (104/116) at `≥0.90` confidence (and 84.3% across the 44.1% of pairs at `≥0.80`), unlocking selective execution-free screening. Yet whenever all 15 configurations agree 100%, accuracy plunges to **3.9% (2/51)** due to shared textbook blind spots.
 - **Downstream Test-Time Search impact:** Plugging preference models into live 4-choose-1 search yields end-to-end gains across MLE Lite (12h sandbox validity `51.0% → 83.0%`, best-score percentile `75.9 → 82.2`), FrontierOR hard tasks (mean score `0.7894 → 1.3860`, large-instance feasibility `26% → 50%`), and KernelBench (CUDA correctness `50.0% → 58.0%`). See the [Research Blog](https://frontisai.github.io/RSI-Rewardbench/blog/#tts) for full traces, ablations, and discussion of immediate vs. long-horizon research value.
 
 ---
@@ -96,10 +100,13 @@ Across 12 selected typical benchmarks (44 matched pairs; 39 in the official rele
 
 [Switch models interactively on the homepage](https://frontisai.github.io/RSI-Rewardbench/#runtime) · [Timing methodology](docs/runtime.md) · [Benchmark medians (CSV)](data/public-runtime.csv) · [Individual task data (250 pairs)](data/public-runtime-tasks.json)
 
-![GPT 6.2 Astra xhigh: measured experiment time vs. active judgment time across twelve selected typical benchmarks](docs/assets/runtime/gpt-6.2-astra.png)
+![GPT 6.3 Astra xhigh: measured experiment time vs. active judgment time across twelve selected typical benchmarks](docs/assets/runtime/gpt-6.3-astra.png)
 
 <details>
-<summary>View timing charts for Gemini 4 Argon, Claude Opus 5.5 high, and Sol xhigh</summary>
+<summary>View timing charts for GPT 6.2 Astra xhigh, Gemini 4 Argon, Claude Opus 5.5 high, and Sol xhigh</summary>
+
+#### GPT 6.2 Astra · xhigh
+![GPT 6.2 Astra xhigh: measured experiment time vs. active judgment time across twelve selected typical benchmarks](docs/assets/runtime/gpt-6.2-astra.png)
 
 #### Gemini 4 Argon
 ![Gemini 4 Argon: measured time on twelve selected typical benchmarks](docs/assets/runtime/gemini-4-argon.png)
@@ -132,7 +139,7 @@ Across 12 selected typical benchmarks (44 matched pairs; 39 in the official rele
 **Requirements:** Node.js `>= 20.11`, npm, and Python 3. Zero external npm dependencies (`npm install` is not required).
 
 ```bash
-npm test       # Run all 54 Python data/provenance/timing tests + JS syntax checks
+npm test       # Run all 56 Python data/provenance/timing tests + JS syntax checks
 npm run build  # Build self-contained dist/index.html, dist/blog/index.html, and static exports
 npm run dev    # Serve dist/ locally (default http://127.0.0.1:4173; override with PORT=...)
 ```
