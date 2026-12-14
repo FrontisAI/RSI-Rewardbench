@@ -4,6 +4,10 @@ The [leaderboard export](https://frontisai.github.io/RSI-Rewardbench/public-rele
 
 The `boards` object groups results by category and input mode. Each board gives the number of pairs, ranked model accuracies, baseline accuracies and source-benchmark breakdowns. Accuracies are ratios between 0 and 1.
 
+## Inputs and local scoring
+
+[Dataset v1.0](https://github.com/FrontisAI/RSI-Rewardbench/releases/tag/dataset-v1.0) provides six verified archives, a separate `answers.jsonl` file and checksum lists. [Run the evaluator](../eval/README.md). The [public index](v1/index.jsonl) records the source, mode, relative path and fingerprint for every pair. [Privacy edits](v1/changes.json) explain changes from four historical catalog hashes. The [31-source inventory](v1/SOURCES.md) and [notices](v1/THIRD_PARTY_NOTICES.txt) accompany the inputs.
+
 ## Tasks and case studies
 
 - [Task catalog](public-tasks-576.json) contains the English question, decision rule and source-file fingerprints for every official pair. [Catalog verification](../docs/task-catalog.md)

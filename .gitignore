@@ -13,3 +13,11 @@ artifacts/
 *.zip
 *.internal.*
 *.private.*
+
+# Local self-evaluation
+.venv/
+rsi-data/
+rsi-run*/
+rsi-scoring/
+answers.jsonl
+predictions.jsonl

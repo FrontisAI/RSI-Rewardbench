@@ -12,6 +12,22 @@
 
 ---
 
+## Evaluate your own model
+
+[**Download 576 pairs**](https://github.com/FrontisAI/RSI-Rewardbench/releases/tag/dataset-v1.0) · [**Local evaluation guide**](eval/README.md) · [**Sources and attribution**](data/v1/SOURCES.md)
+
+Use Python 3.11+ on Linux or macOS. From a clone of this repository, with your virtual environment active, run the following commands. The example connects to a local Chat Completions server. Replace `YOUR_MODEL_ID` with the model it serves.
+
+```bash
+python -m pip install -r eval/requirements.txt
+python eval/rsi.py download
+python eval/rsi.py run --model YOUR_MODEL_ID --base-url http://127.0.0.1:8000/v1
+python eval/rsi.py answers
+python eval/rsi.py score
+```
+
+The six input archives total 3.78 GB. Reference choices are a separate download for offline scoring. Find your results in `rsi-run/scores.json`. The runner never submits a score. FrontisAI administrators update the official leaderboard from audited evaluations. See the [guide](eval/README.md) for a two-pair example, hosted APIs, costs and recovery.
+
 ## Release at a Glance
 
 | Metric | Value |
@@ -26,7 +42,7 @@
 
 1. **Real Agent Runs** — Candidates are harvested from actual agent trajectories across 31 public AI-for-AI benchmarks, normalized into a `Bench → Task → Run → Unit` hierarchy linked to measured sandbox returns.
 2. **Judged Without Execution** — Conditioned on an identical, verified pre-execution research state (task specification, datasets, environment, compute configuration, and task-specific rubric), the judge compares two distinct candidate implementations without running code. On **189 Reasoning** pairs all public materials are provided inline; on **387 Agent** pairs the model inspects realistic multi-file repositories through six read-only manifest tools.
-3. **Scored Against Sealed Results** — Measured experimental outcomes remain withheld until the model submits `A`, `B`, or `tie`. All 576 pairs passed automated rubric audits and manual verification by human domain experts.
+3. **Scored Offline** — The runner keeps the reference choices outside the judge’s workspace. A separate scorer compares each prediction with the measured result. All 576 pairs passed automated rubric audits and manual verification by human domain experts.
 
 ---
 
@@ -139,7 +155,7 @@ Across 12 selected typical benchmarks (44 matched pairs; 39 in the official rele
 **Requirements:** Node.js `>= 20.11`, npm, and Python 3. Zero external npm dependencies (`npm install` is not required).
 
 ```bash
-npm test       # Run all 56 Python data/provenance/timing tests + JS syntax checks
+npm test       # Run the Python data/provenance/timing tests + JS syntax checks
 npm run build  # Build self-contained dist/index.html, dist/blog/index.html, and static exports
 npm run dev    # Serve dist/ locally (default http://127.0.0.1:4173; override with PORT=...)
 ```
@@ -150,4 +166,6 @@ Every push to `main` automatically runs verification, builds `dist/`, and publis
 
 ## License and Release Scope
 
-Code and data licensing have not yet been selected. No open-source or dataset license is granted by this repository. The availability of metadata, source references, or an upstream manifest does not confer redistribution rights over candidate code, datasets, models, or calibration assets. See [NOTICE](NOTICE). Full input and trajectory releases remain separate decisions.
+FrontisAI releases its original code under [Apache-2.0](LICENSE) and its database compilation under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). Individual upstream works retain their own terms, including noncommercial restrictions on some components. See [NOTICE](NOTICE), the [31-source inventory](data/v1/SOURCES.md) and [third-party notices](data/v1/THIRD_PARTY_NOTICES.txt).
+
+For attribution, cite **FrontisAI, RSI-Rewardbench v1.0 (2026)**, link the [dataset release](https://github.com/FrontisAI/RSI-Rewardbench/releases/tag/dataset-v1.0) and credit the upstream benchmarks relevant to your work. The public release includes four [privacy edits](data/v1/changes.json) to input data. Official evaluation evidence, infrastructure paths and full judging traces remain private.

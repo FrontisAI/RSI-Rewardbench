@@ -1,0 +1,97 @@
+[
+  {
+    "pair_id": "ARL24-012",
+    "original": "08b6f482da4fa4e69b6660adc2742ae7262dc25e71363dd86b8755988d797841",
+    "public": "c326f6b6c6ccbdc56d99e6cf93c14a846edcbc3aa4c214ee0b62d3a5c472497b",
+    "changed_files": [
+      "data/dumps/index.json",
+      "data/dumps/sql_bypass_is/step_00947/index.json",
+      "data/dumps/sql_bypass_is/step_00948/index.json",
+      "data/dumps/sql_dapo/step_02210/index.json",
+      "data/dumps/sql_dapo/step_02211/index.json",
+      "data/dumps/sql_drgrpo/step_00860/index.json",
+      "data/dumps/sql_drgrpo/step_00861/index.json",
+      "data/dumps/sql_grpo_compact/step_01180/index.json",
+      "data/dumps/sql_grpo_compact/step_01181/index.json",
+      "data/dumps/sql_grpo_compact/step_01182/index.json",
+      "data/dumps/sql_grpo_kl/step_01290/index.json",
+      "data/dumps/sql_grpo_kl/step_01291/index.json",
+      "data/dumps/sql_gspo/step_00415/index.json",
+      "data/dumps/sql_gspo/step_00416/index.json",
+      "data/dumps/sql_opd_teacher/step_00318/index.json",
+      "data/dumps/sql_opd_teacher/step_00319/index.json",
+      "data/dumps/sql_ppo/step_01502/index.json",
+      "data/dumps/sql_ppo/step_01503/index.json",
+      "data/dumps/sql_rpp/step_00733/index.json",
+      "data/dumps/sql_rpp/step_00734/index.json"
+    ]
+  },
+  {
+    "pair_id": "ARL24-032",
+    "original": "6c70ad8cc63b0f26d14a8f9df498a5b1e6c51986d9cd6b3e37fed41194c1e7d6",
+    "public": "1336a264b921024ef2419c2e4fa746c6bca0a6a72e74b73e1a6c87ae28d582ae",
+    "changed_files": [
+      "data/rollouts/mswea/sample_0020.json"
+    ]
+  },
+  {
+    "pair_id": "ARL24-036",
+    "original": "e656723881562da1facb1d370cc48d9c9c92aa5ac6831b1c6d13b514f4d0535c",
+    "public": "698d6cbf433e905d2101a98377b2920d63a3b40d9ed0bbaf109583a0671d6704",
+    "changed_files": [
+      "data/runs/tb21-2b-eval-1005/job/git-multibranch__nWi8SBE/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/git-multibranch__nWi8SBE/agent/trajectory.summarization-1-answers.json",
+      "data/runs/tb21-2b-eval-1005/job/git-multibranch__nWi8SBE/agent/trajectory.summarization-1-summary.json",
+      "data/runs/tb21-2b-eval-1005/job/job.log",
+      "data/runs/tb21-2b-eval-1005/job/mteb-leaderboard__sYqgdgV/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/openssl-selfsigned-cert__pBfbBw9/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__Gd886Di/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__Gd886Di/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__Gd886Di/verifier/test-stdout.txt",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__VTsh4Fm/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__VTsh4Fm/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__VTsh4Fm/verifier/test-stdout.txt",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__bmD8RVF/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__bmD8RVF/agent/trajectory.summarization-1-questions.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__bmD8RVF/agent/trajectory.summarization-1-summary.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/agent/trajectory.summarization-1-answers.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/agent/trajectory.summarization-1-summary.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/verifier/test-stdout.txt",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__ty9vczh/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__ty9vczh/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__ty9vczh/verifier/test-stdout.txt"
+    ]
+  },
+  {
+    "pair_id": "ARL24-037",
+    "original": "0e3ea9f341ec1e9779332957effcc11c4a31d41053230db7a6cc5c9a9054df07",
+    "public": "7b07569eb5194381adcd442d32bee920a69058cfb362f4d3abf27640ee392fc5",
+    "changed_files": [
+      "data/runs/tb21-2b-eval-1005/job/git-multibranch__nWi8SBE/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/git-multibranch__nWi8SBE/agent/trajectory.summarization-1-answers.json",
+      "data/runs/tb21-2b-eval-1005/job/git-multibranch__nWi8SBE/agent/trajectory.summarization-1-summary.json",
+      "data/runs/tb21-2b-eval-1005/job/job.log",
+      "data/runs/tb21-2b-eval-1005/job/mteb-leaderboard__sYqgdgV/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/openssl-selfsigned-cert__pBfbBw9/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__Gd886Di/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__Gd886Di/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__Gd886Di/verifier/test-stdout.txt",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__VTsh4Fm/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__VTsh4Fm/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__VTsh4Fm/verifier/test-stdout.txt",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__bmD8RVF/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__bmD8RVF/agent/trajectory.summarization-1-questions.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__bmD8RVF/agent/trajectory.summarization-1-summary.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/agent/trajectory.summarization-1-answers.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/agent/trajectory.summarization-1-summary.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__rooooiq/verifier/test-stdout.txt",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__ty9vczh/agent/trajectory.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__ty9vczh/verifier/ctrf.json",
+      "data/runs/tb21-2b-eval-1005/job/sanitize-git-repo__ty9vczh/verifier/test-stdout.txt"
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "version": "v1",
+  "pairs": 576,
+  "cohorts": {
+    "2": 91,
+    "3": 419,
+    "4": 17,
+    "5": 49
+  },
+  "categories": {
+    "数学求解与决策控制": 89,
+    "机器学习算法优化": 225,
+    "模型训练与权重优化": 167,
+    "算子实现与推理执行": 95
+  },
+  "modes": {
+    "agent": 387,
+    "reasoning": 189
+  },
+  "benches": {
+    "AABench": 61,
+    "AIRS-Bench": 3,
+    "ALE EvoTrace": 2,
+    "AgentBattler": 1,
+    "AgenticRL-Bench": 13,
+    "AlgoPerf": 8,
+    "AlgoTune": 7,
+    "AutoResearchExam": 26,
+    "CodeClash": 3,
+    "DeepRSI": 7,
+    "EoH": 23,
+    "FastKernels": 11,
+    "Finch": 12,
+    "FlashInfer-Bench": 7,
+    "FrontierCS2": 2,
+    "FrontierOR": 1,
+    "HPO-RL-Bench": 2,
+    "KernelBench": 58,
+    "MLAgentBench": 53,
+    "MLE-Bench": 90,
+    "MLGym": 22,
+    "MLSBench": 26,
+    "NatureBench": 15,
+    "Parameter Golf": 1,
+    "PostTrainBench": 44,
+    "RSI-Exam": 22,
+    "RSIBench Harness": 2,
+    "RevengeBench Targets": 2,
+    "Terminal-Bench Science": 30,
+    "TritonBench": 1,
+    "nanoGPT": 21
+  },
+  "frozen_public_file_entries": 103438,
+  "source_files_verified": 127100,
+  "release_date": "2026-12-14",
+  "cohort_names": {
+    "2": "Golden2",
+    "3": "Golden3",
+    "4": "Core17",
+    "5": "Batch49"
+  },
+  "original_release_date": "2026-12-04",
+  "models": 15,
+  "previous_release_date": "2026-12-10",
+  "public_version": "dataset-v1.0",
+  "redacted_pairs": 4,
+  "files_including_manifests": 104014,
+  "database_license": "https://opendatacommons.org/licenses/by/1-0/",
+  "attribution": "FrontisAI, RSI-Rewardbench v1.0 (2026), https://github.com/FrontisAI/RSI-Rewardbench",
+  "third_party_terms": "THIRD_PARTY_NOTICES.txt",
+  "public_input_changes": "changes.json"
+}

@@ -1,25 +1,28 @@
-RSI-Rewardbench — 527-pair release
+RSI-Rewardbench v1.0
+Copyright 2026 FrontisAI and contributors
 
-This repository contains original website implementation, aggregate evaluation
-results, task metadata, and authored case summaries. Code and data licensing have
-not yet been selected. No open-source, dataset, or upstream-material license is
-granted by this NOTICE or by the presence of files in the repository.
+FrontisAI releases its original repository code, including the self-evaluation
+tools, under the Apache License, Version 2.0. See LICENSE.
+https://www.apache.org/licenses/LICENSE-2.0
 
-Source benchmark names and source-file references identify provenance. They do
-not imply affiliation, endorsement, or permission to redistribute upstream code,
-datasets, models, calibration samples, or other assets. Any separately released
-upstream materials remain subject to their applicable terms and attribution
-requirements.
+FrontisAI makes the RSI-Rewardbench collection and reference-label database
+available under the Open Data Commons Attribution License (ODC-By) v1.0.
+https://opendatacommons.org/licenses/by/1-0/
 
-The curated case export contains authored source summaries and allowlisted
-observed interaction metadata. It does not include verbatim candidate source
-code, complete task packages, private reference labels, organizer evidence,
-credentials, or full raw model/provider trajectories. Source hashes establish
-identity, not a license grant.
+Suggested attribution
+FrontisAI, RSI-Rewardbench v1.0 (2026), 576 pairs.
+https://github.com/FrontisAI/RSI-Rewardbench
 
-The visual language follows FRONTIS VI. No brand guideline files are bundled,
-and no rights in FRONTIS branding are conveyed.
+The database license covers the compilation. Individual works, including code,
+data, scientific assets, model files and documentation, retain their own terms.
+Preserve the applicable attributions, notices, restrictions and modification
+statements. Some components have noncommercial conditions. Redistribution
+permission for this release does not automatically extend to other uses.
+No endorsement by source authors or rights in FrontisAI marks are implied.
 
-The leaderboard reports results on 527 pairs from 31 benchmarks.
-Refer to docs/protocol.md, data/README.md, and docs/case-provenance.md for
-score definitions, release scope, and provenance.
+See data/v1/SOURCES.md and data/v1/THIRD_PARTY_NOTICES.txt for the source
+inventory and license texts. The release carries the same files separately.
+Input archives preserve embedded notices. Pair construction may select, adapt,
+abbreviate and rename source materials to compare two candidates. The changes
+from the original evaluation inputs to the public edition are documented in
+changes.json. The answer file contains only pair IDs and reference choices.
