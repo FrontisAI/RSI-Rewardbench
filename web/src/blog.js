@@ -54,24 +54,18 @@
   }
 
   function haloText(svg, x, y, text, attrs = {}) {
-    const base = {
+    svg.appendChild(el('text', {
       x, y,
       'font-family': attrs.mono ? FONT_MONO : FONT_UI,
       'font-size': attrs.size || 12.8,
       'font-weight': attrs.weight || 500,
       'text-anchor': attrs.anchor || 'start',
       'dominant-baseline': attrs.baseline || 'auto',
-    };
-    svg.appendChild(el('text', {
-      ...base,
-      fill: '#ffffff',
+      fill: attrs.fill || C.ink,
       stroke: '#ffffff',
       'stroke-width': attrs.halo || 3.5,
       'stroke-linejoin': 'round',
-    }, text));
-    svg.appendChild(el('text', {
-      ...base,
-      fill: attrs.fill || C.ink,
+      'paint-order': 'stroke',
     }, text));
   }
 
