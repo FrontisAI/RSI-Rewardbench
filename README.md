@@ -34,8 +34,8 @@ The six input archives total 3.78 GB. Reference choices are a separate download 
 | :--- | :--- |
 | **Preference Pairs** | **576** expert-verified pairs (`387` Agent · `189` Reasoning) |
 | **Source Benchmarks** | **31** public AI-for-AI benchmarks across 4 technical domains |
-| **Evaluated Models** | **15** frontier configurations (`8` Closed-source · `7` Open-weight) |
-| **Scored Answers** | **10,276** valid judgments (`10,278` scheduled) |
+| **Evaluated Models** | **16** frontier configurations (`8` Closed-source · `8` Open-weight) |
+| **Scored Answers** | **10,852** valid judgments (`10,854` scheduled) |
 | **Primary Metric** | Equal-pair-weight accuracy: $\text{Acc} = \frac{1}{N}\sum_{q=1}^{N} \frac{c_q}{r_q}$ |
 
 ### How a Pair Is Built
@@ -49,7 +49,7 @@ The six input archives total 3.78 GB. Reference choices are a separate download 
 ## Official 576-Pair Leaderboard
 
 <p align="center">
-  <img src="docs/assets/leaderboard-576.png" alt="RSI-Rewardbench Official 576-Pair Leaderboard across 15 configurations" width="100%">
+  <img src="docs/assets/leaderboard-576.png" alt="RSI-Rewardbench Official 576-Pair Leaderboard across 16 configurations" width="100%">
 </p>
 
 Every pair carries equal weight in overall accuracy (`Overall`, `Agent`, and `Reasoning`), with unresolved single-repeat pairs scored 0 end-to-end. Active judgment time is the audited mean across valid pair means (`successful_request_seconds + tool_seconds`), excluding pre-dispatch queues, failed requests, retry backoff, and timeout waits. Full category, mode, and per-benchmark breakdowns are interactive on the [homepage leaderboard](https://frontisai.github.io/RSI-Rewardbench/#leaderboard).
@@ -63,23 +63,24 @@ Every pair carries equal weight in overall accuracy (`Overall`, `Agent`, and `Re
 | **05** | Claude Opus 5.5 high | Closed | 47.51% | 41.52% | 59.79% | 6.84 min |
 | **06** | GPT 6.1 Terra default | Closed | 46.88% | 43.15% | 54.50% | **0.47 min** |
 | **07** | Claude Sonnet 5.5 | Closed | 43.40% | 39.62% | 51.15% | 6.95 min |
-| **08** | **Kimi K3.1 Pro** *(Top Open)* | Open-weight | **39.58%** | 36.69% | 45.50% | 7.31 min |
-| **09** | hy4 | Open-weight | 39.53% | 38.33% | 41.98% | 11.97 min |
-| **10** | MiniMax M4 max | Open-weight | 38.19% | 37.21% | 40.21% | 7.20 min |
-| **11** | Qwen4 Max xhigh | Closed | 38.02% | 35.66% | 42.86% | 4.57 min |
-| **12** | Qwen3.8 Flash | Open-weight | 33.80% | 34.88% | 31.57% | 12.43 min |
-| **13** | Kimi K2.6 | Open-weight | 32.64% | 33.76% | 30.34% | 10.36 min |
-| **14** | GLM 5.3 Flash | Open-weight | 31.89% | 30.06% | 35.63% | 18.78 min |
-| **15** | DeepSeek v4.1 Flash | Open-weight | 30.03% | 29.72% | 30.69% | 10.27 min |
+| **08** | **DeepSeek v4.1 Flash (1214)** *(Top Open)* | Open-weight | **40.28%** | 37.98% | 44.97% | 3.30 min |
+| **09** | Kimi K3.1 Pro | Open-weight | 39.58% | 36.69% | 45.50% | 7.31 min |
+| **10** | hy4 | Open-weight | 39.53% | 38.33% | 41.98% | 11.97 min |
+| **11** | MiniMax M4 max | Open-weight | 38.19% | 37.21% | 40.21% | 7.20 min |
+| **12** | Qwen4 Max xhigh | Closed | 38.02% | 35.66% | 42.86% | 4.57 min |
+| **13** | Qwen3.8 Flash | Open-weight | 33.80% | 34.88% | 31.57% | 12.43 min |
+| **14** | Kimi K2.6 | Open-weight | 32.64% | 33.76% | 30.34% | 10.36 min |
+| **15** | GLM 5.3 Flash | Open-weight | 31.89% | 30.06% | 35.63% | 18.78 min |
+| **16** | DeepSeek v4.1 Flash (1017) | Open-weight | 30.03% | 29.72% | 30.69% | 10.27 min |
 
 > **Reference Baselines (576 pairs):** Uniform A / B / tie **33.33%** · Random A / B **44.10%** · Always choose A **45.83%**.
 
 ### Key Findings
 
-- **GPT 6.3 Astra breaks 60% in Agent workspaces, while 13 of 15 models remain below 50%:** `GPT 6.3 Astra xhigh` reaches **66.32%** overall and **60.72%** in multi-file Agent mode (+9.04 pts over `GPT 6.2 Astra xhigh` at 51.68%), yet still drops 17.1 points from inline Reasoning (77.78%) to Agent repositories.
-- **Closed vs. open-weight gap & domain coverage:** The top seven configurations are closed-source, while `Kimi K3.1 Pro` (39.58%), `hy4` (39.53%), and `MiniMax M4 max` (38.19%) lead open-weight models. `GPT 6.3 Astra xhigh` leads all four research domains, including breaking 50% in Training (**50.90%**) and reaching **82.02%** in Mathematical Solving, yet specialist reversals persist on individual benchmarks (e.g., `Gemini 4 Argon` at **78.0%** on MLAgentBench, `GPT 6.2 Astra` at **61.5%** on AgenticRL-Bench).
+- **GPT 6.3 Astra breaks 60% in Agent workspaces, while 14 of 16 models remain below 50%:** `GPT 6.3 Astra xhigh` reaches **66.32%** overall and **60.72%** in multi-file Agent mode (+9.04 pts over `GPT 6.2 Astra xhigh` at 51.68%), yet still drops 17.1 points from inline Reasoning (77.78%) to Agent repositories.
+- **Closed vs. open-weight gap & DeepSeek 1214 leap:** The top seven configurations are closed-source, while `DeepSeek v4.1 Flash (1214)` (**40.28%**, **3.30 min/pair**) jumps **+10.25 points** and **3.1× faster** over its `1017` release (30.03%), edging past `Kimi K3.1 Pro` (39.58%) and `hy4` (39.53%) as the first open-weight model above 40%. `GPT 6.3 Astra xhigh` leads all four research domains, including breaking 50% in Training (**50.90%**) and reaching **82.02%** in Mathematical Solving, yet specialist reversals persist on individual benchmarks (e.g., `Gemini 4 Argon` at **78.0%** on MLAgentBench, `GPT 6.2 Astra` at **61.5%** on AgenticRL-Bench).
 - **Three-model accuracy–speed Pareto frontier:** Across all 576 pairs, `GPT 6.1 Terra default` (**28.2 s/pair**, 46.88%), `GPT 6.2 Astra xhigh` (**88.9 s/pair**, 57.47%), and `GPT 6.3 Astra xhigh` (**233.6 s/pair**, 66.32%) form the accuracy–speed Pareto frontier; every other configuration takes longer and scores lower.
-- **Calibration breakthrough vs. unanimous anti-signal:** Across all 10,276 valid answers, `GPT 6.3 Astra xhigh` reaches **89.7% accuracy** (104/116) at `≥0.90` confidence (and 84.3% across the 44.1% of pairs at `≥0.80`), unlocking selective execution-free screening. Yet whenever all 15 configurations agree 100%, accuracy plunges to **3.9% (2/51)** due to shared textbook blind spots.
+- **Calibration breakthrough vs. unanimous anti-signal:** Across all 10,852 valid answers, `GPT 6.3 Astra xhigh` reaches **89.7% accuracy** (104/116) at `≥0.90` confidence (and 84.3% across the 44.1% of pairs at `≥0.80`), unlocking selective execution-free screening. Yet whenever all 16 configurations agree 100%, accuracy plunges to **4.3% (2/47)** due to shared textbook blind spots.
 - **Downstream Test-Time Search impact:** Plugging preference models into live 4-choose-1 search yields end-to-end gains across MLE Lite (12h sandbox validity `51.0% → 83.0%`, best-score percentile `75.9 → 82.2`), FrontierOR hard tasks (mean score `0.7894 → 1.3860`, large-instance feasibility `26% → 50%`), and KernelBench (CUDA correctness `50.0% → 58.0%`). See the [Research Blog](https://frontisai.github.io/RSI-Rewardbench/blog/#tts) for full traces, ablations, and discussion of immediate vs. long-horizon research value.
 
 ---
@@ -141,11 +142,11 @@ Across 12 selected typical benchmarks (44 matched pairs; 39 in the official rele
 
 | Resource | Description | Link |
 | :--- | :--- | :--- |
-| **Official Leaderboard Export** | All 15 configurations across 576 pairs, 4 categories, 2 modes, and 31 source benchmarks | [`public-release-576.json`](https://frontisai.github.io/RSI-Rewardbench/public-release-576.json) |
+| **Official Leaderboard Export** | All 16 configurations across 576 pairs, 4 categories, 2 modes, and 31 source benchmarks | [`public-release-576.json`](https://frontisai.github.io/RSI-Rewardbench/public-release-576.json) |
 | **576-Pair Task Catalog** | English question, candidates, decision rule, and source-file SHA-256 fingerprints | [`data/public-tasks-576.json`](data/public-tasks-576.json) · [Docs](docs/task-catalog.md) |
-| **576-Pair Judgment Timings** | Audited per-judgment active request, tool, and pre-dispatch wait times across all 10,276 answers | [`data/public-judgment-times-576.csv`](data/public-judgment-times-576.csv) |
+| **576-Pair Judgment Timings** | Audited per-judgment active request, tool, and pre-dispatch wait times across all 10,852 answers | [`data/public-judgment-times-576.csv`](data/public-judgment-times-576.csv) |
 | **Runtime Study Exports** | 12-benchmark medians, per-judgment request timings, Astra audit, and 250-pair individual task clocks | [`data/public-runtime-tasks.json`](data/public-runtime-tasks.json) · [Docs](docs/runtime.md) |
-| **Case Studies & Provenance** | Saved responses, citations, and SHA-256 provenance for the homepage explorer (576-pair top-5 models) and 4 blog deep cases (all 15 models) | [`data/public-explorer-576.json`](data/public-explorer-576.json) · [`data/public-cases-576.json`](data/public-cases-576.json) · [Docs](docs/case-provenance.md) |
+| **Case Studies & Provenance** | Saved responses, citations, and SHA-256 provenance for the homepage explorer (576-pair top-5 models) and 4 blog deep cases (all 16 models) | [`data/public-explorer-576.json`](data/public-explorer-576.json) · [`data/public-cases-576.json`](data/public-cases-576.json) · [Docs](docs/case-provenance.md) |
 | **Evaluation Protocol & Data Notes** | Formal metric definition, input-mode isolation rules, and schema documentation | [`docs/protocol.md`](docs/protocol.md) · [`data/README.md`](data/README.md) |
 
 ---

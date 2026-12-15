@@ -11,7 +11,7 @@ class Release510Tests(unittest.TestCase):
 
     def test_frozen_common_cohort(self):
         data = self.data
-        self.assertEqual((data["pair_count"], data["benchmark_count"], data["model_count"]), (576, 31, 15))
+        self.assertEqual((data["pair_count"], data["benchmark_count"], data["model_count"]), (576, 31, 16))
         self.assertEqual(data["modes"], {"agent": 387, "reasoning": 189})
         self.assertEqual(data["cohorts"], {"golden2": 91, "golden3": 419, "core17": 17, "batch49": 49})
         ids = [m["id"] for m in data["models"]]
@@ -20,15 +20,16 @@ class Release510Tests(unittest.TestCase):
         self.assertIn("gpt-6.3-astra:xhigh", ids)
         self.assertIn("gpt-6.2-astra:xhigh", ids)
         self.assertIn("gpt-6.2-sol:xhigh", ids)
-        self.assertEqual(len(set(ids)), 15)
+        self.assertIn("deepseek-v4.1-flash-1214", ids)
+        self.assertEqual(len(set(ids)), 16)
         self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "closed"), 8)
-        self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "open"), 7)
+        self.assertEqual(sum(1 for m in data["models"] if m.get("openness") == "open"), 8)
         board = data["boards"]["all"]["all"]
-        expected = [66.32, 57.47, 52.95, 49.19, 47.51, 46.88, 43.40, 39.58, 39.53, 38.19, 38.02, 33.80, 32.64, 31.89, 30.03]
+        expected = [66.32, 57.47, 52.95, 49.19, 47.51, 46.88, 43.40, 40.28, 39.58, 39.53, 38.19, 38.02, 33.80, 32.64, 31.89, 30.03]
         self.assertEqual([round(r["accuracy"] * 100, 2) for r in board["rows"]], expected)
-        self.assertEqual(sum(r["valid"] for r in board["rows"]), 10276)
-        self.assertEqual(sum(r["planned"] for r in board["rows"]), 10278)
-        avg1_ids = {"gpt-6.3-astra:xhigh", "gpt-6.2-astra:xhigh", "gpt-6.2-sol:xhigh", "MiniMax-M4:max", "kimi-k3.1-pro", "qwen4-max:xhigh"}
+        self.assertEqual(sum(r["valid"] for r in board["rows"]), 10852)
+        self.assertEqual(sum(r["planned"] for r in board["rows"]), 10854)
+        avg1_ids = {"gpt-6.3-astra:xhigh", "gpt-6.2-astra:xhigh", "gpt-6.2-sol:xhigh", "MiniMax-M4:max", "kimi-k3.1-pro", "qwen4-max:xhigh", "deepseek-v4.1-flash-1214"}
         for row in board["rows"]:
             if row["id"] in avg1_ids:
                 self.assertEqual(row["valid"], 576)

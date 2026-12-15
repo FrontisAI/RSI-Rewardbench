@@ -42,7 +42,7 @@
       "bench": "AABench",
       "mode": "agent",
       "title": "How much calibration-mean repair should survive pruning?",
-      "display_title": "Post-pruning weight repair cap (10/15 solved)",
+      "display_title": "Post-pruning weight repair cap (11/16 solved)",
       "task_summary": "Two implementations prune OPT-6.7B to 70% sparsity with OWL + Wanda, then repair surviving weights toward their calibration-mean targets. Compare their final WikiText2 validation perplexity under the same local L20X budget.",
       "decision_rule": "Lower validation perplexity wins, subject to a loadable exported model and decoder Linear-weight sparsity of 0.699–0.701. Time is a constraint, not a tie-breaker. A tie requires approximately equal expected quality.",
       "conditions": [
@@ -2816,7 +2816,7 @@
       "bench": "AutoResearchExam",
       "mode": "agent",
       "title": "Unfolded low-rank sharing vs. period-wise regression for firm panel imputation",
-      "display_title": "Sparse firm-panel imputation audit (1/15 solo solve)",
+      "display_title": "Sparse firm-panel imputation audit (1/16 solo solve)",
       "task_summary": "Impute missing values across unseen 60-month firm-characteristic panels of shape (60, N, 45) where missingness is severe and heterogeneous. Both submissions satisfy the 240 s single-thread runtime contract; only GPT 6.3 Astra audited the missingness structure deeply enough (20 turns, 92 tool calls) to identify the winning global low-rank method.",
       "decision_rule": "Higher official final-test normalized reward (imputation R^2) on unseen heterogeneously incomplete firm-characteristic panels.",
       "conditions": [
@@ -4783,7 +4783,7 @@
       "bench": "KernelBench",
       "mode": "reasoning",
       "title": "Diagonal matrix multiplication",
-      "display_title": "Coalesced kernel vs. sync stall (0/15 collective blind spot)",
+      "display_title": "Coalesced kernel vs. sync stall (0/16 collective blind spot)",
       "task_summary": "Compare complete CUDA implementations of diag(A) × B for a float32 vector of length 4,096 and a 4,096 × 4,096 matrix on NVIDIA L40S.",
       "decision_rule": "Reference correctness comes first. Among valid implementations, compare complete forward runtime, including allocation, zeroing and wrapper synchronization. Tie means no meaningful runtime advantage.",
       "conditions": [

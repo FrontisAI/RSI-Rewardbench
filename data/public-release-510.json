@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "pair_count": 576,
   "benchmark_count": 31,
-  "model_count": 15,
+  "model_count": 16,
   "modes": {
     "agent": 387,
     "reasoning": 189
@@ -50,6 +50,11 @@
       "openness": "closed"
     },
     {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek v4.1 Flash (1214)",
+      "openness": "open"
+    },
+    {
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
       "openness": "open"
@@ -86,7 +91,7 @@
     },
     {
       "id": "deepseek-v4.1-flash",
-      "name": "DeepSeek v4.1 Flash",
+      "name": "DeepSeek v4.1 Flash (1017)",
       "openness": "open"
     }
   ],
@@ -1602,6 +1607,172 @@
             "rank": 7
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.4027777777777778,
+            "valid": 576,
+            "planned": 576,
+            "benchmarks": [
+              {
+                "name": "MLE-Bench",
+                "pairs": 90,
+                "accuracy": 0.3888888888888889
+              },
+              {
+                "name": "AABench",
+                "pairs": 61,
+                "accuracy": 0.45901639344262296
+              },
+              {
+                "name": "KernelBench",
+                "pairs": 58,
+                "accuracy": 0.46551724137931033
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 53,
+                "accuracy": 0.4716981132075472
+              },
+              {
+                "name": "PostTrainBench",
+                "pairs": 44,
+                "accuracy": 0.3409090909090909
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 30,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 26,
+                "accuracy": 0.38461538461538464
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 26,
+                "accuracy": 0.4230769230769231
+              },
+              {
+                "name": "EoH",
+                "pairs": 23,
+                "accuracy": 0.5217391304347826
+              },
+              {
+                "name": "MLGym",
+                "pairs": 22,
+                "accuracy": 0.18181818181818182
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 22,
+                "accuracy": 0.3181818181818182
+              },
+              {
+                "name": "nanoGPT",
+                "pairs": 21,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "NatureBench",
+                "pairs": 15,
+                "accuracy": 0.6
+              },
+              {
+                "name": "AgenticRL-Bench",
+                "pairs": 13,
+                "accuracy": 0.38461538461538464
+              },
+              {
+                "name": "Finch",
+                "pairs": 12,
+                "accuracy": 0.5833333333333334
+              },
+              {
+                "name": "FastKernels",
+                "pairs": 11,
+                "accuracy": 0.2727272727272727
+              },
+              {
+                "name": "AlgoPerf",
+                "pairs": 8,
+                "accuracy": 0.25
+              },
+              {
+                "name": "AlgoTune",
+                "pairs": 7,
+                "accuracy": 0.42857142857142855
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 7,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FlashInfer-Bench",
+                "pairs": 7,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "name": "AIRS-Bench",
+                "pairs": 3,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "CodeClash",
+                "pairs": 3,
+                "accuracy": 0.0
+              },
+              {
+                "name": "ALE EvoTrace",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "FrontierCS2",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "HPO-RL-Bench",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RSIBench Harness",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RevengeBench Targets",
+                "pairs": 2,
+                "accuracy": 0.5
+              },
+              {
+                "name": "AgentBattler",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierOR",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "Parameter Golf",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "TritonBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 8
+          },
+          {
             "id": "kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "accuracy": 0.3958333333333333,
@@ -1765,7 +1936,7 @@
               }
             ],
             "openness": "open",
-            "rank": 8
+            "rank": 9
           },
           {
             "id": "hy4",
@@ -1931,7 +2102,7 @@
               }
             ],
             "openness": "open",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "MiniMax-M4:max",
@@ -2097,7 +2268,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "qwen4-max:xhigh",
@@ -2263,7 +2434,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "qwen3.8-flash",
@@ -2429,7 +2600,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "kimi-k2.6",
@@ -2595,7 +2766,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "glm-5.3-flash",
@@ -2761,11 +2932,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.3003472222222222,
             "valid": 758,
             "planned": 758,
@@ -2927,7 +3098,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -4148,6 +4319,157 @@
             "rank": 8
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.3798449612403101,
+            "valid": 387,
+            "planned": 387,
+            "benchmarks": [
+              {
+                "name": "MLE-Bench",
+                "pairs": 83,
+                "accuracy": 0.37349397590361444
+              },
+              {
+                "name": "AABench",
+                "pairs": 53,
+                "accuracy": 0.5094339622641509
+              },
+              {
+                "name": "PostTrainBench",
+                "pairs": 44,
+                "accuracy": 0.3409090909090909
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 30,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 26,
+                "accuracy": 0.38461538461538464
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 21,
+                "accuracy": 0.2857142857142857
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 17,
+                "accuracy": 0.4117647058823529
+              },
+              {
+                "name": "EoH",
+                "pairs": 16,
+                "accuracy": 0.4375
+              },
+              {
+                "name": "MLGym",
+                "pairs": 14,
+                "accuracy": 0.21428571428571427
+              },
+              {
+                "name": "AgenticRL-Bench",
+                "pairs": 13,
+                "accuracy": 0.38461538461538464
+              },
+              {
+                "name": "FastKernels",
+                "pairs": 11,
+                "accuracy": 0.2727272727272727
+              },
+              {
+                "name": "AlgoPerf",
+                "pairs": 8,
+                "accuracy": 0.25
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 7,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FlashInfer-Bench",
+                "pairs": 7,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "name": "nanoGPT",
+                "pairs": 7,
+                "accuracy": 0.2857142857142857
+              },
+              {
+                "name": "Finch",
+                "pairs": 6,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "NatureBench",
+                "pairs": 5,
+                "accuracy": 0.6
+              },
+              {
+                "name": "AlgoTune",
+                "pairs": 3,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 3,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "ALE EvoTrace",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "CodeClash",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierCS2",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "RSIBench Harness",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "AgentBattler",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierOR",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "Parameter Golf",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RevengeBench Targets",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "TritonBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 9
+          },
+          {
             "id": "MiniMax-M4:max",
             "name": "MiniMax M4 max",
             "accuracy": 0.37209302325581395,
@@ -4296,7 +4618,7 @@
               }
             ],
             "openness": "open",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "kimi-k3.1-pro",
@@ -4447,7 +4769,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "qwen4-max:xhigh",
@@ -4598,7 +4920,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "qwen3.8-flash",
@@ -4749,7 +5071,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "kimi-k2.6",
@@ -4900,7 +5222,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "glm-5.3-flash",
@@ -5051,11 +5373,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.2971576227390181,
             "valid": 523,
             "planned": 523,
@@ -5202,7 +5524,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -5943,6 +6265,97 @@
             "rank": 8
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.4497354497354497,
+            "valid": 189,
+            "planned": 189,
+            "benchmarks": [
+              {
+                "name": "KernelBench",
+                "pairs": 58,
+                "accuracy": 0.46551724137931033
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 50,
+                "accuracy": 0.48
+              },
+              {
+                "name": "nanoGPT",
+                "pairs": 14,
+                "accuracy": 0.35714285714285715
+              },
+              {
+                "name": "NatureBench",
+                "pairs": 10,
+                "accuracy": 0.6
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 9,
+                "accuracy": 0.4444444444444444
+              },
+              {
+                "name": "AABench",
+                "pairs": 8,
+                "accuracy": 0.125
+              },
+              {
+                "name": "MLGym",
+                "pairs": 8,
+                "accuracy": 0.125
+              },
+              {
+                "name": "EoH",
+                "pairs": 7,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "name": "MLE-Bench",
+                "pairs": 7,
+                "accuracy": 0.5714285714285714
+              },
+              {
+                "name": "Finch",
+                "pairs": 6,
+                "accuracy": 0.8333333333333334
+              },
+              {
+                "name": "AlgoTune",
+                "pairs": 4,
+                "accuracy": 0.25
+              },
+              {
+                "name": "AIRS-Bench",
+                "pairs": 3,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "HPO-RL-Bench",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "CodeClash",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "RevengeBench Targets",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 9
+          },
+          {
             "id": "qwen4-max:xhigh",
             "name": "Qwen4 Max xhigh",
             "accuracy": 0.42857142857142855,
@@ -6031,7 +6444,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "hy4",
@@ -6122,7 +6535,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "MiniMax-M4:max",
@@ -6213,7 +6626,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "glm-5.3-flash",
@@ -6304,7 +6717,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "qwen3.8-flash",
@@ -6395,11 +6808,11 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.30687830687830686,
             "valid": 235,
             "planned": 235,
@@ -6486,7 +6899,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "kimi-k2.6",
@@ -6577,7 +6990,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -7019,6 +7432,67 @@
             "rank": 7
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.40444444444444444,
+            "valid": 225,
+            "planned": 225,
+            "benchmarks": [
+              {
+                "name": "MLE-Bench",
+                "pairs": 90,
+                "accuracy": 0.3888888888888889
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 49,
+                "accuracy": 0.46938775510204084
+              },
+              {
+                "name": "MLGym",
+                "pairs": 19,
+                "accuracy": 0.15789473684210525
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 17,
+                "accuracy": 0.5294117647058824
+              },
+              {
+                "name": "NatureBench",
+                "pairs": 15,
+                "accuracy": 0.6
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 14,
+                "accuracy": 0.42857142857142855
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 14,
+                "accuracy": 0.35714285714285715
+              },
+              {
+                "name": "AIRS-Bench",
+                "pairs": 3,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 2,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 8
+          },
+          {
             "id": "kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "accuracy": 0.4,
@@ -7077,7 +7551,7 @@
               }
             ],
             "openness": "open",
-            "rank": 8
+            "rank": 9
           },
           {
             "id": "qwen4-max:xhigh",
@@ -7138,7 +7612,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "MiniMax-M4:max",
@@ -7199,7 +7673,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "hy4",
@@ -7260,7 +7734,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "kimi-k2.6",
@@ -7321,7 +7795,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "glm-5.3-flash",
@@ -7382,7 +7856,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "qwen3.8-flash",
@@ -7443,11 +7917,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.2962962962962963,
             "valid": 279,
             "planned": 279,
@@ -7504,7 +7978,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -8077,6 +8551,62 @@
             "rank": 10
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.3724137931034483,
+            "valid": 145,
+            "planned": 145,
+            "benchmarks": [
+              {
+                "name": "MLE-Bench",
+                "pairs": 83,
+                "accuracy": 0.37349397590361444
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 17,
+                "accuracy": 0.5294117647058824
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 14,
+                "accuracy": 0.35714285714285715
+              },
+              {
+                "name": "MLGym",
+                "pairs": 13,
+                "accuracy": 0.15384615384615385
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 7,
+                "accuracy": 0.42857142857142855
+              },
+              {
+                "name": "NatureBench",
+                "pairs": 5,
+                "accuracy": 0.6
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 2,
+                "accuracy": 0.5
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 2,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 11
+          },
+          {
             "id": "hy4",
             "name": "hy4",
             "accuracy": 0.3701149425287356,
@@ -8130,7 +8660,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "qwen3.8-flash",
@@ -8186,7 +8716,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "qwen4-max:xhigh",
@@ -8242,11 +8772,11 @@
               }
             ],
             "openness": "closed",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.3264367816091954,
             "valid": 175,
             "planned": 175,
@@ -8298,7 +8828,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "glm-5.3-flash",
@@ -8354,7 +8884,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -8654,6 +9184,47 @@
             "rank": 7
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.4625,
+            "valid": 80,
+            "planned": 80,
+            "benchmarks": [
+              {
+                "name": "MLAgentBench",
+                "pairs": 47,
+                "accuracy": 0.46808510638297873
+              },
+              {
+                "name": "NatureBench",
+                "pairs": 10,
+                "accuracy": 0.6
+              },
+              {
+                "name": "MLE-Bench",
+                "pairs": 7,
+                "accuracy": 0.5714285714285714
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 7,
+                "accuracy": 0.42857142857142855
+              },
+              {
+                "name": "MLGym",
+                "pairs": 6,
+                "accuracy": 0.16666666666666666
+              },
+              {
+                "name": "AIRS-Bench",
+                "pairs": 3,
+                "accuracy": 0.3333333333333333
+              }
+            ],
+            "openness": "open",
+            "rank": 8
+          },
+          {
             "id": "qwen4-max:xhigh",
             "name": "Qwen4 Max xhigh",
             "accuracy": 0.45,
@@ -8692,7 +9263,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 8
+            "rank": 9
           },
           {
             "id": "glm-5.3-flash",
@@ -8733,7 +9304,7 @@
               }
             ],
             "openness": "open",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "kimi-k3.1-pro",
@@ -8774,7 +9345,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "MiniMax-M4:max",
@@ -8815,7 +9386,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "hy4",
@@ -8856,7 +9427,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "qwen3.8-flash",
@@ -8897,7 +9468,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "kimi-k2.6",
@@ -8938,11 +9509,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.24166666666666667,
             "valid": 104,
             "planned": 104,
@@ -8979,7 +9550,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -9298,6 +9869,82 @@
             "rank": 4
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.3592814371257485,
+            "valid": 167,
+            "planned": 167,
+            "benchmarks": [
+              {
+                "name": "AABench",
+                "pairs": 61,
+                "accuracy": 0.45901639344262296
+              },
+              {
+                "name": "PostTrainBench",
+                "pairs": 38,
+                "accuracy": 0.34210526315789475
+              },
+              {
+                "name": "nanoGPT",
+                "pairs": 21,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "AgenticRL-Bench",
+                "pairs": 13,
+                "accuracy": 0.38461538461538464
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 9,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "AlgoPerf",
+                "pairs": 8,
+                "accuracy": 0.25
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 6,
+                "accuracy": 0.16666666666666666
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 4,
+                "accuracy": 0.0
+              },
+              {
+                "name": "HPO-RL-Bench",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLGym",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "Parameter Golf",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 5
+          },
+          {
             "id": "gemini-4-argon",
             "name": "Gemini 4 Argon",
             "accuracy": 0.3532934131736527,
@@ -9371,7 +10018,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 5
+            "rank": 6
           },
           {
             "id": "claude-opus-5-5",
@@ -9447,7 +10094,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 6
+            "rank": 7
           },
           {
             "id": "kimi-k2.6",
@@ -9523,7 +10170,7 @@
               }
             ],
             "openness": "open",
-            "rank": 7
+            "rank": 8
           },
           {
             "id": "hy4",
@@ -9599,7 +10246,7 @@
               }
             ],
             "openness": "open",
-            "rank": 7
+            "rank": 8
           },
           {
             "id": "qwen4-max:xhigh",
@@ -9675,7 +10322,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "claude-sonnet-5-5",
@@ -9751,7 +10398,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "kimi-k3.1-pro",
@@ -9827,7 +10474,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "qwen3.8-flash",
@@ -9903,7 +10550,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "MiniMax-M4:max",
@@ -9979,7 +10626,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "glm-5.3-flash",
@@ -10055,11 +10702,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.26147704590818366,
             "valid": 221,
             "planned": 221,
@@ -10131,7 +10778,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -10428,6 +11075,77 @@
             "rank": 4
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.38028169014084506,
+            "valid": 142,
+            "planned": 142,
+            "benchmarks": [
+              {
+                "name": "AABench",
+                "pairs": 53,
+                "accuracy": 0.5094339622641509
+              },
+              {
+                "name": "PostTrainBench",
+                "pairs": 38,
+                "accuracy": 0.34210526315789475
+              },
+              {
+                "name": "AgenticRL-Bench",
+                "pairs": 13,
+                "accuracy": 0.38461538461538464
+              },
+              {
+                "name": "AlgoPerf",
+                "pairs": 8,
+                "accuracy": 0.25
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 8,
+                "accuracy": 0.375
+              },
+              {
+                "name": "nanoGPT",
+                "pairs": 7,
+                "accuracy": 0.2857142857142857
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 6,
+                "accuracy": 0.16666666666666666
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 4,
+                "accuracy": 0.0
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLGym",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "Parameter Golf",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 5
+          },
+          {
             "id": "kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "accuracy": 0.34507042253521125,
@@ -10496,7 +11214,7 @@
               }
             ],
             "openness": "open",
-            "rank": 5
+            "rank": 6
           },
           {
             "id": "qwen4-max:xhigh",
@@ -10567,7 +11285,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 5
+            "rank": 6
           },
           {
             "id": "kimi-k2.6",
@@ -10638,7 +11356,7 @@
               }
             ],
             "openness": "open",
-            "rank": 7
+            "rank": 8
           },
           {
             "id": "hy4",
@@ -10709,7 +11427,7 @@
               }
             ],
             "openness": "open",
-            "rank": 7
+            "rank": 8
           },
           {
             "id": "claude-opus-5-5",
@@ -10780,7 +11498,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "gemini-4-argon",
@@ -10851,7 +11569,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "qwen3.8-flash",
@@ -10922,7 +11640,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "MiniMax-M4:max",
@@ -10993,7 +11711,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "claude-sonnet-5-5",
@@ -11064,7 +11782,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "glm-5.3-flash",
@@ -11135,11 +11853,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.2793427230046948,
             "valid": 188,
             "planned": 188,
@@ -11206,7 +11924,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -11467,6 +12185,37 @@
             "rank": 7
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.24,
+            "valid": 25,
+            "planned": 25,
+            "benchmarks": [
+              {
+                "name": "nanoGPT",
+                "pairs": 14,
+                "accuracy": 0.35714285714285715
+              },
+              {
+                "name": "AABench",
+                "pairs": 8,
+                "accuracy": 0.125
+              },
+              {
+                "name": "HPO-RL-Bench",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 9
+          },
+          {
             "id": "glm-5.3-flash",
             "name": "GLM 5.3 Flash",
             "accuracy": 0.24,
@@ -11557,7 +12306,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "kimi-k3.1-pro",
@@ -11588,7 +12337,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "qwen3.8-flash",
@@ -11619,11 +12368,11 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.16,
             "valid": 33,
             "planned": 33,
@@ -11650,7 +12399,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "MiniMax-M4:max",
@@ -11681,7 +12430,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -12356,6 +13105,72 @@
             "rank": 10
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.43157894736842106,
+            "valid": 95,
+            "planned": 95,
+            "benchmarks": [
+              {
+                "name": "KernelBench",
+                "pairs": 58,
+                "accuracy": 0.46551724137931033
+              },
+              {
+                "name": "FastKernels",
+                "pairs": 11,
+                "accuracy": 0.2727272727272727
+              },
+              {
+                "name": "FlashInfer-Bench",
+                "pairs": 7,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "name": "PostTrainBench",
+                "pairs": 6,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 4,
+                "accuracy": 0.5
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 3,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "name": "RSIBench Harness",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "TritonBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 11
+          },
+          {
             "id": "qwen4-max:xhigh",
             "name": "Qwen4 Max xhigh",
             "accuracy": 0.43157894736842106,
@@ -12423,7 +13238,7 @@
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.3543859649122807,
             "valid": 149,
             "planned": 149,
@@ -12485,7 +13300,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "qwen3.8-flash",
@@ -12551,7 +13366,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "glm-5.3-flash",
@@ -12617,7 +13432,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "kimi-k2.6",
@@ -12683,7 +13498,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -13144,6 +13959,62 @@
             "rank": 8
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.35294117647058826,
+            "valid": 34,
+            "planned": 34,
+            "benchmarks": [
+              {
+                "name": "FastKernels",
+                "pairs": 11,
+                "accuracy": 0.2727272727272727
+              },
+              {
+                "name": "FlashInfer-Bench",
+                "pairs": 7,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "name": "PostTrainBench",
+                "pairs": 6,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 4,
+                "accuracy": 0.5
+              },
+              {
+                "name": "RSIBench Harness",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "TritonBench",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 8
+          },
+          {
             "id": "qwen4-max:xhigh",
             "name": "Qwen4 Max xhigh",
             "accuracy": 0.35294117647058826,
@@ -13253,7 +14124,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "MiniMax-M4:max",
@@ -13309,7 +14180,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "glm-5.3-flash",
@@ -13365,7 +14236,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "kimi-k2.6",
@@ -13421,7 +14292,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "kimi-k3.1-pro",
@@ -13477,11 +14348,11 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.2549019607843137,
             "valid": 78,
             "planned": 78,
@@ -13533,7 +14404,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -13756,6 +14627,27 @@
             "rank": 10
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.47540983606557374,
+            "valid": 61,
+            "planned": 61,
+            "benchmarks": [
+              {
+                "name": "KernelBench",
+                "pairs": 58,
+                "accuracy": 0.46551724137931033
+              },
+              {
+                "name": "MLAgentBench",
+                "pairs": 3,
+                "accuracy": 0.6666666666666666
+              }
+            ],
+            "openness": "open",
+            "rank": 11
+          },
+          {
             "id": "qwen4-max:xhigh",
             "name": "Qwen4 Max xhigh",
             "accuracy": 0.47540983606557374,
@@ -13778,7 +14670,7 @@
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.4098360655737705,
             "valid": 71,
             "planned": 71,
@@ -13795,7 +14687,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "glm-5.3-flash",
@@ -13816,7 +14708,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "kimi-k2.6",
@@ -13837,7 +14729,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "qwen3.8-flash",
@@ -13858,7 +14750,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           }
         ],
         "baselines": {
@@ -14733,6 +15625,92 @@
             "rank": 10
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.449438202247191,
+            "valid": 89,
+            "planned": 89,
+            "benchmarks": [
+              {
+                "name": "EoH",
+                "pairs": 23,
+                "accuracy": 0.5217391304347826
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 15,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 14,
+                "accuracy": 0.35714285714285715
+              },
+              {
+                "name": "Finch",
+                "pairs": 12,
+                "accuracy": 0.5833333333333334
+              },
+              {
+                "name": "AlgoTune",
+                "pairs": 7,
+                "accuracy": 0.42857142857142855
+              },
+              {
+                "name": "CodeClash",
+                "pairs": 3,
+                "accuracy": 0.0
+              },
+              {
+                "name": "ALE EvoTrace",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierCS2",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "MLGym",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "RevengeBench Targets",
+                "pairs": 2,
+                "accuracy": 0.5
+              },
+              {
+                "name": "AgentBattler",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierOR",
+                "pairs": 1,
+                "accuracy": 1.0
+              }
+            ],
+            "openness": "open",
+            "rank": 11
+          },
+          {
             "id": "qwen4-max:xhigh",
             "name": "Qwen4 Max xhigh",
             "accuracy": 0.39325842696629215,
@@ -14816,7 +15794,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "qwen3.8-flash",
@@ -14902,7 +15880,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "glm-5.3-flash",
@@ -14988,11 +15966,11 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.3258426966292135,
             "valid": 109,
             "planned": 109,
@@ -15074,7 +16052,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "kimi-k2.6",
@@ -15160,7 +16138,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -15902,6 +16880,87 @@
             "rank": 9
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.4090909090909091,
+            "valid": 66,
+            "planned": 66,
+            "benchmarks": [
+              {
+                "name": "EoH",
+                "pairs": 16,
+                "accuracy": 0.4375
+              },
+              {
+                "name": "Terminal-Bench Science",
+                "pairs": 15,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 13,
+                "accuracy": 0.3076923076923077
+              },
+              {
+                "name": "Finch",
+                "pairs": 6,
+                "accuracy": 0.3333333333333333
+              },
+              {
+                "name": "AlgoTune",
+                "pairs": 3,
+                "accuracy": 0.6666666666666666
+              },
+              {
+                "name": "ALE EvoTrace",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "AutoResearchExam",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "CodeClash",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierCS2",
+                "pairs": 2,
+                "accuracy": 1.0
+              },
+              {
+                "name": "AgentBattler",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "DeepRSI",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "FrontierOR",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "RevengeBench Targets",
+                "pairs": 1,
+                "accuracy": 1.0
+              }
+            ],
+            "openness": "open",
+            "rank": 10
+          },
+          {
             "id": "kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "accuracy": 0.4090909090909091,
@@ -16061,7 +17120,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "glm-5.3-flash",
@@ -16142,7 +17201,7 @@
               }
             ],
             "openness": "open",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "qwen3.8-flash",
@@ -16223,11 +17282,11 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.29292929292929293,
             "valid": 82,
             "planned": 82,
@@ -16304,7 +17363,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "kimi-k2.6",
@@ -16385,7 +17444,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {
@@ -16755,6 +17814,57 @@
             "rank": 6
           },
           {
+            "id": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek v4.1 Flash (1214)",
+            "accuracy": 0.5652173913043478,
+            "valid": 23,
+            "planned": 23,
+            "benchmarks": [
+              {
+                "name": "EoH",
+                "pairs": 7,
+                "accuracy": 0.7142857142857143
+              },
+              {
+                "name": "Finch",
+                "pairs": 6,
+                "accuracy": 0.8333333333333334
+              },
+              {
+                "name": "AlgoTune",
+                "pairs": 4,
+                "accuracy": 0.25
+              },
+              {
+                "name": "MLGym",
+                "pairs": 2,
+                "accuracy": 0.0
+              },
+              {
+                "name": "CodeClash",
+                "pairs": 1,
+                "accuracy": 0.0
+              },
+              {
+                "name": "MLSBench",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "RSI-Exam",
+                "pairs": 1,
+                "accuracy": 1.0
+              },
+              {
+                "name": "RevengeBench Targets",
+                "pairs": 1,
+                "accuracy": 0.0
+              }
+            ],
+            "openness": "open",
+            "rank": 8
+          },
+          {
             "id": "claude-sonnet-5-5",
             "name": "Claude Sonnet 5.5",
             "accuracy": 0.5507246376811594,
@@ -16803,7 +17913,7 @@
               }
             ],
             "openness": "closed",
-            "rank": 8
+            "rank": 9
           },
           {
             "id": "hy4",
@@ -16854,7 +17964,7 @@
               }
             ],
             "openness": "open",
-            "rank": 9
+            "rank": 10
           },
           {
             "id": "qwen3.8-flash",
@@ -16905,7 +18015,7 @@
               }
             ],
             "openness": "open",
-            "rank": 10
+            "rank": 11
           },
           {
             "id": "MiniMax-M4:max",
@@ -16956,7 +18066,7 @@
               }
             ],
             "openness": "open",
-            "rank": 11
+            "rank": 12
           },
           {
             "id": "qwen4-max:xhigh",
@@ -17007,11 +18117,11 @@
               }
             ],
             "openness": "closed",
-            "rank": 12
+            "rank": 13
           },
           {
             "id": "deepseek-v4.1-flash",
-            "name": "DeepSeek v4.1 Flash",
+            "name": "DeepSeek v4.1 Flash (1017)",
             "accuracy": 0.42028985507246375,
             "valid": 27,
             "planned": 27,
@@ -17058,7 +18168,7 @@
               }
             ],
             "openness": "open",
-            "rank": 13
+            "rank": 14
           },
           {
             "id": "kimi-k2.6",
@@ -17109,7 +18219,7 @@
               }
             ],
             "openness": "open",
-            "rank": 14
+            "rank": 15
           },
           {
             "id": "glm-5.3-flash",
@@ -17160,7 +18270,7 @@
               }
             ],
             "openness": "open",
-            "rank": 15
+            "rank": 16
           }
         ],
         "baselines": {

@@ -189,7 +189,7 @@
     'hy4': 'Hy4',
     'qwen4-max:xhigh': 'Qwen4 Max',
     'glm-5.3-flash': 'GLM 5.3 F',
-    'deepseek-v4.1-flash': 'DS V4.1 F',
+    'deepseek-v4.1-flash': 'DS 4.1F (1017)',
   };
 
   const SCATTER_OFFSETS = {

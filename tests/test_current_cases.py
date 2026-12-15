@@ -30,7 +30,7 @@ class CurrentCasesTests(unittest.TestCase):
                     self.assertLessEqual(answer['confidence'], 1)
                     source = answer['source']
                     self.assertEqual((source['repeat'], source['orientation']), (1, 'AB'))
-                    self.assertRegex(source['file'], r'^turn-\d+-transport-\d+\.response\.json$')
+                    self.assertRegex(source['file'], r'^(?:turn-\d+-transport-\d+\.response|\d+-\d+)\.json$')
                     self.assertRegex(source['sha256'], r'^[0-9a-f]{64}$')
                     public_tools = {'list_files', 'read_file', 'search', 'inspect_data', 'read_array', 'read_table'}
                     steps = answer['steps']

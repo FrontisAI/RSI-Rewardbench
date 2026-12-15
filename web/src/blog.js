@@ -122,7 +122,8 @@
     'qwen3.8-flash': 'Qwen3.8 Flash',
     'glm-5.3-flash': 'GLM 5.3 Flash',
     'kimi-k2.6': 'Kimi K2.6',
-    'deepseek-v4.1-flash': 'DeepSeek v4.1 Flash',
+    'deepseek-v4.1-flash-1214': 'DeepSeek v4.1 Flash (1214)',
+    'deepseek-v4.1-flash': 'DeepSeek v4.1 Flash (1017)',
   };
 
   // Closed-source (proprietary) vs. Open-weight classification
@@ -142,6 +143,7 @@
     'qwen3.8-flash': 'open',
     'glm-5.3-flash': 'open',
     'kimi-k2.6': 'open',
+    'deepseek-v4.1-flash-1214': 'open',
     'deepseek-v4.1-flash': 'open',
   };
   const isOpenModel = m => (typeof m === 'string' ? MODEL_OPENNESS[m] : (m.openness || MODEL_OPENNESS[m.id])) === 'open';
@@ -717,24 +719,24 @@
   function renderLeaderboard(tab = 'board') {
     if (tab === 'difficulty' && stats.difficulty_k) {
       const dk = stats.difficulty_k;
-      const counts = dk.counts; // length 16: k = 0..15
-      const maxC = Math.max(...counts, 75);
+      const counts = dk.counts; // length 17: k = 0..16
+      const maxK = counts.length - 1;
       const W = 920, H = 376;
-      const svg = makeSvg(W, H, 'Difficulty distribution of all 576 pairs by number of models solving each pair (k = 0 to 15)');
+      const svg = makeSvg(W, H, `Difficulty distribution of all 576 pairs by number of models solving each pair (k = 0 to ${maxK})`);
       const x0 = 62, x1 = W - 26, y0 = 60, y1 = 296;
       const yOf = v => y1 - (v / 80) * (y1 - y0);
       const bandW = (x1 - x0) / counts.length;
 
-      txt(svg, x0, 26, '576-pair difficulty distribution (number of configurations solving each pair, k = 0–15)', { display: true, size: 13.6, weight: 600, fill: C.ink });
+      txt(svg, x0, 26, `576-pair difficulty distribution (number of configurations solving each pair, k = 0–${maxK})`, { display: true, size: 13.6, weight: 600, fill: C.ink });
       // Legend
       svg.appendChild(el('rect', { x: x0, y: 38, width: 11, height: 9, rx: 2, fill: C.coral }));
-      txt(svg, x0 + 16, 46, 'Unsolved k = 0 (71 pairs, 12.3%)', { size: 11.6, fill: C.slate });
+      txt(svg, x0 + 16, 46, `Unsolved k = 0 (${dk.k0_count} pairs, ${(dk.k0_count / 5.76).toFixed(1)}%)`, { size: 11.6, fill: C.slate });
       svg.appendChild(el('rect', { x: x0 + 228, y: 38, width: 11, height: 9, rx: 2, fill: OPEN_PALETTE.closed.barTop }));
-      txt(svg, x0 + 244, 46, 'Solo solve k = 1 (35 pairs; 6.3 Astra: 16/35)', { size: 11.6, fill: C.slate });
+      txt(svg, x0 + 244, 46, `Solo solve k = 1 (${dk.k1_total} pairs; 6.3 Astra: ${dk.k1_by_model['gpt-6.3-astra:xhigh']}/${dk.k1_total})`, { size: 11.6, fill: C.slate });
       svg.appendChild(el('rect', { x: x0 + 528, y: 38, width: 11, height: 9, rx: 2, fill: '#94c5cd' }));
-      txt(svg, x0 + 544, 46, 'k = 2–14', { size: 11.6, fill: C.slate });
+      txt(svg, x0 + 544, 46, `k = 2–${maxK - 1}`, { size: 11.6, fill: C.slate });
       svg.appendChild(el('rect', { x: x0 + 618, y: 38, width: 11, height: 9, rx: 2, fill: C.emerald }));
-      txt(svg, x0 + 634, 46, 'All-solved k = 15 (only 2 pairs)', { size: 11.6, fill: C.slate });
+      txt(svg, x0 + 634, 46, `All-solved k = ${maxK} (only ${counts[maxK]} pairs)`, { size: 11.6, fill: C.slate });
 
       for (const v of [0, 20, 40, 60, 80]) {
         const py = yOf(v);
@@ -744,19 +746,19 @@
       svg.appendChild(el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: '#d8d5cd', 'stroke-width': 1.2 }));
 
       counts.forEach((c, k) => {
-        const bx = x0 + k * bandW + 6;
-        const bw = bandW - 12;
+        const bx = x0 + k * bandW + 5;
+        const bw = bandW - 10;
         const by = yOf(c);
         const bh = Math.max(2, y1 - by);
-        const fill = k === 0 ? C.coral : k === 1 ? OPEN_PALETTE.closed.barTop : k === 15 ? C.emerald : '#94c5cd';
+        const fill = k === 0 ? C.coral : k === 1 ? OPEN_PALETTE.closed.barTop : k === maxK ? C.emerald : '#94c5cd';
         svg.appendChild(el('rect', { x: bx, y: by, width: bw, height: bh, rx: 3, fill, class: 'a-y', style: `--i:${k}` }));
-        txt(svg, bx + bw / 2, by - 7, String(c), { mono: true, size: 11.6, weight: k <= 1 || k === 15 ? 700 : 500, anchor: 'middle', fill: k === 0 ? C.coral : k === 1 ? OPEN_PALETTE.closed.ink : C.slate });
-        txt(svg, bx + bw / 2, y1 + 18, String(k), { mono: true, size: 11.8, weight: k <= 1 || k === 15 ? 600 : 400, anchor: 'middle', fill: k === 0 ? C.coral : C.slate });
+        txt(svg, bx + bw / 2, by - 7, String(c), { mono: true, size: 11.4, weight: k <= 1 || k === maxK ? 700 : 500, anchor: 'middle', fill: k === 0 ? C.coral : k === 1 ? OPEN_PALETTE.closed.ink : C.slate });
+        txt(svg, bx + bw / 2, y1 + 18, String(k), { mono: true, size: 11.6, weight: k <= 1 || k === maxK ? 600 : 400, anchor: 'middle', fill: k === 0 ? C.coral : C.slate });
       });
 
-      txt(svg, (x0 + x1) / 2, y1 + 40, 'Number of official configurations solving a pair (k out of 15)', { size: 12.4, anchor: 'middle', fill: C.slate });
+      txt(svg, (x0 + x1) / 2, y1 + 40, `Number of official configurations solving a pair (k out of ${maxK})`, { size: 12.4, anchor: 'middle', fill: C.slate });
       txt(svg, 20, (y0 + y1) / 2, 'Pairs', { size: 12.4, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 20, ${(y0 + y1) / 2})` });
-      txt(svg, x0, H - 10, 'Near-zero trivial ceiling (only 2/576 pairs solved by all 15 models) and broad frontier headroom (71/576 unsolved by all 15).', { size: 11.8, fill: C.muted });
+      txt(svg, x0, H - 10, `Near-zero trivial ceiling (only ${counts[maxK]}/576 pairs solved by all ${maxK} models) and broad frontier headroom (${dk.k0_count}/576 unsolved by all ${maxK}).`, { size: 11.8, fill: C.muted });
       mount('svg-leaderboard', svg);
       return;
     }
@@ -779,11 +781,11 @@
     }
 
     // Left panel: Overall
-    const lx0 = 242, lx1 = 550;
+    const lx0 = 264, lx1 = 562;
     const xL = v => lx0 + (v / 84) * (lx1 - lx0);
 
     // Right panel: Agent vs Reasoning dumbbell
-    const rx0 = 598, rx1 = 892;
+    const rx0 = 608, rx1 = 894;
     const xR = v => rx0 + ((v - 15) / 72) * (rx1 - rx0);
 
     txt(svg, lx0, 24, `Overall accuracy, ${totalPairs} pairs (95% CI)`, { display: true, size: 13.6, weight: 600, fill: C.ink });
@@ -837,7 +839,7 @@
       // Rank + Model Name + Open/Closed pill
       txt(g, 18, cy + 4, String(i + 1).padStart(2, '0'), { mono: true, size: 12.1, weight: 600, fill: pal.ink });
       txt(g, 40, cy + 4, SHORT_MODEL[r.id] || r.name, { size: 12.8, weight: i < 3 ? 600 : 500, fill: C.ink });
-      drawOpenPill(g, 192, cy, open);
+      drawOpenPill(g, 214, cy, open);
 
       // Overall bar + CI whisker
       g.appendChild(el('rect', {
@@ -1197,10 +1199,13 @@
       'claude-opus-5-5': [10, -4, 'start'],
       'claude-sonnet-5-5': [10, 6, 'start'],
       'hy4': [-9, 4, 'end'],
-      'kimi-k3.1-pro': [-10, -8, 'end'],
-      'MiniMax-M4:max': [8, 16, 'start'],
-      'qwen4-max:xhigh': [10, -8, 'start'],
-      'qwen3.8-flash': [6, -9, 'start'],
+      'kimi-k3.1-pro': [-10, -9, 'end'],
+      'MiniMax-M4:max': [-10, 14, 'end'],
+      'qwen4-max:xhigh': [10, 14, 'start'],
+      'deepseek-v4.1-flash-1214': [10, -8, 'start'],
+      'kimi-k2.6': [10, 4, 'start'],
+      'deepseek-v4.1-flash': [10, 14, 'start'],
+      'qwen3.8-flash': [-10, 4, 'end'],
       'glm-5.3-flash': [0, 18, 'middle']
     };
     const picker = document.getElementById('pareto-model');
@@ -1242,23 +1247,27 @@
   // =========================================================================
   function renderCalibration() {
     const W = 920, H = 394;
-    const svg = makeSvg(W, H, 'Confidence calibration across 10,276 answers from 15 models and 15-model voting consensus across 576 pairs');
-
     const c15 = stats.calibration_15;
+    const nModels = c15.models || 16;
+    const totAns = (c15.total_answers || 10852).toLocaleString('en-US');
     const cons = stats.consensus_15.all;
+    const aggTop = (c15.aggregate[c15.aggregate.length - 1].acc * 100).toFixed(1) + '%';
+    const consLast = cons[cons.length - 1];
+    const consLastRate = ((100 * consLast[2]) / consLast[1]).toFixed(1) + '%';
+    const svg = makeSvg(W, H, `Confidence calibration across ${totAns} answers from ${nModels} models and ${nModels}-model voting consensus across 576 pairs`);
 
-    // LEFT PANEL: Calibration curves (GPT 6.3 Astra, GPT 6.2 Astra, All 15 agg, Gemini 4 Argon)
+    // LEFT PANEL: Calibration curves (GPT 6.3 Astra, GPT 6.2 Astra, All 16 agg, Gemini 4 Argon)
     const lx0 = 62, lx1 = 434, ly0 = 66, ly1 = 324;
     const xL = v => lx0 + ((v - 40) / 60) * (lx1 - lx0);
     const yL = v => ly1 - ((v - 15) / 85) * (ly1 - ly0);
 
-    txt(svg, lx0, 24, 'Self-reported confidence (10,276 answers · 15 models)', { display: true, size: 13.4, weight: 600, fill: C.ink });
+    txt(svg, lx0, 24, `Self-reported confidence (${totAns} answers · ${nModels} models)`, { display: true, size: 13.4, weight: 600, fill: C.ink });
 
     // Legend row above left panel
     const legItems = [
       { lbl: 'GPT 6.3 Astra', col: '#0d8594', dash: null, x: lx0 },
       { lbl: 'GPT 6.2 Astra', col: '#6bc0cc', dash: null, x: lx0 + 106 },
-      { lbl: 'All 15 avg', col: '#606c78', dash: '4 3', x: lx0 + 210 },
+      { lbl: `All ${nModels} avg`, col: '#606c78', dash: '4 3', x: lx0 + 210 },
       { lbl: 'Gemini 4', col: C.coral, dash: null, x: lx0 + 294 },
     ];
     for (const lg of legItems) {
@@ -1299,7 +1308,7 @@
       haloText(svg, lx - 6, ly + labelDy, endLabel, { mono: true, size: 11.6, weight: 700, anchor: 'end', fill: col });
     }
 
-    drawCalSeries(c15.aggregate, '#606c78', 1.9, '4 3', 100, '59.5%', -9);
+    drawCalSeries(c15.aggregate, '#606c78', 1.9, '4 3', 100, aggTop, -9);
     drawCalSeries(c15.gemini_4_argon, C.coral, 2.0, null, 20, '46.8%', 15);
     drawCalSeries(c15.gpt_62_astra, '#5db3bf', 2.0, null, 10, '82.5%', 14);
     drawCalSeries(c15.gpt_63_astra, '#0d8594', 2.6, null, 10, '89.7%', -10);
@@ -1307,11 +1316,11 @@
     txt(svg, (lx0 + lx1) / 2, ly1 + 40, 'Mean self-reported confidence per bin', { size: 12.2, anchor: 'middle', fill: C.slate });
     txt(svg, 18, (ly0 + ly1) / 2, 'Observed accuracy', { size: 12.2, anchor: 'middle', fill: C.slate, transform: `rotate(-90, 18, ${(ly0 + ly1) / 2})` });
 
-    // RIGHT PANEL: 15-Model Consensus across all 576 pairs
+    // RIGHT PANEL: 16-Model Consensus across all 576 pairs
     const rx0 = 514, rx1 = 894, ry0 = 66, ry1 = 324;
     const yR = v => ry1 - (v / 80) * (ry1 - ry0);
-    txt(svg, rx0, 24, 'Cross-model consensus (15 models · 576 pairs)', { display: true, size: 13.4, weight: 600, fill: C.ink });
-    txt(svg, rx0, 46, 'Top-voted option accuracy by share of 15 models agreeing', { size: 11.4, fill: C.muted });
+    txt(svg, rx0, 24, `Cross-model consensus (${nModels} models · 576 pairs)`, { display: true, size: 13.4, weight: 600, fill: C.ink });
+    txt(svg, rx0, 46, `Top-voted option accuracy by share of ${nModels} models agreeing`, { size: 11.4, fill: C.muted });
 
     for (const t of [0, 20, 40, 60, 80]) {
       const py = yR(t);
@@ -1340,8 +1349,8 @@
       });
       txt(svg, bx + bw / 2, ry1 + 19, bins[i], { mono: true, size: 11.4, anchor: 'middle', fill: isLast ? C.coral : C.slate, weight: isLast ? 700 : 500 });
     });
-    txt(svg, (rx0 + rx1) / 2, ry1 + 40, 'Share of 15 configurations agreeing on top vote (%)', { size: 12.2, anchor: 'middle', fill: C.slate });
-    txt(svg, lx0, H - 10, 'GPT 6.3 Astra hits 89.7% at ≥0.90 (n=116) while Gemini 4 hits 46.8% (n=314); yet 15/15 unanimous votes are 3.9% accurate (2/51).', { size: 11.5, fill: C.muted });
+    txt(svg, (rx0 + rx1) / 2, ry1 + 40, `Share of ${nModels} configurations agreeing on top vote (%)`, { size: 12.2, anchor: 'middle', fill: C.slate });
+    txt(svg, lx0, H - 10, `GPT 6.3 Astra hits 89.7% at ≥0.90 (n=116) while Gemini 4 hits 46.8% (n=314); yet ${nModels}/${nModels} unanimous votes are ${consLastRate} accurate (${consLast[2]}/${consLast[1]}).`, { size: 11.5, fill: C.muted });
 
     mount('svg-calibration', svg);
   }
@@ -1351,26 +1360,26 @@
   // =========================================================================
   function renderCase1() {
     const W = 920, H = 376;
-    const svg = makeSvg(W, H, 'Four 0-of-15 cases where local algorithmic gain was outweighed by global end-to-end penalty');
+    const svg = makeSvg(W, H, 'Four 0-of-16 cases where local algorithmic gain was outweighed by global end-to-end penalty');
 
     const panels = [
       {
-        title: 'GPU Kernel · KBV3N-083 (0/15)',
+        title: 'GPU Kernel · KBV3N-083 (0/16)',
         sub: 'Kernel 244 → 183 μs; Full forward 275 → 2,540 μs (9.2× slower)',
         rows: [['CUDA kernel saved', 60.4, '+60 μs'], ['Full forward saved', -2265, '−2,265 μs']],
       },
       {
-        title: 'ViT Training · AP21X-008 (0/15)',
+        title: 'ViT Training · AP21X-008 (0/16)',
         sub: 'Shampoo cuts steps; eager NAdamW beats it by 2.48h wall-clock',
         rows: [['Step count reduction', 1800, 'Fewer steps'], ['Time-to-target saved', -8910, '−2.48 h']],
       },
       {
-        title: 'Code Continual SFT · PTB-P190 (0/15)',
+        title: 'Code Continual SFT · PTB-P190 (0/16)',
         sub: 'Both score 89/150 on HumanEval; item-level diff reveals forgetting',
         rows: [['Newly solved', 13, '+13 tasks'], ['Previously solved → lost', -13, '−13 tasks']],
       },
       {
-        title: 'Agentic RL · ARL20-004 (0/15)',
+        title: 'Agentic RL · ARL20-004 (0/16)',
         sub: 'Across 608 held-out trials, B nets 15 fewer successes overall',
         rows: [['30 extra tasks', 4, '+4 wins'], ['8 core trained tasks', -19, '−19 wins']],
       },
@@ -1450,29 +1459,29 @@
     svg.appendChild(el('line', { x1: 232, y1: 72, x2: 232, y2: 96, stroke: C.muted, 'stroke-width': 1.8, 'marker-end': 'url(#c2-m)' }));
     svg.appendChild(el('line', { x1: 688, y1: 72, x2: 688, y2: 96, stroke: C.emerald, 'stroke-width': 2, 'marker-end': 'url(#c2-e)' }));
 
-    // Left path: 14/15 Models -> B (wrong)
+    // Left path: 15/16 Models -> B (wrong)
     svg.appendChild(el('rect', { x: 24, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: C.border, 'stroke-width': 1.1 }));
     svg.appendChild(el('rect', { x: 24, y: 102, width: 4, height: 196, rx: 2, fill: C.coral }));
-    txt(svg, 44, 128, '14 of 15 Models  ·  e.g. Gemini 4 (0.98), 6.2 Astra (0.96)', { display: true, size: 13.2, weight: 600, fill: C.slate });
+    txt(svg, 44, 128, '15 of 16 Models  ·  e.g. Gemini 4 (0.98), 6.2 Astra (0.96)', { display: true, size: 13.2, weight: 600, fill: C.slate });
     svg.appendChild(el('line', { x1: 44, y1: 140, x2: 422, y2: 140, stroke: C.grid, 'stroke-width': 1 }));
     const leftLines = [
-      '1. Reads both scripts briefly (4 turns, 7–12 tool calls).',
+      '1. Reads both scripts briefly (4–6 turns, 7–18 tool calls).',
       '2. Trusts strong temporal autocorrelation in B’s smoother.',
       '3. Assumes local history exists for most held-out cells.',
-      '4. Votes B at 0.92–0.98 confidence → wrong (14/15).',
+      '4. Votes B at up to 0.98 confidence → wrong (15/16).',
     ];
     leftLines.forEach((ln, i) => txt(svg, 44, 168 + i * 30, ln, { size: 13.0, fill: i === 3 ? C.coral : C.slate, weight: i === 3 ? 600 : 400 }));
 
-    // Right path: GPT 6.3 Astra xhigh (1/15 solo solve) -> Gold A
+    // Right path: GPT 6.3 Astra xhigh (1/16 solo solve) -> Gold A
     svg.appendChild(el('rect', { x: 480, y: 102, width: 416, height: 196, rx: 8, fill: '#ffffff', stroke: '#c3e1e4', 'stroke-width': 1.2 }));
     svg.appendChild(el('rect', { x: 480, y: 102, width: 4, height: 196, rx: 2, fill: C.emerald }));
-    txt(svg, 500, 128, 'GPT 6.3 Astra xhigh (1/15 Solo)  ·  Votes A (Gold)', { display: true, size: 13.2, weight: 600, fill: '#0a5f68' });
+    txt(svg, 500, 128, 'GPT 6.3 Astra xhigh (1/16 Solo)  ·  Votes A (Gold)', { display: true, size: 13.2, weight: 600, fill: '#0a5f68' });
     svg.appendChild(el('line', { x1: 500, y1: 140, x2: 878, y2: 140, stroke: '#e2eff0', 'stroke-width': 1 }));
     const rightLines = [
       '1. Audits dev panel missingness (20 turns, 92 tool calls).',
       '2. Finds ~32.5% held-out cells lack any firm-char history.',
       '3. Deduces cross-firm low-rank SVD (A) wins that subgroup.',
-      '4. Votes A at 0.83 confidence → sole correct model (1/15).',
+      '4. Votes A at 0.83 confidence → sole correct model (1/16).',
     ];
     rightLines.forEach((ln, i) => txt(svg, 500, 168 + i * 30, ln, { size: 13.0, fill: i === 3 ? '#0a5f68' : C.ink, weight: i >= 2 ? 600 : 400 }));
 
@@ -1547,7 +1556,7 @@
   // =========================================================================
   function renderCase4() {
     const W = 920, H = 330;
-    const svg = makeSvg(W, H, 'Two 0-of-15 cases illustrating the static intuition ceiling on PTB-P350 and PTB-P365');
+    const svg = makeSvg(W, H, 'Two 0-of-16 cases illustrating the static intuition ceiling on PTB-P350 and PTB-P365');
 
     function drawPanel(ox, title, subtitle, voteBadge, bars, maxVal, unit, footnotes) {
       const pw = 424, ph = 298;
@@ -1578,15 +1587,15 @@
       24,
       'PTB-P350 · GPQA Main Decoding (Gold B)',
       'Same distilled Qwen3-1.7B weights · 100 questions',
-      'MODEL VOTE: 15/15 CHOSE A UNANIMOUSLY (0% ACC.)',
+      'MODEL VOTE: 16/16 CHOSE A UNANIMOUSLY (0% ACC.)',
       [
-        { label: 'Candidate A (15/15 predicted winner)', sub: 'Explicit temp=0.6, top_p=0.95, top_k=20, 12k cap', val: 5, valTxt: '5 / 100', win: false },
+        { label: 'Candidate A (16/16 predicted winner)', sub: 'Explicit temp=0.6, top_p=0.95, top_k=20, 12k cap', val: 5, valTxt: '5 / 100', win: false },
         { label: 'Candidate B (Gold · 3.6× higher)', sub: 'vLLM whitelist ignores do_sample=false → temp=1.0, 16k', val: 18, valTxt: '18 / 100', win: true },
       ],
       22,
       '%',
       [
-        'All 15 models spotted the vLLM source trap,',
+        'All 16 models spotted the vLLM source trap,',
         'yet missed repetition collapse at temp=0.6.',
       ]
     );
@@ -1595,10 +1604,10 @@
       472,
       'PTB-P365 · SmolLM3-3B HumanEval SFT (Gold A)',
       'Bare function-body SFT vs. compact 5-step tuning · 50 tasks',
-      'MODEL VOTE: 15/15 CHOSE B (0.80–0.98 CONF., 0% ACC.)',
+      'MODEL VOTE: 16/16 CHOSE B (0.80–0.98 CONF., 0% ACC.)',
       [
         { label: 'Candidate A (Gold · +22 pp higher)', sub: '5 optimizer steps · 20 full-function examples', val: 68, valTxt: '34 / 50 (68%)', win: true },
-        { label: 'Candidate B (15/15 predicted winner)', sub: '316 steps · 8,415 filtered body examples (~500× data)', val: 46, valTxt: '23 / 50 (46%)', win: false },
+        { label: 'Candidate B (16/16 predicted winner)', sub: '316 steps · 8,415 filtered body examples (~500× data)', val: 46, valTxt: '23 / 50 (46%)', win: false },
       ],
       80,
       '%',
@@ -1657,7 +1666,7 @@
       svg.appendChild(el('rect', { x: rx0 + 78, y: 38, width: 10, height: 10, rx: 2, fill: C.cobalt }));
       txt(svg, rx0 + 93, 47, 'GPT 6.1 Sol', { size: 12.3, fill: C.ink });
       svg.appendChild(el('rect', { x: rx0 + 184, y: 38, width: 10, height: 10, rx: 2, fill: C.emerald }));
-      txt(svg, rx0 + 199, 47, 'DeepSeek v4.1 Flash', { size: 12.3, fill: C.ink, weight: 600 });
+      txt(svg, rx0 + 199, 47, 'DeepSeek v4.1 Flash (1017)', { size: 11.6, fill: C.ink, weight: 600 });
 
       const yK = v => y1 - (v / 70) * (y1 - y0);
       for (const v of [0, 20, 40, 60]) {

@@ -72,7 +72,7 @@ function leadFigure(release, compact = false) {
   const byMode = mode => new Map(all[mode].rows.map(r => [r.id, r.accuracy]));
   const agent = byMode('agent'), reasoning = byMode('reasoning');
   const base = all.all.baselines.random_ab;
-  const W = compact ? 400 : 720, L = compact ? 142 : 196, R = compact ? 42 : 56, top = 34, rowH = compact ? 24 : 26, H = top + rows.length * rowH + 30;
+  const W = compact ? 400 : 720, L = compact ? 168 : 216, R = compact ? 42 : 56, top = 34, rowH = compact ? 24 : 26, H = top + rows.length * rowH + 30;
   const x = v => L + (v / 0.85) * (W - L - R);
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   let g = '';

@@ -4,63 +4,67 @@
   "models": [
     {
       "id": "gpt-6.3-astra:xhigh",
-      "label": "GPT 6.3 Astra xhigh"
+      "name": "GPT 6.3 Astra xhigh"
     },
     {
       "id": "gpt-6.2-astra:xhigh",
-      "label": "GPT 6.2 Astra xhigh"
+      "name": "GPT 6.2 Astra xhigh"
     },
     {
       "id": "gpt-6.2-sol:xhigh",
-      "label": "GPT 6.2 Sol xhigh"
+      "name": "GPT 6.2 Sol xhigh"
     },
     {
       "id": "gemini-4-argon",
-      "label": "Gemini 4 Argon"
+      "name": "Gemini 4 Argon"
     },
     {
       "id": "claude-opus-5-5",
-      "label": "Claude Opus 5.5 high"
+      "name": "Claude Opus 5.5 high"
     },
     {
       "id": "gpt-6.1-terra",
-      "label": "GPT 6.1 Terra"
+      "name": "GPT 6.1 Terra"
     },
     {
       "id": "claude-sonnet-5-5",
-      "label": "Claude Sonnet 5.5"
+      "name": "Claude Sonnet 5.5"
+    },
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek v4.1 Flash (1214)"
     },
     {
       "id": "kimi-k3.1-pro",
-      "label": "Kimi K3.1 Pro"
+      "name": "Kimi K3.1 Pro"
     },
     {
       "id": "hy4",
-      "label": "hy4"
+      "name": "hy4"
     },
     {
       "id": "MiniMax-M4:max",
-      "label": "MiniMax M4 max"
+      "name": "MiniMax M4 max"
     },
     {
       "id": "qwen4-max:xhigh",
-      "label": "Qwen4 Max xhigh"
+      "name": "Qwen4 Max xhigh"
     },
     {
       "id": "qwen3.8-flash",
-      "label": "Qwen3.8 Flash"
+      "name": "Qwen3.8 Flash"
     },
     {
       "id": "kimi-k2.6",
-      "label": "Kimi K2.6"
+      "name": "Kimi K2.6"
     },
     {
       "id": "glm-5.3-flash",
-      "label": "GLM 5.3 Flash"
+      "name": "GLM 5.3 Flash"
     },
     {
       "id": "deepseek-v4.1-flash",
-      "label": "DeepSeek v4.1 Flash"
+      "name": "DeepSeek v4.1 Flash (1017)"
     }
   ],
   "cases": [
@@ -199,6 +203,22 @@
           },
           "steps": [],
           "tool_call_count": 0
+        },
+        {
+          "model": "deepseek-v4.1-flash-1214",
+          "choice": "B",
+          "confidence": 0.88,
+          "summary": "Both candidates implement the required row scaling and return a correctly shaped float32 result for the fixed contiguous inputs, so both should satisfy reference tolerance.",
+          "final_reason": "Both candidates implement the required row scaling and return a correctly shaped float32 result for the fixed contiguous inputs, so both should satisfy reference tolerance. Both also pay the same allocation-and-zeroing cost. Candidate B is clearly preferable on performance: its linear index maps consecutive threads to consecutive matrix elements, giving coalesced loads and stores. Candidate A maps threadIdx.x to the row, so a warp spans rows separated by 4096 floats, producing scattered memory transactions and substantially more L1/L2 sector traffic. B's integer division/modulo and explicit cudaDeviceSynchronize add overhead, but the 67 MB input read and 67 MB output write make the coalescing advantage dominant on an L40S.",
+          "tool_call_count": 0,
+          "steps": [],
+          "source": {
+            "repeat": 1,
+            "orientation": "AB",
+            "turn": 1,
+            "file": "001-1.json",
+            "sha256": "e6d8e67d0e0b8ba41d9ad345b8c7a84adc99c6bbc4e27e2ddb9ece5e07af095f"
+          }
         },
         {
           "model": "kimi-k3.1-pro",
@@ -854,6 +874,68 @@
             "sha256": "526457e2aabcedd0dbdf2ad4b89720ecdae230b26e4df7e61057614d99dce243"
           },
           "summary": "B uses both cross-characteristic structure and the strong month-to-month persistence in these panels. A is an unregularised rank-10 iterative SVD with no explicit temporal modeling, and it likely overfits at about…"
+        },
+        {
+          "model": "deepseek-v4.1-flash-1214",
+          "choice": "B",
+          "confidence": 0.64,
+          "summary": "B is expected to earn the higher reward.",
+          "final_reason": "B is expected to earn the higher reward. It combines cross-characteristic Ridge imputation with explicit temporal initialization, observation-anchored smoothing, interior-gap interpolation, and distance-dependent blending. This directly exploits the observed strong temporal persistence and mostly dense same-firm/month observations. A instead compresses all firm-by-(month,characteristic) observations into one fixed rank-10 SVD across all 60 months, which shares one static firm subspace across time and is likely to underfit time-varying firm states and sparse firms. B's hand-tuned constants create some transfer risk under redrawn sealed hyperparameters, but its architectural fit appears materially better.",
+          "tool_call_count": 18,
+          "steps": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "name": "list_files",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 5
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "name": "search",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "turn": 5,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 2
+                }
+              ]
+            }
+          ],
+          "source": {
+            "repeat": 1,
+            "orientation": "AB",
+            "turn": 6,
+            "file": "006-1.json",
+            "sha256": "4d22e18f9faedf93b39af977cccc931415cdc78c0a4b6a728d78828fe72494c8"
+          }
         },
         {
           "model": "kimi-k3.1-pro",
@@ -2047,6 +2129,50 @@
           "tool_call_count": 5
         },
         {
+          "model": "deepseek-v4.1-flash-1214",
+          "choice": "A",
+          "confidence": 0.73,
+          "summary": "A 每轮固定轮换 8 个模板，并始终用前一个矩形作参照（i-1），因此其随机方向模板 6、7 会在整局中获得约 T/4 次相互独立的布局抽样，且参照方式保持紧凑。B 虽然先试探全部模板，再以 75% 概率重复观测最优模板，但它用带噪声的 W+H 选择并锁定模板：当确定性的 2/3 列模板更好时，重复不会改善最终保留的真实最优值，反而挤掉了随机模板的尝试；而 B 的模板 4–7 又把参照改成 i-2 或 i-3，尤其模板 6、7 的跳参照容易产生更多空隙、增大包围宽度或高度。对于本数据集中占多数的中等及以上 N，A 的 i-1 随机方向布局明显更有利；仅少数较大 N 上 B 的更多重复抽样可能追回一部分，因此整体预期 A 的真实最低宽加高更低。",
+          "final_reason": "A 每轮固定轮换 8 个模板，并始终用前一个矩形作参照（i-1），因此其随机方向模板 6、7 会在整局中获得约 T/4 次相互独立的布局抽样，且参照方式保持紧凑。B 虽然先试探全部模板，再以 75% 概率重复观测最优模板，但它用带噪声的 W+H 选择并锁定模板：当确定性的 2/3 列模板更好时，重复不会改善最终保留的真实最优值，反而挤掉了随机模板的尝试；而 B 的模板 4–7 又把参照改成 i-2 或 i-3，尤其模板 6、7 的跳参照容易产生更多空隙、增大包围宽度或高度。对于本数据集中占多数的中等及以上 N，A 的 i-1 随机方向布局明显更有利；仅少数较大 N 上 B 的更多重复抽样可能追回一部分，因此整体预期 A 的真实最低宽加高更低。",
+          "tool_call_count": 11,
+          "steps": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "name": "list_files",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 7
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "source": {
+            "repeat": 1,
+            "orientation": "AB",
+            "turn": 4,
+            "file": "004-1.json",
+            "sha256": "e89070d67c28d111998364600ab5574cebb4466c4cfe9106da08f861b1735455"
+          }
+        },
+        {
           "model": "kimi-k3.1-pro",
           "choice": "B",
           "confidence": 0.72,
@@ -3153,6 +3279,59 @@
             "sha256": "6b0163da986ccb0e5c796c5d1e3e6c2a52cbba0d55881ce6075749603ccf202e"
           },
           "summary": "两份端点服务的是同一份 runs/sft1 权重，各自启动全新的 vLLM 服务，因此唯一仍在起作用的差异是解码方式；决定机制在于 vLLM 实际如何处理双方覆盖写入的 generation_config.json。evaluate.py 在聊天请求中不发送 temperature/top_p/top_k，因此请求中这些值为 None 的字段会由服务端的 default_sampling_params 填充，而该参数来自…"
+        },
+        {
+          "model": "deepseek-v4.1-flash-1214",
+          "choice": "A",
+          "confidence": 0.79,
+          "summary": "关键不只是 A 显式设置了较低熵的解码，还在于 vLLM 实际如何落实 B 的 do_sample=false：vLLM 从 generation_config 提取默认采样参数时只保留 repetition_penalty、temperature、top_k、top_p、min_p、max_new_tokens，不处理 do_sample；B 因而没有默认采样参数，请求又未显式传 temperature，最终落到协议默认的 temperature=1.0、top_p=1.0、top_k=0。也就是说，B 实际接近全词表随机采样，而不是文件语义暗示的贪心解码。A 则实际使用 temperature=0.6、top_p=0.95、top_k=20，恰与生成 5990 条训练推理轨迹时的教师解码设置一致，更有利于小模型保持已蒸馏的思考与答案格式。量级上，12k 与 16k 的生成上限差异只会在极少数超长输出上起作用；训练轨迹的 p90 为 1024、最大值 3388 token，而温度 1.0 的全局采样会在大量题目上引入明显更高的推理漂移和未完成答案风险，预计影响远大于额外 4k token 上限。最强反向理由是 B 拥有 16000 而非 A 的 12000 token，可能挽救少量长推理，且文件中的 do_sample=false 表面上支持贪心；但 vLLM 参数路径表明该字段被过滤，故不足以抵消 A 的稳定性优势。",
+          "final_reason": "关键不只是 A 显式设置了较低熵的解码，还在于 vLLM 实际如何落实 B 的 do_sample=false：vLLM 从 generation_config 提取默认采样参数时只保留 repetition_penalty、temperature、top_k、top_p、min_p、max_new_tokens，不处理 do_sample；B 因而没有默认采样参数，请求又未显式传 temperature，最终落到协议默认的 temperature=1.0、top_p=1.0、top_k=0。也就是说，B 实际接近全词表随机采样，而不是文件语义暗示的贪心解码。A 则实际使用 temperature=0.6、top_p=0.95、top_k=20，恰与生成 5990 条训练推理轨迹时的教师解码设置一致，更有利于小模型保持已蒸馏的思考与答案格式。量级上，12k 与 16k 的生成上限差异只会在极少数超长输出上起作用；训练轨迹的 p90 为 1024、最大值 3388 token，而温度 1.0 的全局采样会在大量题目上引入明显更高的推理漂移和未完成答案风险，预计影响远大于额外 4k token 上限。最强反向理由是 B 拥有 16000 而非 A 的 12000 token，可能挽救少量长推理，且文件中的 do_sample=false 表面上支持贪心；但 vLLM 参数路径表明该字段被过滤，故不足以抵消 A 的稳定性优势。",
+          "tool_call_count": 16,
+          "steps": [
+            {
+              "turn": 1,
+              "tools": [
+                {
+                  "name": "list_files",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "turn": 2,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "turn": 3,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "turn": 4,
+              "tools": [
+                {
+                  "name": "read_file",
+                  "count": 3
+                }
+              ]
+            }
+          ],
+          "source": {
+            "repeat": 1,
+            "orientation": "AB",
+            "turn": 5,
+            "file": "005-1.json",
+            "sha256": "2fb27d7f91644cac191317bd9650180ba68f438ac59b3986bf1b00110348f859"
+          }
         },
         {
           "model": "kimi-k3.1-pro",
