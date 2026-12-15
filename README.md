@@ -8,13 +8,15 @@
 
 **RSI-Rewardbench** evaluates whether frontier AI models can predict which of two candidate solutions to a real AI research task will perform better, **strictly without executing code or seeing sandbox outcomes**. Every preference pair is drawn from real agent runs across 31 public AI-for-AI benchmarks and scored against the measured experimental result.
 
-[**Homepage**](https://frontisai.github.io/RSI-Rewardbench/) · [**Research Blog**](https://frontisai.github.io/RSI-Rewardbench/blog/) · [**Interactive Leaderboard**](https://frontisai.github.io/RSI-Rewardbench/#leaderboard) · [**Case Explorer & 576-Pair Catalog**](https://frontisai.github.io/RSI-Rewardbench/#explorer) · [**Evaluation Protocol**](docs/protocol.md) · [**Data Notes**](data/README.md)
+[**Homepage**](https://frontisai.github.io/RSI-Rewardbench/) · [**Research Blog**](https://frontisai.github.io/RSI-Rewardbench/blog/) · [**Interactive Leaderboard**](https://frontisai.github.io/RSI-Rewardbench/#leaderboard) · [**Hugging Face Dataset**](https://huggingface.co/datasets/Rich740804/RSI-Rewardbench) · [**Case Explorer & 576-Pair Catalog**](https://frontisai.github.io/RSI-Rewardbench/#explorer) · [**Evaluation Protocol**](docs/protocol.md) · [**Data Notes**](data/README.md)
 
 ---
 
 ## Evaluate your own model
 
 [**Download 576 pairs**](https://github.com/FrontisAI/RSI-Rewardbench/releases/tag/dataset-v1.0) · [**Local evaluation guide**](eval/README.md) · [**Sources and attribution**](data/v1/SOURCES.md)
+
+The commands below use the GitHub release. For inputs from Hugging Face, follow the [download and evaluation instructions](https://huggingface.co/datasets/Rich740804/RSI-Rewardbench#download-and-evaluate-locally) to verify the matching input hashes.
 
 Use Python 3.11+ on Linux or macOS. From a clone of this repository, with your virtual environment active, run the following commands. The example connects to a local Chat Completions server. Replace `YOUR_MODEL_ID` with the model it serves.
 
